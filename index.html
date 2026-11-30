@@ -1,0 +1,1260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Happy Birthday, Rana Chandra Pratap Singh Sir</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat+Brush&family=Reenie+Beanie&family=Special+Elite&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --paper:#b0102a; --sheet:#fffaf7; --ink:#1d0c10; --gold:#f2c46d;
+  --crimson:#c8102e; --wine:#7a0f26; --tape:rgba(242,196,109,.85);
+  --marker:"Caveat Brush",cursive; --hand:"Reenie Beanie",cursive;
+  --type:"Special Elite",monospace; --gutter:max(18px,5vw);
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--sheet);font-family:var(--type);font-size:17px;line-height:1.65;overflow-x:hidden}
+button{font:inherit}
+a{color:inherit}
+.wrap{max-width:980px;margin-inline:auto;padding-inline:var(--gutter);padding-block:0 90px;position:relative}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+
+/* ---------- TOP BAR + DRAWER ---------- */
+.topbar{position:sticky;top:0;z-index:60;display:flex;align-items:center;gap:10px;
+  padding:8px var(--gutter);background:rgba(140,10,32,.94);backdrop-filter:blur(10px);
+  border-bottom:1px solid rgba(242,196,109,.3)}
+.icon-btn{background:none;border:0;color:var(--gold);font-size:26px;line-height:1;
+  cursor:pointer;padding:6px 10px;border-radius:10px;transition:background .2s}
+.icon-btn:hover{background:rgba(242,196,109,.18)}
+.brand{font-family:var(--hand);font-size:clamp(1rem,3.6vw,1.25rem);color:var(--gold);
+  text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.topbar .spacer{flex:1}
+.topbar .mini{font-family:var(--type);font-size:11px;color:var(--gold);opacity:.7}
+
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:70;animation:fade .25s ease}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.drawer{position:fixed;top:0;left:0;bottom:0;width:min(310px,84vw);z-index:80;
+  background:linear-gradient(160deg,#3b0913,#20040a);padding:20px 22px 30px;
+  transform:translateX(-103%);transition:transform .34s cubic-bezier(.3,.9,.3,1);
+  border-right:2px solid var(--gold);display:flex;flex-direction:column;gap:2px;overflow-y:auto}
+.drawer.open{transform:none}
+.drawer-close{align-self:flex-end;background:none;border:0;color:var(--gold);font-size:30px;
+  line-height:1;cursor:pointer;padding:0 4px;margin-bottom:8px}
+.drawer a{color:var(--sheet);text-decoration:none;font-family:var(--marker);font-size:1.55rem;
+  padding:11px 4px;border-bottom:1px dashed rgba(242,196,109,.28);transition:color .18s,padding-left .18s}
+.drawer a:hover{color:var(--gold);padding-left:10px}
+.drawer .dnote{margin-top:auto;font-family:var(--hand);font-size:1.15rem;color:var(--gold);opacity:.75}
+
+/* ---------- PAPER / SCRAPBOOK ---------- */
+.paper{position:relative;isolation:isolate}
+.paper::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--sheet);
+  box-shadow:2px 4px 0 rgba(29,12,16,.12),0 14px 28px rgba(29,12,16,.12)}
+.tape{position:absolute;width:96px;height:28px;background:var(--tape);top:-14px;left:50%;
+  margin-left:-48px;transform:rotate(-4deg);box-shadow:0 1px 3px rgba(0,0,0,.15);
+  clip-path:polygon(0 8%,4% 0,8% 10%,100% 0,96% 50%,100% 100%,6% 92%,0 100%,3% 50%);
+  z-index:3;pointer-events:none}
+.tape.r{transform:rotate(5deg)}
+.hl{background:linear-gradient(176deg,transparent 8%,var(--gold) 10% 90%,transparent 92%);
+  padding:0 .14em;color:var(--ink)}
+.paper,.note{color:var(--ink)}
+
+/* ---------- HERO ---------- */
+.hero2{min-height:calc(100svh - 60px);display:flex;flex-direction:column;align-items:center;
+  justify-content:center;justify-content:safe center;gap:12px;padding-block:32px 22px;text-align:center}
+.for{font-family:var(--hand);font-size:clamp(1.7rem,5vw,2.4rem);line-height:1.05;
+  color:var(--gold);margin:0;transform:rotate(-2.5deg);max-width:24ch}
+h1{font-family:var(--marker);font-weight:400;margin:0;line-height:1;font-size:clamp(2.2rem,9.5vw,4.8rem);text-wrap:balance}
+h1 .hk{display:inline-block;transform:rotate(-1.5deg)}
+h1.pop{animation:pop .7s cubic-bezier(.3,1.5,.5,1)}
+@keyframes pop{0%{transform:scale(.82) rotate(-3deg)}100%{transform:scale(1) rotate(0)}}
+
+.scratch{width:min(100%,760px);transform:rotate(-1.2deg);padding:22px clamp(14px,3vw,30px);margin-top:6px}
+.card-area{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  gap:clamp(14px,3vw,28px);align-items:center;min-height:210px}
+.rpic{display:block;width:100%;height:auto;border:8px solid var(--sheet);
+  outline:1px solid rgba(29,12,16,.18);background:#d9d7d0}
+.wish{margin:0;padding:0;font-family:var(--marker);font-size:clamp(1rem,3.3vw,1.75rem);
+  line-height:1.14;text-align:left;overflow-wrap:anywhere;white-space:pre-line}
+#foil{position:absolute;inset:0;width:100%;height:100%;cursor:crosshair;
+  touch-action:none;transition:opacity .8s ease;border-radius:2px}
+#foil.gone{opacity:0;pointer-events:none}
+.skip{background:none;border:0;padding:0;margin-top:4px;cursor:pointer;font-family:var(--type);
+  font-size:13px;color:var(--sheet);text-decoration:underline wavy var(--gold) 1.5px;text-underline-offset:4px}
+.cue{background:none;border:0;cursor:pointer;font-family:var(--hand);font-size:2rem;color:var(--gold);padding:4px 8px}
+.cue::after{content:" ↓";display:inline-block;animation:nudge 1.2s ease-in-out infinite}
+@keyframes nudge{50%{transform:translateY(6px)}}
+
+/* ---------- LETTER ---------- */
+.letter{max-width:700px;margin:60px auto 0;padding:40px clamp(20px,5vw,48px) 36px;
+  transform:rotate(.8deg);color:var(--ink)}
+.letter.paper::before{background:repeating-linear-gradient(transparent 0 33px,rgba(200,16,46,.18) 33px 34px) 0 40px/100% 100%,var(--sheet)}
+.letter p{margin:0 0 1.1em;line-height:34px;overflow-wrap:anywhere}
+.letter .sign{font-family:var(--marker);font-size:2.2rem;line-height:1.1;margin:8px 0 0;
+  color:var(--crimson);transform:rotate(-3deg);display:inline-block}
+
+/* ---------- CAKE ---------- */
+.cake-section{margin-top:64px;text-align:center}
+.cake-title{font-family:var(--marker);font-weight:400;font-size:clamp(1.9rem,6vw,2.8rem);
+  color:var(--sheet);margin:0 0 6px;transform:rotate(-1deg)}
+.cake-hint{font-family:var(--hand);font-size:1.45rem;color:var(--gold);margin:0 0 10px}
+.cake{position:relative;width:320px;height:250px;margin:26px auto 0;user-select:none}
+.cake-plate{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:300px;height:20px;
+  background:radial-gradient(ellipse at 50% 40%,#fff 0%,#e8e0d6 60%,#b8a89a 100%);
+  border-radius:50%;box-shadow:0 6px 14px rgba(29,12,16,.25)}
+.cake-tier{position:absolute;left:50%;transform:translateX(-50%);
+  background:linear-gradient(to bottom,#fff5e0 0%,#f5d5a0 72%,#d4a960 100%);
+  border-radius:6px;box-shadow:inset 0 -8px 0 rgba(122,15,38,.1),0 2px 8px rgba(29,12,16,.2)}
+.cake-tier::before{content:"";position:absolute;top:0;left:0;right:0;height:22px;
+  background:radial-gradient(ellipse at 50% 100%,var(--crimson) 0%,var(--wine) 100%);
+  border-radius:6px 6px 50% 50%/6px 6px 24px 24px}
+.cake-tier-1{bottom:16px;width:260px;height:80px}
+.cake-tier-2{bottom:94px;width:180px;height:70px}
+.candles{position:absolute;bottom:162px;left:50%;transform:translateX(-50%);display:flex;gap:22px;z-index:5}
+.candle{position:relative;width:16px;height:64px;background:none;border:0;padding:0;cursor:pointer}
+.candle-stick{position:absolute;bottom:0;left:0;width:100%;height:44px;
+  background:repeating-linear-gradient(45deg,var(--gold) 0 5px,var(--crimson) 5px 10px);
+  border-radius:3px 3px 1px 1px}
+.candle::after{content:"";position:absolute;bottom:44px;left:50%;width:2px;height:6px;
+  margin-left:-1px;background:#2a2a2a;border-radius:1px}
+.flame{position:absolute;bottom:48px;left:50%;width:16px;height:26px;margin-left:-8px;
+  background:radial-gradient(ellipse at 50% 95%,#fff 0%,#ffeeb0 20%,var(--gold) 45%,#ff7b1c 75%,var(--crimson) 100%);
+  border-radius:50% 50% 30% 30%/60% 60% 40% 40%;
+  box-shadow:0 0 18px rgba(255,180,80,.9),0 0 36px rgba(255,107,0,.45),0 0 60px rgba(242,196,109,.3);
+  animation:flicker .4s ease-in-out infinite alternate;transform-origin:50% 100%;
+  transition:opacity .35s,transform .35s,box-shadow .35s}
+@keyframes flicker{0%{transform:rotate(-4deg) scale(1,1)}50%{transform:rotate(3deg) scale(.96,1.05)}100%{transform:rotate(-2deg) scale(1.04,.97)}}
+.candle.blown .flame{opacity:0;transform:scale(.2);animation:none;box-shadow:none}
+.candle.blown::before{content:"";position:absolute;bottom:58px;left:50%;width:10px;height:20px;
+  margin-left:-5px;background:rgba(200,200,200,.6);border-radius:50%;
+  animation:smoke 1.8s ease-out forwards;pointer-events:none}
+@keyframes smoke{0%{opacity:.8;transform:translateY(0) scale(.6)}100%{opacity:0;transform:translate(15px,-40px) scale(1.6)}}
+.cake-wish{font-family:var(--marker);font-size:clamp(1.5rem,5vw,2.2rem);color:var(--gold);
+  text-align:center;margin:26px auto 0;transform:rotate(-2deg);
+  animation:wishPop .8s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes wishPop{0%{opacity:0;transform:scale(.5) rotate(-10deg)}100%{opacity:1;transform:scale(1) rotate(-2deg)}}
+
+/* ---------- VIEW HEADERS ---------- */
+.page-head{text-align:center;padding-top:34px}
+.page-title{font-family:var(--marker);font-weight:400;font-size:clamp(2rem,7vw,3.2rem);
+  margin:0;line-height:1;transform:rotate(-1deg)}
+.page-sub{font-family:var(--hand);font-size:1.4rem;color:var(--gold);margin:6px 0 26px}
+
+/* ---------- FORMS ---------- */
+.field{display:block;margin-bottom:14px}
+.field span{display:block;font-family:var(--type);font-size:12px;letter-spacing:.06em;
+  text-transform:uppercase;color:var(--gold);margin-bottom:5px}
+.field input,.field textarea,.field select{width:100%;padding:11px 13px;border-radius:10px;
+  border:1px solid rgba(242,196,109,.45);background:rgba(255,250,247,.97);color:var(--ink);
+  font-family:var(--type);font-size:15px;line-height:1.5}
+.field textarea{min-height:120px;resize:vertical}
+.field input:focus,.field textarea:focus{outline:2px solid var(--gold);outline-offset:1px}
+.btn{border:0;cursor:pointer;font-family:var(--marker);font-size:1.35rem;padding:10px 24px 8px;
+  background:var(--gold);color:var(--ink);border-radius:4px;box-shadow:4px 5px 0 rgba(29,12,16,.55);
+  transition:transform .15s,box-shadow .15s}
+.btn:active{transform:translate(2px,3px);box-shadow:2px 2px 0 rgba(29,12,16,.55)}
+.btn.ghost{background:transparent;color:var(--gold);border:1px solid var(--gold);box-shadow:none}
+.btn.small{font-size:1rem;padding:6px 14px 4px;box-shadow:2px 3px 0 rgba(29,12,16,.45)}
+.btn.danger{background:var(--crimson);color:#fff}
+.status{font-family:var(--type);font-size:13px;margin-top:10px;color:var(--gold);min-height:20px}
+.status.err{color:#ffd0d8}
+
+/* ---------- CARDS / GRIDS ---------- */
+.panel{background:rgba(255,250,247,.97);color:var(--ink);border-radius:14px;
+  padding:22px clamp(16px,3vw,26px);box-shadow:0 14px 30px rgba(0,0,0,.28)}
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(190px,1fr))}
+.ph{background:var(--sheet);padding:10px 10px 12px;margin:0;color:var(--ink);
+  box-shadow:0 10px 22px rgba(29,12,16,.28);border-radius:3px;transform:rotate(-.6deg)}
+.ph:nth-child(3n){transform:rotate(.7deg)}
+.ph img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;background:#d9d7d0;cursor:zoom-in}
+.ph figcaption{font-family:var(--hand);font-size:1.2rem;line-height:1.1;margin-top:8px;text-align:center;overflow-wrap:anywhere}
+.vcard{background:#160409;border:1px solid rgba(242,196,109,.35);border-radius:12px;overflow:hidden}
+.vcard iframe{display:block;width:100%;aspect-ratio:16/9;border:0;background:#000}
+.vcard p{margin:0;padding:9px 12px;font-family:var(--hand);font-size:1.15rem;color:var(--gold);overflow-wrap:anywhere}
+.muted{color:#6b5a5e;font-family:var(--type);font-size:14px;text-align:center;padding:26px 0}
+
+.wish-card{background:var(--sheet);color:var(--ink);border-radius:12px;padding:18px 18px 16px;
+  box-shadow:0 10px 24px rgba(29,12,16,.28);position:relative;border-left:6px solid var(--gold)}
+.wish-card .who{font-family:var(--marker);font-size:1.35rem;color:var(--crimson);margin:0 0 6px}
+.wish-card .txt{font-family:var(--hand);font-size:1.35rem;line-height:1.2;margin:0;white-space:pre-line;overflow-wrap:anywhere}
+.wish-card .when{font-family:var(--type);font-size:11px;color:#8b7a7e;margin-top:10px}
+
+/* ---------- ADMIN ---------- */
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.tab{border:1px solid var(--gold);background:transparent;color:var(--gold);border-radius:30px;
+  padding:7px 16px;cursor:pointer;font-family:var(--type);font-size:13px;transition:background .18s,color .18s}
+.tab.active{background:var(--gold);color:var(--ink)}
+.arow{display:flex;gap:12px;align-items:flex-start;padding:12px;border-radius:10px;
+  background:#fff;border:1px solid #ecdfe2;margin-bottom:10px}
+.arow img.thumb{width:70px;height:70px;object-fit:cover;border-radius:8px;flex:0 0 auto;background:#ddd}
+.arow .body{flex:1;min-width:0}
+.arow .body strong{font-family:var(--marker);font-size:1.15rem;color:var(--crimson);display:block}
+.arow .body p{margin:2px 0 0;font-family:var(--type);font-size:13.5px;line-height:1.45;
+  overflow-wrap:anywhere;white-space:pre-line;max-height:110px;overflow:auto}
+.arow .actions{display:flex;flex-direction:column;gap:6px;flex:0 0 auto}
+.pill{display:inline-block;font-family:var(--type);font-size:10px;letter-spacing:.06em;
+  text-transform:uppercase;padding:2px 8px;border-radius:20px;background:#eee;color:#555}
+.pill.visible{background:#d9f0d9;color:#1e6b1e}
+.pill.hidden{background:#f3d6db;color:#8a1c2f}
+.arow input[type=checkbox]{width:20px;height:20px;accent-color:var(--crimson);margin-top:4px}
+.bulkbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px;
+  padding:10px 12px;background:#fff6e2;border-radius:10px;border:1px dashed var(--gold)}
+.bulkbar span{font-family:var(--type);font-size:12px;color:#7a5c1e}
+.vtable{width:100%;border-collapse:collapse;font-family:var(--type);font-size:12px}
+.vtable th,.vtable td{text-align:left;padding:6px 8px;border-bottom:1px solid #eee;overflow-wrap:anywhere}
+.vtable th{background:#fff3d6;font-size:11px;text-transform:uppercase;letter-spacing:.05em}
+
+/* ---------- MODAL ---------- */
+.modal{position:fixed;inset:0;background:rgba(10,4,6,.94);z-index:100;display:flex;
+  align-items:center;justify-content:center;padding:20px}
+.modal img{max-width:min(92vw,900px);max-height:84vh;border:6px solid var(--sheet);
+  box-shadow:0 20px 60px rgba(0,0,0,.6)}
+.modal .close{position:absolute;top:16px;right:18px;width:44px;height:44px;border-radius:50%;
+  background:rgba(242,196,109,.15);border:1px solid var(--gold);color:var(--gold);
+  font-size:24px;cursor:pointer}
+
+@media(max-width:560px){
+  body{font-size:16px}
+  .hero2{gap:10px;padding-block:26px 20px}
+  .scratch{padding:18px 14px}
+  .card-area{grid-template-columns:1fr}
+  .cake{transform:scale(.88);transform-origin:center top;margin-bottom:-26px}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{animation-duration:.001ms!important;transition-duration:.001ms!important}
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="bits" aria-hidden="true" style="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:30"></canvas>
+<div id="floatLayer" aria-hidden="true" style="position:fixed;inset:0;pointer-events:none;z-index:40"></div>
+
+<!-- ================= TOP BAR ================= -->
+<header class="topbar">
+  <button id="menuBtn" class="icon-btn" aria-label="Open menu" aria-expanded="false" aria-controls="drawer">☰</button>
+  <a class="brand" href="#home">Rana Chandra Pratap Singh Sir</a>
+  <span class="spacer"></span>
+  <span class="mini" id="topStatus"></span>
+</header>
+
+<!-- ================= DRAWER ================= -->
+<div id="scrim" class="scrim" hidden></div>
+<nav id="drawer" class="drawer" aria-label="Main menu">
+  <button class="drawer-close" id="drawerClose" aria-label="Close menu">×</button>
+  <a href="#home">Home</a>
+  <a href="#wishes">Wishes</a>
+  <a href="#photos">Photos</a>
+  <a href="#videos">Videos</a>
+  <a href="#stories">Student Stories</a>
+  <a href="#admin">Admin</a>
+  <p class="dnote">Made with respect &amp; gratitude.</p>
+</nav>
+
+<main class="wrap">
+
+  <!-- ================= HOME ================= -->
+  <section id="view-home" class="view">
+    <header class="hero2">
+      <p class="for" id="forLine">For Rana Chandra Pratap Singh Sir</p>
+      <h1 id="hook"><span class="hk">Scratch to open</span> <span class="hl">your gift</span></h1>
+
+      <div class="scratch paper">
+        <div class="tape"></div>
+        <div class="card-area" id="cardArea">
+          <img class="rpic" id="revealPic" alt="Rana Chandra Pratap Singh Sir" decoding="async">
+          <p class="wish" id="wishOut"></p>
+          <canvas id="foil" tabindex="0" role="button"
+                  aria-label="Scratch surface. Scratch with your mouse or finger, or press Enter to reveal the gift."></canvas>
+        </div>
+      </div>
+
+      <button class="skip" id="skip" type="button">or just show me</button>
+      <button class="cue" id="cue" type="button" hidden>keep going</button>
+    </header>
+
+    <section class="letter paper" aria-label="Birthday letter">
+      <div class="tape r"></div>
+      <div id="letterOut"></div>
+      <div class="sign" id="signOut">With Respect &amp; Gratitude</div>
+    </section>
+
+    <section class="cake-section" aria-label="Birthday cake">
+      <h2 class="cake-title">Make a wish, Sir</h2>
+      <p class="cake-hint">tap each flame to blow out the candles</p>
+      <div class="cake" id="cake">
+        <div class="candles" id="candles">
+          <button class="candle" aria-label="Blow out candle"><span class="candle-stick"></span><span class="flame"></span></button>
+          <button class="candle" aria-label="Blow out candle"><span class="candle-stick"></span><span class="flame"></span></button>
+          <button class="candle" aria-label="Blow out candle"><span class="candle-stick"></span><span class="flame"></span></button>
+        </div>
+        <div class="cake-tier cake-tier-1"></div>
+        <div class="cake-tier cake-tier-2"></div>
+        <div class="cake-plate"></div>
+      </div>
+      <p class="cake-wish" id="cakeWish" hidden>✨ Your wish is on its way, Sir ✨</p>
+    </section>
+  </section>
+
+  <!-- ================= WISHES ================= -->
+  <section id="view-wishes" class="view" hidden>
+    <div class="page-head">
+      <h2 class="page-title">Wishes for Sir</h2>
+      <p class="page-sub">Leave a message — it will appear on the wall</p>
+    </div>
+
+    <div class="panel" style="margin-bottom:26px">
+      <form id="wishForm" autocomplete="off">
+        <label class="field"><span>Your name</span>
+          <input id="wishName" type="text" maxlength="60" required placeholder="e.g. Cadet Arjun"></label>
+        <label class="field"><span>Your wish</span>
+          <textarea id="wishMsg" maxlength="600" required placeholder="Write your birthday message for Sir…"></textarea></label>
+        <button class="btn" type="submit">Send wish</button>
+        <p class="status" id="wishStatus" role="status"></p>
+      </form>
+    </div>
+
+    <div id="wishList" class="grid" style="grid-template-columns:1fr"></div>
+    <p class="muted" id="wishEmpty">No wishes yet — be the first.</p>
+  </section>
+
+  <!-- ================= PHOTOS ================= -->
+  <section id="view-photos" class="view" hidden>
+    <div class="page-head">
+      <h2 class="page-title">The inspiration</h2>
+      <p class="page-sub">A few moments, a lifetime of respect</p>
+    </div>
+    <div id="photoGrid" class="grid"></div>
+    <p class="muted" id="photoEmpty">Photos are on their way…</p>
+  </section>
+
+  <!-- ================= VIDEOS ================= -->
+  <section id="view-videos" class="view" hidden>
+    <div class="page-head">
+      <h2 class="page-title">Moments in motion</h2>
+      <p class="page-sub">Video memories of Sir</p>
+    </div>
+    <div id="videoGrid" class="grid" style="grid-template-columns:repeat(auto-fill,minmax(280px,1fr))"></div>
+    <p class="muted" id="videoEmpty">Videos are on their way…</p>
+  </section>
+
+  <!-- ================= STUDENT STORIES ================= -->
+  <section id="view-stories" class="view" hidden>
+    <div class="page-head">
+      <h2 class="page-title">Student Stories</h2>
+      <p class="page-sub">Private — password required</p>
+    </div>
+
+    <div class="panel" id="storiesGate">
+      <form id="storiesUnlock" autocomplete="off">
+        <label class="field"><span>Access password</span>
+          <input id="storiesPass" type="password" required placeholder="Enter access password"></label>
+        <button class="btn" type="submit">Unlock</button>
+        <p class="status" id="storiesStatus" role="status"></p>
+      </form>
+    </div>
+
+    <div id="storiesBody" hidden>
+      <div class="panel" style="margin-bottom:26px">
+        <form id="storyForm" autocomplete="off">
+          <label class="field"><span>Student name</span>
+            <input id="storyStudent" type="text" maxlength="70" required placeholder="Full name"></label>
+          <label class="field"><span>Title (optional)</span>
+            <input id="storyTitle" type="text" maxlength="90" placeholder="e.g. What Sir taught me"></label>
+          <label class="field"><span>Message</span>
+            <textarea id="storyMsg" maxlength="4000" placeholder="Write your full message here…"></textarea></label>
+          <label class="field"><span>Attach a file (PDF / DOC / image, max 8 MB)</span>
+            <input id="storyFile" type="file" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png,.webp,.txt"></label>
+          <button class="btn" type="submit">Submit story</button>
+          <p class="status" id="storyStatus" role="status"></p>
+        </form>
+      </div>
+      <div id="storyList"></div>
+    </div>
+  </section>
+
+  <!-- ================= ADMIN ================= -->
+  <section id="view-admin" class="view" hidden>
+    <div class="page-head">
+      <h2 class="page-title">Admin</h2>
+      <p class="page-sub">Manage everything without touching the backend</p>
+    </div>
+
+    <div class="panel" id="adminLogin">
+      <form id="adminForm" autocomplete="off">
+        <label class="field"><span>Admin password</span>
+          <input id="adminPass" type="password" required></label>
+        <button class="btn" type="submit">Log in</button>
+        <p class="status" id="adminMsg" role="status"></p>
+      </form>
+      <hr style="border:0;border-top:1px dashed #d9c6c9;margin:22px 0">
+      <button class="btn ghost small" id="forgotBtn" type="button" style="color:var(--wine);border-color:var(--wine)">Forgot password?</button>
+      <div id="forgotBox" hidden style="margin-top:16px">
+        <label class="field"><span id="secQText">Security question</span>
+          <input id="secA" type="text" placeholder="Your answer"></label>
+        <label class="field"><span>New password</span>
+          <input id="newPass" type="password" placeholder="New password (min 6 chars)"></label>
+        <button class="btn small" id="resetBtn" type="button">Reset password</button>
+        <p class="status" id="resetMsg" role="status"></p>
+      </div>
+    </div>
+
+    <div id="adminDash" hidden>
+      <div class="tabs" id="adminTabs">
+        <button class="tab active" data-tab="wishes">Wishes</button>
+        <button class="tab" data-tab="photos">Photos</button>
+        <button class="tab" data-tab="videos">Videos</button>
+        <button class="tab" data-tab="stories">Student Stories</button>
+        <button class="tab" data-tab="visitors">Visitors</button>
+        <button class="tab" data-tab="settings">Settings</button>
+        <button class="tab" id="logoutBtn" style="margin-left:auto">Log out</button>
+      </div>
+      <div class="panel" id="adminPanel"></div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ================= IMAGE MODAL ================= -->
+<div class="modal" id="imgModal" hidden>
+  <button class="close" id="imgModalClose" aria-label="Close">×</button>
+  <img id="imgModalSrc" alt="">
+</div>
+
+<script>
+(function () {
+"use strict";
+
+/* ============================================================
+   1. CONFIG  —  PASTE YOUR APPS SCRIPT WEB APP URL BELOW
+   ============================================================ */
+var API_URL = "PASTE_YOUR_APPS_SCRIPT_WEB_APP_URL_HERE";
+
+var CONFIG = {
+  name: "Rana Chandra Pratap Singh Sir",
+  from: "With Respect & Gratitude",
+  wish: "Dear Rana Chandra Pratap Singh Sir,\n\nSome people inspire us through their words,\nbut you inspire us through your actions.\n\nYour courage, discipline and dedication\nare lessons that will stay with us forever.\n\nMay your life always be filled with happiness,\ngood health, success and countless beautiful moments.\n\nHappy Birthday, Sir! ❤️\nWith Respect & Gratitude.",
+  letter: [
+    "Dear Rana Chandra Pratap Singh Sir,",
+    "I am bad at speeches so this is a website. (Yes, I made a website. Yes, I know.) But some people deserve more than an ordinary birthday message, and you are one of them.",
+    "Every year I try to say it properly, and every year it somehow comes out as just 'Happy Birthday, Sir!' with too many exclamation marks. So here it is, slowly and sincerely: I am genuinely grateful to have your guidance and mentorship.",
+    "Thank you for guiding us, encouraging us and reminding us that discipline, courage, patience and commitment matter — not only when things are easy, but especially when they are difficult.",
+    "Your service in the Indian Army and your association with the Special Forces command deep respect. What inspires us just as much is the way you share your experience and guide those who look up to you.",
+    "I hope the year ahead brings you excellent health, happiness, peace of mind and success in every endeavour.",
+    "Happy Birthday once again, Rana Chandra Pratap Singh Sir. With heartfelt respect, gratitude and best wishes."
+  ]
+};
+
+/* ============================================================
+   2. HELPERS
+   ============================================================ */
+var $ = function (id) { return document.getElementById(id); };
+var reduce = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+
+var state = {
+  token: sessionStorage.getItem("rcps_token") || "",
+  deviceId: (function () {
+    var d = localStorage.getItem("rcps_device");
+    if (!d) { d = "dev-" + Math.random().toString(36).slice(2, 10) + Date.now().toString(36); localStorage.setItem("rcps_device", d); }
+    return d;
+  })(),
+  ip: "",
+  adminTab: "wishes"
+};
+
+function api(action, payload, token) {
+  if (API_URL.indexOf("PASTE_") === 0) {
+    return Promise.reject(new Error("API_URL is not configured in index.html"));
+  }
+  return fetch(API_URL, {
+    method: "POST",
+    headers: { "Content-Type": "text/plain;charset=utf-8" },
+    body: JSON.stringify({ action: action, payload: payload || {}, token: token === undefined ? state.token : token })
+  }).then(function (r) {
+    if (!r.ok) throw new Error("Network error " + r.status);
+    return r.text();
+  }).then(function (txt) {
+    var j;
+    try { j = JSON.parse(txt); } catch (e) { throw new Error("Bad server response"); }
+    if (!j.ok) throw new Error(j.error || "Request failed");
+    return j.data;
+  });
+}
+
+function esc(s) {
+  return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+    return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+  });
+}
+function setStatus(el, msg, isErr) {
+  if (!el) return;
+  el.textContent = msg || "";
+  el.classList.toggle("err", !!isErr);
+}
+function fmtDate(v) {
+  if (!v) return "";
+  var d = new Date(v);
+  return isNaN(d) ? String(v) : d.toLocaleString();
+}
+
+/* ============================================================
+   3. STATIC CONTENT
+   ============================================================ */
+(function fillStatic() {
+  var h = new Date().getHours();
+  var g = h >= 5 && h < 12 ? "Good morning"
+        : h >= 12 && h < 17 ? "Good afternoon"
+        : h >= 17 && h < 21 ? "Good evening" : "Hello";
+  $("forLine").textContent = g + ", " + CONFIG.name;
+  $("signOut").textContent = CONFIG.from;
+  $("wishOut").textContent = CONFIG.wish;
+
+  var lo = $("letterOut");
+  CONFIG.letter.forEach(function (t) {
+    var p = document.createElement("p");
+    p.textContent = t;
+    lo.appendChild(p);
+  });
+})();
+
+/* ============================================================
+   4. DRAWER / ROUTER
+   ============================================================ */
+var drawer = $("drawer"), scrim = $("scrim"), menuBtn = $("menuBtn");
+
+function openDrawer() {
+  drawer.classList.add("open");
+  scrim.hidden = false;
+  menuBtn.setAttribute("aria-expanded", "true");
+}
+function closeDrawer() {
+  drawer.classList.remove("open");
+  scrim.hidden = true;
+  menuBtn.setAttribute("aria-expanded", "false");
+}
+menuBtn.addEventListener("click", openDrawer);
+$("drawerClose").addEventListener("click", closeDrawer);
+scrim.addEventListener("click", closeDrawer);
+document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeDrawer(); });
+
+var VIEWS = ["home", "wishes", "photos", "videos", "stories", "admin"];
+
+function route() {
+  var h = (location.hash || "#home").slice(1).split("?")[0];
+  if (VIEWS.indexOf(h) === -1) h = "home";
+  VIEWS.forEach(function (v) { $("view-" + v).hidden = (v !== h); });
+  closeDrawer();
+  window.scrollTo(0, 0);
+  onEnter(h);
+}
+window.addEventListener("hashchange", route);
+
+function onEnter(view) {
+  if (view === "wishes") loadWishes();
+  if (view === "photos") loadPhotos();
+  if (view === "videos") loadVideos();
+  if (view === "stories") prepareStories();
+  if (view === "admin") prepareAdmin();
+}
+
+/* ============================================================
+   5. VISITOR LOG
+   ============================================================ */
+function fetchIp() {
+  return fetch("https://api.ipify.org?format=json")
+    .then(function (r) { return r.json(); })
+    .then(function (j) { return j.ip || ""; })
+    .catch(function () { return ""; });
+}
+
+function logVisit(action, page) {
+  api("logVisit", {
+    deviceId: state.deviceId,
+    ip: state.ip,
+    device: navigator.userAgent,
+    name: localStorage.getItem("rcps_name") || "",
+    action: action || "view",
+    page: page || location.hash || "#home"
+  }).catch(function () { /* silent */ });
+}
+
+/* ============================================================
+   6. WISHES
+   ============================================================ */
+function wishCard(w) {
+  var d = document.createElement("article");
+  d.className = "wish-card";
+  d.innerHTML =
+    '<p class="who">' + esc(w.name) + '</p>' +
+    '<p class="txt">' + esc(w.message) + '</p>' +
+    '<p class="when">' + esc(fmtDate(w.createdAt)) + '</p>';
+  return d;
+}
+
+function loadWishes() {
+  var list = $("wishList"), empty = $("wishEmpty");
+  empty.hidden = true;
+  api("listWishes").then(function (rows) {
+    list.innerHTML = "";
+    if (!rows || !rows.length) { empty.hidden = false; return; }
+    rows.forEach(function (w) { list.appendChild(wishCard(w)); });
+  }).catch(function (e) {
+    list.innerHTML = "";
+    empty.hidden = false;
+    empty.textContent = "Could not load wishes — " + e.message;
+  });
+}
+
+$("wishForm").addEventListener("submit", function (e) {
+  e.preventDefault();
+  var name = $("wishName").value.trim();
+  var msg = $("wishMsg").value.trim();
+  var st = $("wishStatus");
+  if (!name || !msg) { setStatus(st, "Please fill both fields.", true); return; }
+
+  setStatus(st, "Sending…");
+  api("addWish", {
+    name: name, message: msg, deviceId: state.deviceId,
+    ip: state.ip, device: navigator.userAgent
+  }).then(function (res) {
+    localStorage.setItem("rcps_name", name);
+    setStatus(st, "Thank you! Your wish is live. (" + res.remaining + " left)");
+    $("wishMsg").value = "";
+    loadWishes();
+    burst(window.innerWidth / 2, window.innerHeight * 0.4, 90);
+  }).catch(function (err) {
+    setStatus(st, err.message, true);
+  });
+});
+
+/* ============================================================
+   7. PHOTOS
+   ============================================================ */
+function loadPhotos() {
+  var grid = $("photoGrid"), empty = $("photoEmpty");
+  empty.hidden = true;
+  api("listPhotos").then(function (rows) {
+    grid.innerHTML = "";
+    if (!rows || !rows.length) { empty.hidden = false; return; }
+    rows.forEach(function (p) {
+      var fig = document.createElement("figure");
+      fig.className = "ph";
+      var img = document.createElement("img");
+      img.loading = "lazy";
+      img.src = p.url;
+      img.alt = p.name || "Photo";
+      img.addEventListener("click", function () { openImg(p.url); });
+      var cap = document.createElement("figcaption");
+      cap.textContent = p.name || "";
+      fig.appendChild(img);
+      fig.appendChild(cap);
+      grid.appendChild(fig);
+    });
+  }).catch(function (e) {
+    empty.hidden = false;
+    empty.textContent = "Could not load photos — " + e.message;
+  });
+}
+
+function openImg(src) {
+  $("imgModalSrc").src = src;
+  $("imgModal").hidden = false;
+}
+$("imgModalClose").addEventListener("click", function () { $("imgModal").hidden = true; });
+$("imgModal").addEventListener("click", function (e) {
+  if (e.target === $("imgModal")) $("imgModal").hidden = true;
+});
+
+/* ============================================================
+   8. VIDEOS
+   ============================================================ */
+function loadVideos() {
+  var grid = $("videoGrid"), empty = $("videoEmpty");
+  empty.hidden = true;
+  api("listVideos").then(function (rows) {
+    grid.innerHTML = "";
+    if (!rows || !rows.length) { empty.hidden = false; return; }
+    rows.forEach(function (v) {
+      var card = document.createElement("div");
+      card.className = "vcard";
+      var fr = document.createElement("iframe");
+      fr.src = v.url;
+      fr.loading = "lazy";
+      fr.allow = "autoplay; fullscreen";
+      fr.title = v.name || "Video";
+      var cap = document.createElement("p");
+      cap.textContent = v.name || "";
+      card.appendChild(fr);
+      card.appendChild(cap);
+      grid.appendChild(card);
+    });
+  }).catch(function (e) {
+    empty.hidden = false;
+    empty.textContent = "Could not load videos — " + e.message;
+  });
+}
+
+/* ============================================================
+   9. STUDENT STORIES (password gate)
+   ============================================================ */
+function prepareStories() {
+  if (state.token) {
+    $("storiesGate").hidden = true;
+    $("storiesBody").hidden = false;
+    loadStories();
+  } else {
+    $("storiesGate").hidden = false;
+    $("storiesBody").hidden = true;
+  }
+}
+
+$("storiesUnlock").addEventListener("submit", function (e) {
+  e.preventDefault();
+  var st = $("storiesStatus");
+  setStatus(st, "Checking…");
+  api("login", { password: $("storiesPass").value }, "").then(function (res) {
+    state.token = res.token;
+    sessionStorage.setItem("rcps_token", res.token);
+    setStatus(st, "");
+    $("storiesPass").value = "";
+    prepareStories();
+    prepareAdmin();
+  }).catch(function (err) { setStatus(st, err.message, true); });
+});
+
+function loadStories() {
+  var wrap = $("storyList");
+  wrap.innerHTML = '<p class="muted" style="color:#fff">Loading…</p>';
+  api("adminList", { type: "stories" }).then(function (rows) {
+    wrap.innerHTML = "";
+    if (!rows || !rows.length) {
+      wrap.innerHTML = '<p class="muted" style="color:#fff">No stories yet.</p>';
+      return;
+    }
+    var grid = document.createElement("div");
+    grid.className = "grid";
+    grid.style.gridTemplateColumns = "1fr";
+    rows.forEach(function (s) {
+      var d = document.createElement("article");
+      d.className = "wish-card";
+      var link = s.url ? '<a href="' + esc(s.url) + '" target="_blank" rel="noopener">Open attachment ↗</a>' : "";
+      d.innerHTML =
+        '<p class="who">' + esc(s.student) + (s.title ? " — " + esc(s.title) : "") + '</p>' +
+        '<p class="txt">' + esc(s.message || "") + '</p>' +
+        '<p class="when">' + esc(fmtDate(s.createdAt)) + ' · ' + link + '</p>';
+      grid.appendChild(d);
+    });
+    wrap.appendChild(grid);
+  }).catch(function (e) {
+    wrap.innerHTML = '<p class="muted" style="color:#fff">' + esc(e.message) + '</p>';
+  });
+}
+
+function readFileB64(file) {
+  return new Promise(function (res, rej) {
+    var fr = new FileReader();
+    fr.onload = function () { res(String(fr.result).split(",")[1]); };
+    fr.onerror = function () { rej(new Error("Could not read file")); };
+    fr.readAsDataURL(file);
+  });
+}
+
+$("storyForm").addEventListener("submit", function (e) {
+  e.preventDefault();
+  var st = $("storyStatus");
+  var student = $("storyStudent").value.trim();
+  var title = $("storyTitle").value.trim();
+  var msg = $("storyMsg").value.trim();
+  var fileInput = $("storyFile");
+  var file = fileInput.files && fileInput.files[0];
+
+  if (!student) { setStatus(st, "Student name is required.", true); return; }
+  if (!msg && !file) { setStatus(st, "Write a message or attach a file.", true); return; }
+  if (file && file.size > 8 * 1024 * 1024) { setStatus(st, "File must be under 8 MB.", true); return; }
+
+  setStatus(st, "Uploading…");
+
+  var p = { kind: "stories", student: student, title: title, message: msg };
+  var prep = file
+    ? readFileB64(file).then(function (b64) {
+        p.base64 = b64;
+        p.fileName = file.name;
+        p.mimeType = file.type || "application/octet-stream";
+      })
+    : Promise.resolve();
+
+  prep.then(function () { return api("uploadStory", p); })
+    .then(function () {
+      setStatus(st, "Thank you! Your story has been saved.");
+      $("storyForm").reset();
+      loadStories();
+    })
+    .catch(function (err) { setStatus(st, err.message, true); });
+});
+
+/* ============================================================
+   10. ADMIN
+   ============================================================ */
+function prepareAdmin() {
+  if (state.token) {
+    $("adminLogin").hidden = true;
+    $("adminDash").hidden = false;
+    renderAdmin(state.adminTab);
+  } else {
+    $("adminLogin").hidden = false;
+    $("adminDash").hidden = true;
+  }
+}
+
+$("adminForm").addEventListener("submit", function (e) {
+  e.preventDefault();
+  var st = $("adminMsg");
+  setStatus(st, "Checking…");
+  api("login", { password: $("adminPass").value }, "").then(function (res) {
+    state.token = res.token;
+    sessionStorage.setItem("rcps_token", res.token);
+    $("adminPass").value = "";
+    setStatus(st, "");
+    prepareAdmin();
+    prepareStories();
+    $("topStatus").textContent = "admin";
+  }).catch(function (err) { setStatus(st, err.message, true); });
+});
+
+$("logoutBtn").addEventListener("click", function () {
+  api("logout", {}).catch(function () {});
+  state.token = "";
+  sessionStorage.removeItem("rcps_token");
+  $("topStatus").textContent = "";
+  prepareAdmin();
+  prepareStories();
+});
+
+/* ---- forgot password ---- */
+$("forgotBtn").addEventListener("click", function () {
+  var box = $("forgotBox");
+  box.hidden = !box.hidden;
+  if (box.hidden) return;
+  setStatus($("resetMsg"), "Loading security question…");
+  api("getSecurityQuestion", {}, "").then(function (res) {
+    $("secQText").textContent = res.question || "Security question";
+    setStatus($("resetMsg"), "");
+  }).catch(function (e) { setStatus($("resetMsg"), e.message, true); });
+});
+
+$("resetBtn").addEventListener("click", function () {
+  var st = $("resetMsg");
+  var answer = $("secA").value.trim();
+  var np = $("newPass").value;
+  if (!answer || np.length < 6) { setStatus(st, "Answer and a 6+ character password are required.", true); return; }
+  setStatus(st, "Resetting…");
+  api("resetPassword", { answer: answer, newPassword: np }, "").then(function () {
+    setStatus(st, "Password reset. You can log in now.");
+    $("secA").value = ""; $("newPass").value = "";
+  }).catch(function (e) { setStatus(st, e.message, true); });
+});
+
+/* ---- tabs ---- */
+$("adminTabs").addEventListener("click", function (e) {
+  var btn = e.target.closest(".tab");
+  if (!btn || !btn.dataset.tab) return;
+  Array.prototype.forEach.call(document.querySelectorAll("#adminTabs .tab"), function (t) {
+    t.classList.toggle("active", t === btn);
+  });
+  state.adminTab = btn.dataset.tab;
+  renderAdmin(state.adminTab);
+});
+
+/* ---- admin panel renderer ---- */
+function renderAdmin(tab) {
+  var panel = $("adminPanel");
+  panel.innerHTML = '<p class="muted">Loading…</p>';
+
+  if (tab === "settings") { renderSettings(panel); return; }
+  if (tab === "visitors") { renderVisitors(panel); return; }
+
+  api("adminList", { type: tab }).then(function (rows) {
+    if (!rows || !rows.length) { panel.innerHTML = '<p class="muted">Nothing here yet.</p>'; return; }
+    panel.innerHTML = "";
+
+    var bulk = document.createElement("div");
+    bulk.className = "bulkbar";
+    bulk.innerHTML = '<span>Bulk actions for selected rows →</span>' +
+      '<button class="btn small" data-bulk="show">Show</button>' +
+      '<button class="btn small" data-bulk="hide">Hide</button>' +
+      '<button class="btn small danger" data-bulk="delete">Delete</button>';
+    panel.appendChild(bulk);
+
+    rows.forEach(function (r) { panel.appendChild(adminRow(tab, r)); });
+
+    bulk.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-bulk]");
+      if (!b) return;
+      var ids = Array.prototype.slice.call(panel.querySelectorAll("input[type=checkbox]:checked"))
+        .map(function (c) { return c.value; });
+      if (!ids.length) { alert("Select at least one row."); return; }
+      if (b.dataset.bulk === "delete" && !confirm("Delete " + ids.length + " item(s) permanently?")) return;
+      api("bulkAction", { type: tab, ids: ids, op: b.dataset.bulk })
+        .then(function () { renderAdmin(tab); })
+        .catch(function (err) { alert(err.message); });
+    });
+  }).catch(function (e) {
+    panel.innerHTML = '<p class="muted" style="color:#b0102a">' + esc(e.message) + '</p>';
+  });
+}
+
+function adminRow(type, r) {
+  var row = document.createElement("div");
+  row.className = "arow";
+
+  var cb = document.createElement("input");
+  cb.type = "checkbox";
+  cb.value = r.id;
+  row.appendChild(cb);
+
+  if (type === "photos" && r.url) {
+    var im = document.createElement("img");
+    im.className = "thumb";
+    im.src = r.url;
+    im.alt = "";
+    row.appendChild(im);
+  }
+
+  var body = document.createElement("div");
+  body.className = "body";
+
+  var title = type === "wishes" ? r.name
+            : type === "stories" ? (r.student + (r.title ? " — " + r.title : ""))
+            : (r.name || "Untitled");
+
+  var html = "<strong>" + esc(title) + "</strong>" +
+    '<span class="pill ' + esc(r.status) + '">' + esc(r.status) + '</span>';
+  html += "<p>" + esc(type === "wishes" ? r.message : (r.message || r.url || "")) + "</p>";
+  html += '<p style="font-size:11px;color:#8b7a7e">' + esc(fmtDate(r.createdAt)) + "</p>";
+  body.innerHTML = html;
+  row.appendChild(body);
+
+  var actions = document.createElement("div");
+  actions.className = "actions";
+
+  var toggle = document.createElement("button");
+  toggle.className = "btn small";
+  toggle.textContent = r.status === "visible" ? "Hide" : "Show";
+  toggle.addEventListener("click", function () {
+    api("setStatus", { type: type, id: r.id, status: r.status === "visible" ? "hidden" : "visible" })
+      .then(function () { renderAdmin(type); })
+      .catch(function (e) { alert(e.message); });
+  });
+  actions.appendChild(toggle);
+
+  var del = document.createElement("button");
+  del.className = "btn small danger";
+  del.textContent = "Delete";
+  del.addEventListener("click", function () {
+    if (!confirm("Delete this item?")) return;
+    api("deleteItem", { type: type, id: r.id })
+      .then(function () { renderAdmin(type); })
+      .catch(function (e) { alert(e.message); });
+  });
+  actions.appendChild(del);
+
+  row.appendChild(actions);
+  return row;
+}
+
+function renderVisitors(panel) {
+  api("adminList", { type: "visitors" }).then(function (rows) {
+    if (!rows || !rows.length) { panel.innerHTML = '<p class="muted">No visits logged yet.</p>'; return; }
+    var html = '<table class="vtable"><thead><tr>' +
+      '<th>Time</th><th>Name</th><th>IP</th><th>Device ID</th><th>Page</th><th>Device</th>' +
+      '</tr></thead><tbody>';
+    rows.slice(0, 500).forEach(function (v) {
+      html += "<tr><td>" + esc(fmtDate(v.time)) + "</td><td>" + esc(v.name || "—") +
+              "</td><td>" + esc(v.ip || "—") + "</td><td>" + esc(v.deviceId || "—") +
+              "</td><td>" + esc(v.page || "") + "</td><td>" + esc((v.device || "").slice(0, 70)) + "</td></tr>";
+    });
+    html += "</tbody></table>";
+    panel.innerHTML = html;
+  }).catch(function (e) {
+    panel.innerHTML = '<p class="muted">' + esc(e.message) + '</p>';
+  });
+}
+
+function renderSettings(panel) {
+  panel.innerHTML =
+    '<h3 style="font-family:var(--marker);margin:0 0 12px">Change admin password</h3>' +
+    '<label class="field"><span>Current password</span><input id="setOldPass" type="password"></label>' +
+    '<label class="field"><span>New password (min 6)</span><input id="setNewPass" type="password"></label>' +
+    '<button class="btn small" id="setPassBtn" type="button">Update password</button>' +
+    '<p class="status" id="setPassMsg" style="color:#7a0f26"></p>' +
+
+    '<hr style="border:0;border-top:1px dashed #d9c6c9;margin:24px 0">' +
+    '<h3 style="font-family:var(--marker);margin:0 0 12px">Security question</h3>' +
+    '<label class="field"><span>Question</span><input id="setSecQ" type="text"></label>' +
+    '<label class="field"><span>Answer</span><input id="setSecA" type="text"></label>' +
+    '<button class="btn small" id="setSecBtn" type="button">Save question &amp; answer</button>' +
+    '<p class="status" id="setSecMsg" style="color:#7a0f26"></p>' +
+
+    '<hr style="border:0;border-top:1px dashed #d9c6c9;margin:24px 0">' +
+    '<h3 style="font-family:var(--marker);margin:0 0 12px">Google Drive</h3>' +
+    '<p class="muted" style="padding:0 0 10px;text-align:left">' +
+      'Drop files into the <b>Photos</b> or <b>Videos</b> folder inside the main Drive folder, then press Sync.' +
+    '</p>' +
+    '<button class="btn small" id="syncBtn" type="button">Sync Drive folders</button>' +
+    '<p class="status" id="syncMsg" style="color:#7a0f26"></p>';
+
+  api("getSecurityQuestion", {}, "").then(function (r) {
+    if ($("setSecQ")) $("setSecQ").value = r.question || "";
+  }).catch(function () {});
+
+  $("setPassBtn").addEventListener("click", function () {
+    var st = $("setPassMsg");
+    setStatus(st, "Updating…");
+    api("changePassword", { oldPassword: $("setOldPass").value, newPassword: $("setNewPass").value })
+      .then(function () { setStatus(st, "Password updated."); $("setOldPass").value = ""; $("setNewPass").value = ""; })
+      .catch(function (e) { setStatus(st, e.message, true); });
+  });
+
+  $("setSecBtn").addEventListener("click", function () {
+    var st = $("setSecMsg");
+    setStatus(st, "Saving…");
+    api("updateSecurity", { question: $("setSecQ").value, answer: $("setSecA").value })
+      .then(function () { setStatus(st, "Security question updated."); $("setSecA").value = ""; })
+      .catch(function (e) { setStatus(st, e.message, true); });
+  });
+
+  $("syncBtn").addEventListener("click", function () {
+    var st = $("syncMsg");
+    setStatus(st, "Syncing…");
+    api("syncDrive").then(function (r) {
+      setStatus(st, "Added " + r.photos + " photo(s) and " + r.videos + " video(s).");
+    }).catch(function (e) { setStatus(st, e.message, true); });
+  });
+}
+
+/* ============================================================
+   11. CONFETTI
+   ============================================================ */
+var cv = $("bits"), cx = cv.getContext("2d"), bits = [], raf = null;
+var cols = ["#f2c46d", "#fffaf7", "#f5b5bf", "#1d0c10", "#f2c46d"];
+
+function sizeCanvas() {
+  var dpr = Math.min(2, window.devicePixelRatio || 1);
+  cv.width = Math.floor(window.innerWidth * dpr);
+  cv.height = Math.floor(window.innerHeight * dpr);
+  cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+sizeCanvas();
+
+function burst(x, y, n) {
+  if (reduce) n = Math.max(8, Math.round(n / 4));
+  for (var i = 0; i < n; i++) {
+    var a = Math.random() * Math.PI * 2, sp = 3 + Math.random() * 10;
+    bits.push({
+      x: x, y: y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 8,
+      w: 6 + Math.random() * 8, h: 5 + Math.random() * 8,
+      r: Math.random() * 6, vr: Math.random() * 0.4 - 0.2,
+      c: cols[(Math.random() * cols.length) | 0], life: 0, max: 100 + Math.random() * 80
+    });
+  }
+  if (!raf) raf = requestAnimationFrame(tick);
+}
+
+function tick() {
+  cx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+  bits = bits.filter(function (b) { return b.life < b.max && b.y < window.innerHeight + 40; });
+  bits.forEach(function (b) {
+    b.life++; b.vy += 0.3; b.vx *= 0.99;
+    b.x += b.vx; b.y += b.vy; b.r += b.vr;
+    cx.save();
+    cx.translate(b.x, b.y); cx.rotate(b.r);
+    cx.globalAlpha = Math.max(0, 1 - b.life / b.max);
+    cx.fillStyle = b.c;
+    cx.fillRect(-b.w / 2, -b.h / 2, b.w, b.h);
+    cx.restore();
+  });
+  if (bits.length) raf = requestAnimationFrame(tick);
+  else { raf = null; cx.clearRect(0, 0, window.innerWidth, window.innerHeight); }
+}
+
+/* ============================================================
+   12. SCRATCH CARD
+   ============================================================ */
+var foil = $("foil"), fc = foil.getContext("2d"), area = $("cardArea"), hook = $("hook");
+var isDown = false, scratched = false, revealed = false, moves = 0, last = null;
+var hookBefore = hook.innerHTML;
+
+function paintFoil() {
+  var w = area.clientWidth, h = area.clientHeight;
+  if (!w || !h) return;
+  var dpr = Math.min(2, window.devicePixelRatio || 1);
+  foil.width = Math.floor(w * dpr);
+  foil.height = Math.floor(h * dpr);
+  fc.setTransform(dpr, 0, 0, dpr, 0, 0);
+  fc.globalCompositeOperation = "source-over";
+
+  var g = fc.createLinearGradient(0, 0, w, h);
+  g.addColorStop(0, "#c9972f"); g.addColorStop(0.5, "#f6dc94"); g.addColorStop(1, "#b98524");
+  fc.fillStyle = g; fc.fillRect(0, 0, w, h);
+
+  for (var i = 0; i < 420; i++) {
+    fc.fillStyle = "rgba(" + (Math.random() > 0.5 ? "255,255,255," : "23,21,26,") + (Math.random() * 0.12) + ")";
+    fc.fillRect(Math.random() * w, Math.random() * h, 1 + Math.random() * 20, 1);
+  }
+
+  var fs = Math.min(64, w * 0.17);
+  fc.fillStyle = "#1d0c10";
+  fc.textAlign = "center"; fc.textBaseline = "middle";
+  fc.save();
+  fc.translate(w / 2, h / 2); fc.rotate(-0.05);
+  fc.font = fs + 'px "Caveat Brush","Comic Sans MS",cursive';
+  fc.fillText("SCRATCH ME", 0, -fs * 0.3);
+  fc.font = Math.max(13, fs * 0.3) + 'px "Special Elite","Courier New",monospace';
+  fc.fillText("your gift is under here", 0, fs * 0.55);
+  fc.restore();
+}
+
+function ensureFoil() { if (!scratched && !revealed) paintFoil(); }
+
+function pos(e) {
+  if (typeof e.offsetX === "number" && typeof e.offsetY === "number") return { x: e.offsetX, y: e.offsetY };
+  var r = foil.getBoundingClientRect();
+  return { x: e.clientX - r.left, y: e.clientY - r.top };
+}
+
+function scratch(e) {
+  var p = pos(e);
+  fc.globalCompositeOperation = "destination-out";
+  fc.beginPath(); fc.arc(p.x, p.y, 26, 0, Math.PI * 2); fc.fill();
+  if (last) {
+    fc.lineWidth = 52; fc.lineCap = "round";
+    fc.beginPath(); fc.moveTo(last.x, last.y); fc.lineTo(p.x, p.y); fc.stroke();
+  }
+  last = p;
+}
+
+function cleared() {
+  var w = foil.width, h = foil.height;
+  if (!w || !h) return 0;
+  var d, n = 0, tot = 0, step = 16;
+  try { d = fc.getImageData(0, 0, w, h).data; } catch (e) { return 0; }
+  for (var y = 0; y < h; y += step)
+    for (var x = 0; x < w; x += step) { tot++; if (d[(y * w + x) * 4 + 3] < 40) n++; }
+  return tot ? n / tot : 0;
+}
+
+function reveal() {
+  if (revealed) return;
+  revealed = true; scratched = true; isDown = false; last = null;
+  foil.classList.add("gone");
+  $("skip").hidden = true;
+  $("cue").hidden = false;
+  hook.innerHTML = '<span class="hk">Happy birthday,</span> <span class="hl"></span>';
+  hook.querySelector(".hl").textContent = CONFIG.name;
+  hook.classList.remove("pop"); void hook.offsetWidth; hook.classList.add("pop");
+  var r = area.getBoundingClientRect();
+  burst(r.left + r.width / 2, r.top + r.height * 0.45, 170);
+}
+
+foil.addEventListener("pointerdown", function (e) {
+  if (revealed) return;
+  isDown = true; scratched = true; last = null;
+  try { foil.setPointerCapture(e.pointerId); } catch (err) {}
+  scratch(e);
+});
+foil.addEventListener("pointermove", function (e) {
+  if (!isDown || revealed) return;
+  scratch(e);
+  if (++moves % 10 === 0 && cleared() > 0.5) reveal();
+});
+function endStroke() {
+  if (!isDown) return;
+  isDown = false; last = null;
+  if (!revealed && scratched && cleared() > 0.5) reveal();
+}
+foil.addEventListener("pointerup", endStroke);
+foil.addEventListener("pointercancel", endStroke);
+foil.addEventListener("keydown", function (e) {
+  if (e.key === "Enter" || e.key === " " || e.key === "Spacebar") { e.preventDefault(); reveal(); }
+});
+$("skip").addEventListener("click", reveal);
+$("cue").addEventListener("click", function () { location.hash = "#wishes"; });
+
+/* ============================================================
+   13. CAKE
+   ============================================================ */
+(function cake() {
+  var candles = Array.prototype.slice.call(document.querySelectorAll(".candle"));
+  var wishEl = $("cakeWish");
+  var blown = 0, running = false;
+
+  candles.forEach(function (c) {
+    c.addEventListener("click", function () {
+      if (c.classList.contains("blown") || running) return;
+      c.classList.add("blown");
+      blown++;
+      var r = c.getBoundingClientRect();
+      burst(r.left + r.width / 2, r.top + 18, 14);
+      if (blown === candles.length) {
+        running = true;
+        setTimeout(function () {
+          wishEl.hidden = false;
+          burst(window.innerWidth / 2, window.innerHeight * 0.55, 200);
+        }, 420);
+      }
+    });
+  });
+})();
+
+/* ============================================================
+   14. BOOT
+   ============================================================ */
+function boot() {
+  if (API_URL.indexOf("PASTE_") === 0) {
+    $("topStatus").textContent = "API not configured";
+    console.warn("Set API_URL in index.html to your Apps Script Web App URL.");
+  }
+  if (state.token) $("topStatus").textContent = "admin";
+
+  fetchIp().then(function (ip) {
+    state.ip = ip;
+    logVisit("view", location.hash || "#home");
+  });
+
+  /* main hero photo = first visible photo from Drive */
+  api("listPhotos").then(function (rows) {
+    if (rows && rows.length) {
+      $("revealPic").src = rows[0].url;
+    }
+  }).catch(function () {});
+
+  $("revealPic").addEventListener("error", function () {
+    $("revealPic").style.background = "#d9d7d0";
+  });
+
+  document.fonts && document.fonts.ready
+    ? document.fonts.ready.then(ensureFoil)
+    : ensureFoil();
+
+  route();
+}
+
+window.addEventListener("resize", function () {
+  sizeCanvas();
+  clearTimeout(window.__rz);
+  window.__rz = setTimeout(ensureFoil, 180);
+});
+
+boot();
+
+})();
+</script>
+</body>
+</html>
