@@ -25,7 +25,6 @@
 }
 
 * { box-sizing: border-box; }
-
 html { scroll-behavior: smooth; }
 
 body {
@@ -49,70 +48,50 @@ button { font: inherit; }
   position: relative;
 }
 
-:focus-visible {
-  outline: 3px solid var(--gold);
-  outline-offset: 3px;
-}
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
 
 .paper { position: relative; isolation: isolate; }
 .paper::before {
   content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
+  position: absolute; inset: 0; z-index: -1;
   background: var(--sheet);
   filter: url(#rough);
   box-shadow: 2px 4px 0 rgba(29,12,16,.12), 0 14px 28px rgba(29,12,16,.12);
 }
 
 .tape {
-  position: absolute;
-  width: 96px; height: 28px;
+  position: absolute; width: 96px; height: 28px;
   background: var(--tape);
-  top: -14px; left: 50%;
-  margin-left: -48px;
+  top: -14px; left: 50%; margin-left: -48px;
   transform: rotate(-4deg);
   box-shadow: 0 1px 3px rgba(0,0,0,.15);
   clip-path: polygon(0 8%,4% 0,8% 10%,100% 0,96% 50%,100% 100%,6% 92%,0 100%,3% 50%);
-  z-index: 3;
-  pointer-events: none;
+  z-index: 3; pointer-events: none;
 }
 .tape.r { transform: rotate(5deg); }
 
 .hl {
   background: linear-gradient(176deg,transparent 8%,var(--gold) 10% 90%,transparent 92%);
-  padding: 0 .14em;
-  color: var(--ink);
+  padding: 0 .14em; color: var(--ink);
 }
-
 .paper, .note { color: var(--ink); }
 
 /* HERO */
 .hero2 {
   min-height: 100svh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  justify-content: safe center;
-  gap: 12px;
-  padding-block: 32px 22px;
-  text-align: center;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center; justify-content: safe center;
+  gap: 12px; padding-block: 32px 22px; text-align: center;
 }
 .for {
   font-family: var(--hand);
   font-size: clamp(1.9rem,5.4vw,2.6rem);
-  line-height: 1.05;
-  color: var(--gold);
-  margin: 0;
-  transform: rotate(-2.5deg);
-  max-width: 22ch;
+  line-height: 1.05; color: var(--gold); margin: 0;
+  transform: rotate(-2.5deg); max-width: 22ch;
 }
 h1 {
-  font-family: var(--marker);
-  font-weight: 400;
-  margin: 0;
-  line-height: 1;
+  font-family: var(--marker); font-weight: 400;
+  margin: 0; line-height: 1;
   font-size: clamp(2.4rem,10.5vw,5.4rem);
   text-wrap: balance;
 }
@@ -125,48 +104,38 @@ h1.pop { animation: pop .7s cubic-bezier(.3,1.5,.5,1); }
 
 /* SCRATCH CARD */
 .scratch {
-  width: min(100%,760px);
-  transform: rotate(-1.2deg);
-  padding: 22px clamp(14px,3vw,30px);
-  margin-top: 6px;
+  width: min(100%,760px); transform: rotate(-1.2deg);
+  padding: 22px clamp(14px,3vw,30px); margin-top: 6px;
 }
 .card-area {
   position: relative;
   display: grid;
   grid-template-columns: minmax(0,1fr) minmax(0,1fr);
-  gap: clamp(14px,3vw,28px);
-  align-items: center;
+  gap: clamp(14px,3vw,28px); align-items: center;
   min-height: 220px;
 }
 .rpic {
-  display: block;
-  width: 100%; height: auto;
+  display: block; width: 100%; height: auto;
   border: 8px solid var(--sheet);
   outline: 1px solid rgba(29,12,16,.18);
   background: #d9d7d0;
 }
 .wish {
-  margin: 0; padding: 0;
-  font-family: var(--marker);
+  margin: 0; padding: 0; font-family: var(--marker);
   font-size: clamp(1.05rem,3.6vw,1.9rem);
-  line-height: 1.12;
-  text-align: left;
-  overflow-wrap: anywhere;
+  line-height: 1.12; text-align: left; overflow-wrap: anywhere;
 }
 #foil {
   position: absolute; inset: 0;
   width: 100%; height: 100%;
-  cursor: crosshair;
-  touch-action: none;
-  transition: opacity .8s ease;
-  border-radius: 2px;
+  cursor: crosshair; touch-action: none;
+  transition: opacity .8s ease; border-radius: 2px;
 }
 #foil.gone { opacity: 0; pointer-events: none; }
 
 .skip {
-  background: none; border: 0; padding: 0;
-  margin-top: 4px; cursor: pointer;
-  font-family: var(--type); font-size: 13px;
+  background: none; border: 0; padding: 0; margin-top: 4px;
+  cursor: pointer; font-family: var(--type); font-size: 13px;
   color: var(--sheet);
   text-decoration: underline wavy var(--gold) 1.5px;
   text-underline-offset: 4px;
@@ -185,203 +154,138 @@ h1.pop { animation: pop .7s cubic-bezier(.3,1.5,.5,1); }
 
 /* PHOTO MARQUEE */
 .wall-title {
-  font-family: var(--marker);
-  font-weight: 400;
+  font-family: var(--marker); font-weight: 400;
   font-size: clamp(2.2rem,7vw,3.6rem);
-  margin: 56px 0 4px;
-  transform: rotate(1deg);
-  line-height: 1;
+  margin: 56px 0 4px; transform: rotate(1deg); line-height: 1;
 }
 .wall-hint {
-  font-family: var(--hand);
-  font-size: 1.7rem;
-  color: var(--gold);
-  margin: 0 0 4px;
+  font-family: var(--hand); font-size: 1.7rem;
+  color: var(--gold); margin: 0 0 4px;
 }
 .photo-count {
-  font-family: var(--type);
-  font-size: 13px;
-  color: var(--gold);
-  opacity: .78;
-  margin: 0 0 22px;
-  letter-spacing: .04em;
+  font-family: var(--type); font-size: 13px;
+  color: var(--gold); opacity: .78;
+  margin: 0 0 22px; letter-spacing: .04em;
 }
 
 .marquee {
-  position: relative;
-  overflow: hidden;
-  padding-block: 24px;
+  position: relative; overflow: hidden; padding-block: 24px;
   mask-image: linear-gradient(to right, transparent 0, #000 7%, #000 93%, transparent 100%);
   -webkit-mask-image: linear-gradient(to right, transparent 0, #000 7%, #000 93%, transparent 100%);
 }
 .marquee + .marquee { margin-top: 4px; }
 
 .marquee-track {
-  display: flex;
-  width: max-content;
+  display: flex; width: max-content;
   animation: scroll-left 70s linear infinite;
   will-change: transform;
 }
-.marquee-track.reverse {
-  animation-direction: reverse;
-  animation-duration: 82s;
-}
+.marquee-track.reverse { animation-direction: reverse; animation-duration: 82s; }
 @keyframes scroll-left {
   from { transform: translateX(0); }
-  to   { transform: translateX(-50%); }
+  to { transform: translateX(-50%); }
 }
 @media (hover: hover) {
   .marquee:hover .marquee-track { animation-play-state: paused; }
 }
 
 .marquee-item {
-  flex: 0 0 auto;
-  width: clamp(140px,22vw,200px);
-  margin-right: 22px;
-  background: var(--sheet);
+  flex: 0 0 auto; width: clamp(140px,22vw,200px);
+  margin-right: 22px; background: var(--sheet);
   padding: 10px 10px 12px;
-  box-shadow: 2px 4px 0 rgba(29,12,16,.1),
-              0 12px 26px rgba(29,12,16,.2);
-  cursor: pointer;
-  transform: rotate(var(--rot, 0deg));
+  box-shadow: 2px 4px 0 rgba(29,12,16,.1), 0 12px 26px rgba(29,12,16,.2);
+  cursor: pointer; transform: rotate(var(--rot, 0deg));
   transition: transform .35s cubic-bezier(.2,.9,.3,1), box-shadow .35s ease;
   transform-origin: center bottom;
-  user-select: none;
-  -webkit-user-select: none;
+  user-select: none; -webkit-user-select: none;
   color: var(--ink);
 }
-.marquee-item:hover,
-.marquee-item:focus-visible {
+.marquee-item:hover, .marquee-item:focus-visible {
   transform: rotate(0deg) scale(1.06) translateY(-4px);
-  box-shadow: 4px 8px 0 rgba(29,12,16,.1),
-              0 22px 38px rgba(29,12,16,.3);
-  z-index: 5;
-  position: relative;
-  outline: none;
+  box-shadow: 4px 8px 0 rgba(29,12,16,.1), 0 22px 38px rgba(29,12,16,.3);
+  z-index: 5; position: relative; outline: none;
 }
 .marquee-item img {
-  display: block;
-  width: 100%;
-  aspect-ratio: 4/5;
-  object-fit: cover;
-  background: #d9d7d0;
+  display: block; width: 100%; aspect-ratio: 4/5;
+  object-fit: cover; background: #d9d7d0;
 }
 .marquee-item figcaption {
   font-family: var(--hand);
   font-size: clamp(1.1rem,2.4vw,1.35rem);
-  line-height: 1;
-  margin-top: 9px;
-  text-align: center;
+  line-height: 1; margin-top: 9px; text-align: center;
   overflow-wrap: anywhere;
 }
 
 /* STICKY NOTES */
 .notes {
-  display: grid;
-  grid-template-columns: repeat(auto-fit,minmax(210px,1fr));
-  gap: 30px 26px;
-  margin-top: 48px;
+  display: grid; grid-template-columns: repeat(auto-fit,minmax(210px,1fr));
+  gap: 30px 26px; margin-top: 48px;
 }
 .note {
   padding: 26px 20px 22px;
   font-family: var(--hand);
   font-size: clamp(1.5rem,3.6vw,2rem);
-  line-height: 1.05;
-  min-width: 0;
-  overflow-wrap: anywhere;
-  box-shadow: 2px 5px 0 rgba(29,12,16,.1),
-              0 14px 22px rgba(29,12,16,.14);
+  line-height: 1.05; min-width: 0; overflow-wrap: anywhere;
+  box-shadow: 2px 5px 0 rgba(29,12,16,.1), 0 14px 22px rgba(29,12,16,.14);
   position: relative;
 }
-.note:nth-child(1) { background: var(--gold);  transform: rotate(-2.4deg); }
+.note:nth-child(1) { background: var(--gold); transform: rotate(-2.4deg); }
 .note:nth-child(2) { background: #f5b5bf; transform: rotate(1.8deg) translateY(10px); }
 .note:nth-child(3) { background: #f0d9cf; transform: rotate(-1deg) translateY(-4px); }
 .note .tape {
-  width: 70px; height: 22px;
-  margin-left: -35px; top: -12px;
+  width: 70px; height: 22px; margin-left: -35px; top: -12px;
   background: rgba(255,255,255,.55);
 }
 
 /* LETTER */
 .letter {
-  max-width: 700px;
-  margin: 72px auto 0;
+  max-width: 700px; margin: 72px auto 0;
   padding: 40px clamp(20px,5vw,48px) 36px;
-  transform: rotate(.8deg);
-  color: var(--ink);
+  transform: rotate(.8deg); color: var(--ink);
 }
 .letter.paper::before {
   background:
-    repeating-linear-gradient(
-      transparent 0 33px,
-      rgba(200,16,46,.2) 33px 34px
-    ) 0 40px / 100% 100%,
+    repeating-linear-gradient(transparent 0 33px, rgba(200,16,46,.2) 33px 34px) 0 40px / 100% 100%,
     var(--sheet);
 }
 .letter p {
-  margin: 0 0 1.1em;
-  line-height: 34px;
-  overflow-wrap: anywhere;
+  margin: 0 0 1.1em; line-height: 34px; overflow-wrap: anywhere;
 }
 .letter .sign {
-  font-family: var(--marker);
-  font-size: 2.3rem;
-  line-height: 1.1;
-  margin: 8px 0 0;
-  color: var(--crimson);
-  transform: rotate(-3deg);
-  display: inline-block;
+  font-family: var(--marker); font-size: 2.3rem;
+  line-height: 1.1; margin: 8px 0 0; color: var(--crimson);
+  transform: rotate(-3deg); display: inline-block;
 }
 
 .again {
-  margin: 56px auto 0;
-  display: block;
+  margin: 56px auto 0; display: block;
   background: var(--gold); color: var(--ink);
   border: 0; cursor: pointer;
-  font-family: var(--marker);
-  font-size: 1.6rem;
-  padding: 12px 26px 10px;
-  transform: rotate(-1.5deg);
+  font-family: var(--marker); font-size: 1.6rem;
+  padding: 12px 26px 10px; transform: rotate(-1.5deg);
   box-shadow: 4px 5px 0 var(--ink);
 }
 
 /* MUSIC */
 .music-box {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  flex-wrap: wrap;
-  margin: 8px 0;
+  display: flex; align-items: center; justify-content: center;
+  gap: 12px; flex-wrap: wrap; margin: 8px 0;
 }
 .music-btn {
-  border: 1px solid var(--gold);
-  border-radius: 30px;
-  padding: 9px 18px;
-  background: var(--gold);
-  color: var(--ink);
-  cursor: pointer;
-  font-family: var(--type);
-  font-size: 13px;
+  border: 1px solid var(--gold); border-radius: 30px;
+  padding: 9px 18px; background: var(--gold); color: var(--ink);
+  cursor: pointer; font-family: var(--type); font-size: 13px;
   transition: background .2s ease, transform .15s ease;
 }
 .music-btn:hover { background: #ffe0a0; }
 .music-btn:active { transform: scale(.97); }
-.music-status {
-  font-size: 12px;
-  color: var(--gold);
-  margin: 0;
-}
+.music-status { font-size: 12px; color: var(--gold); margin: 0; }
 
 /* SCRATCH HINT */
 .scratch-hint {
-  font-family: var(--hand);
-  font-size: 1.35rem;
-  color: var(--gold);
-  opacity: .82;
-  margin: 4px 0 0;
-  transform: rotate(-1deg);
-  animation: hintIn .9s ease both;
+  font-family: var(--hand); font-size: 1.35rem;
+  color: var(--gold); opacity: .82; margin: 4px 0 0;
+  transform: rotate(-1deg); animation: hintIn .9s ease both;
 }
 .scratch-hint[hidden] { display: none; }
 @keyframes hintIn {
@@ -390,37 +294,21 @@ h1.pop { animation: pop .7s cubic-bezier(.3,1.5,.5,1); }
 }
 
 /* SCRATCH MESSAGES */
-#floatLayer {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 40;
-}
+#floatLayer { position: fixed; inset: 0; pointer-events: none; z-index: 40; }
 .scratch-msg {
-  position: fixed;
-  z-index: 41;
-  pointer-events: none;
-  max-width: 280px;
-  padding: 12px 16px 13px;
-  background: var(--gold);
-  color: var(--ink);
-  font-family: var(--marker);
-  font-size: 1.22rem;
-  line-height: 1.12;
+  position: fixed; z-index: 41; pointer-events: none;
+  max-width: 280px; padding: 12px 16px 13px;
+  background: var(--gold); color: var(--ink);
+  font-family: var(--marker); font-size: 1.22rem; line-height: 1.12;
   border-radius: 16px 16px 16px 4px;
-  box-shadow: 2px 6px 0 rgba(29,12,16,.22),
-              0 14px 26px rgba(29,12,16,.32);
-  transform-origin: 0 100%;
-  overflow-wrap: anywhere;
+  box-shadow: 2px 6px 0 rgba(29,12,16,.22), 0 14px 26px rgba(29,12,16,.32);
+  transform-origin: 0 100%; overflow-wrap: anywhere;
   animation: msgPop 3.4s cubic-bezier(.2,.9,.3,1) forwards;
 }
 .scratch-msg::after {
-  content: "";
-  position: absolute;
-  left: 14px; bottom: -7px;
-  width: 16px; height: 16px;
-  background: var(--gold);
-  clip-path: polygon(0 0, 100% 0, 0 100%);
+  content: ""; position: absolute;
+  left: 14px; bottom: -7px; width: 16px; height: 16px;
+  background: var(--gold); clip-path: polygon(0 0, 100% 0, 0 100%);
 }
 @keyframes msgPop {
   0%   { opacity: 0; transform: translate(-4px, 12px) scale(.55) rotate(-5deg); }
@@ -431,135 +319,77 @@ h1.pop { animation: pop .7s cubic-bezier(.3,1.5,.5,1); }
 }
 
 /* BIRTHDAY CAKE */
-.cake-section {
-  margin-top: 72px;
-  text-align: center;
-  position: relative;
-}
+.cake-section { margin-top: 72px; text-align: center; position: relative; }
 .cake-title {
-  font-family: var(--marker);
-  font-weight: 400;
-  font-size: clamp(2rem,6vw,3rem);
-  color: var(--sheet);
-  margin: 0 0 6px;
-  transform: rotate(-1deg);
+  font-family: var(--marker); font-weight: 400;
+  font-size: clamp(2rem,6vw,3rem); color: var(--sheet);
+  margin: 0 0 6px; transform: rotate(-1deg);
 }
 .cake-hint {
-  font-family: var(--hand);
-  font-size: 1.5rem;
-  color: var(--gold);
-  margin: 0 0 10px;
+  font-family: var(--hand); font-size: 1.5rem;
+  color: var(--gold); margin: 0 0 10px;
 }
 .cake {
-  position: relative;
-  width: 320px;
-  height: 250px;
-  margin: 30px auto 0;
-  user-select: none;
-  -webkit-user-select: none;
+  position: relative; width: 320px; height: 250px;
+  margin: 30px auto 0; user-select: none; -webkit-user-select: none;
 }
 .cake-plate {
-  position: absolute;
-  bottom: 0; left: 50%;
+  position: absolute; bottom: 0; left: 50%;
   transform: translateX(-50%);
   width: 300px; height: 20px;
   background: radial-gradient(ellipse at 50% 40%, #fff 0%, #e8e0d6 60%, #b8a89a 100%);
-  border-radius: 50%;
-  box-shadow: 0 6px 14px rgba(29,12,16,.25);
+  border-radius: 50%; box-shadow: 0 6px 14px rgba(29,12,16,.25);
 }
 .cake-tier {
-  position: absolute;
-  left: 50%;
-  transform: translateX(-50%);
+  position: absolute; left: 50%; transform: translateX(-50%);
   background: linear-gradient(to bottom, #fff5e0 0%, #f5d5a0 72%, #d4a960 100%);
   border-radius: 6px;
-  box-shadow: inset 0 -8px 0 rgba(122,15,38,.1),
-              0 2px 8px rgba(29,12,16,.2);
+  box-shadow: inset 0 -8px 0 rgba(122,15,38,.1), 0 2px 8px rgba(29,12,16,.2);
 }
 .cake-tier::before {
-  content: "";
-  position: absolute;
-  top: 0; left: 0; right: 0;
+  content: ""; position: absolute; top: 0; left: 0; right: 0;
   height: 22px;
   background: radial-gradient(ellipse at 50% 100%, var(--crimson) 0%, var(--wine) 100%);
   border-radius: 6px 6px 50% 50% / 6px 6px 24px 24px;
   box-shadow: inset 0 -4px 0 rgba(0,0,0,.1);
 }
 .cake-tier::after {
-  content: "";
-  position: absolute;
-  top: 14px; left: 6%; right: 6%;
-  height: 22px;
+  content: ""; position: absolute;
+  top: 14px; left: 6%; right: 6%; height: 22px;
   background: var(--crimson);
-  clip-path: polygon(
-    0 0, 100% 0, 100% 45%,
-    93% 100%, 86% 45%, 79% 100%, 72% 45%, 65% 100%,
-    58% 45%, 51% 100%, 44% 45%, 37% 100%, 30% 45%,
-    23% 100%, 16% 45%, 9% 100%, 2% 45%, 0 45%
-  );
+  clip-path: polygon(0 0, 100% 0, 100% 45%,93% 100%, 86% 45%, 79% 100%, 72% 45%, 65% 100%,58% 45%, 51% 100%, 44% 45%, 37% 100%, 30% 45%,23% 100%, 16% 45%, 9% 100%, 2% 45%, 0 45%);
 }
-.cake-tier-1 {
-  bottom: 16px;
-  width: 260px;
-  height: 80px;
-}
-.cake-tier-2 {
-  bottom: 94px;
-  width: 180px;
-  height: 70px;
-}
+.cake-tier-1 { bottom: 16px; width: 260px; height: 80px; }
+.cake-tier-2 { bottom: 94px; width: 180px; height: 70px; }
 .candles {
-  position: absolute;
-  bottom: 162px;
-  left: 50%;
+  position: absolute; bottom: 162px; left: 50%;
   transform: translateX(-50%);
-  display: flex;
-  gap: 22px;
-  z-index: 5;
+  display: flex; gap: 22px; z-index: 5;
 }
 .candle {
-  position: relative;
-  width: 16px;
-  height: 64px;
+  position: relative; width: 16px; height: 64px;
   background: none; border: 0; padding: 0;
-  cursor: pointer;
-  outline: none;
+  cursor: pointer; outline: none;
 }
 .candle-stick {
-  position: absolute;
-  bottom: 0; left: 0;
-  width: 100%;
-  height: 44px;
-  background: repeating-linear-gradient(
-    45deg,
-    var(--gold) 0 5px,
-    var(--crimson) 5px 10px
-  );
+  position: absolute; bottom: 0; left: 0;
+  width: 100%; height: 44px;
+  background: repeating-linear-gradient(45deg, var(--gold) 0 5px, var(--crimson) 5px 10px);
   border-radius: 3px 3px 1px 1px;
-  box-shadow: inset -2px 0 0 rgba(0,0,0,.15),
-              inset 2px 0 0 rgba(255,255,255,.15);
+  box-shadow: inset -2px 0 0 rgba(0,0,0,.15), inset 2px 0 0 rgba(255,255,255,.15);
 }
 .candle::after {
-  content: "";
-  position: absolute;
+  content: ""; position: absolute;
   bottom: 44px; left: 50%;
-  width: 2px; height: 6px;
-  margin-left: -1px;
-  background: #2a2a2a;
-  border-radius: 1px;
+  width: 2px; height: 6px; margin-left: -1px;
+  background: #2a2a2a; border-radius: 1px;
 }
 .flame {
-  position: absolute;
-  bottom: 48px;
-  left: 50%;
-  width: 16px; height: 26px;
-  margin-left: -8px;
-  background: radial-gradient(ellipse at 50% 95%,
-    #fff 0%, #ffeeb0 20%, var(--gold) 45%, #ff7b1c 75%, var(--crimson) 100%);
+  position: absolute; bottom: 48px; left: 50%;
+  width: 16px; height: 26px; margin-left: -8px;
+  background: radial-gradient(ellipse at 50% 95%, #fff 0%, #ffeeb0 20%, var(--gold) 45%, #ff7b1c 75%, var(--crimson) 100%);
   border-radius: 50% 50% 30% 30% / 60% 60% 40% 40%;
-  box-shadow: 0 0 18px rgba(255,180,80,.9),
-              0 0 36px rgba(255,107,0,.45),
-              0 0 60px rgba(242,196,109,.3);
+  box-shadow: 0 0 18px rgba(255,180,80,.9), 0 0 36px rgba(255,107,0,.45), 0 0 60px rgba(242,196,109,.3);
   animation: flicker .4s ease-in-out infinite alternate;
   transform-origin: 50% 100%;
   transition: opacity .35s ease, transform .35s ease, box-shadow .35s ease;
@@ -570,20 +400,14 @@ h1.pop { animation: pop .7s cubic-bezier(.3,1.5,.5,1); }
   100% { transform: rotate(-2deg) scale(1.04, .97); }
 }
 .candle.blown .flame {
-  opacity: 0;
-  transform: scale(.2);
-  animation: none;
-  box-shadow: none;
+  opacity: 0; transform: scale(.2);
+  animation: none; box-shadow: none;
 }
 .candle.blown::before {
-  content: "";
-  position: absolute;
-  bottom: 58px; left: 50%;
-  width: 10px; height: 20px;
-  margin-left: -5px;
-  background: rgba(200,200,200,.6);
-  border-radius: 50%;
-  animation: smoke 1.8s ease-out forwards;
+  content: ""; position: absolute;
+  bottom: 58px; left: 50%; width: 10px; height: 20px;
+  margin-left: -5px; background: rgba(200,200,200,.6);
+  border-radius: 50%; animation: smoke 1.8s ease-out forwards;
   pointer-events: none;
 }
 @keyframes smoke {
@@ -591,17 +415,13 @@ h1.pop { animation: pop .7s cubic-bezier(.3,1.5,.5,1); }
   100% { opacity: 0;  transform: translate(15px, -40px) scale(1.6); }
 }
 .candle:focus-visible .flame {
-  box-shadow: 0 0 0 3px var(--gold),
-              0 0 18px rgba(255,180,80,.9),
-              0 0 36px rgba(255,107,0,.45);
+  box-shadow: 0 0 0 3px var(--gold), 0 0 18px rgba(255,180,80,.9), 0 0 36px rgba(255,107,0,.45);
 }
 .cake-wish {
   font-family: var(--marker);
   font-size: clamp(1.6rem,5vw,2.4rem);
-  color: var(--gold);
-  text-align: center;
-  margin: 26px auto 0;
-  transform: rotate(-2deg);
+  color: var(--gold); text-align: center;
+  margin: 26px auto 0; transform: rotate(-2deg);
   animation: wishPop .8s cubic-bezier(.2,1.4,.4,1) both;
 }
 .cake-wish[hidden] { display: none; }
@@ -612,66 +432,41 @@ h1.pop { animation: pop .7s cubic-bezier(.3,1.5,.5,1); }
 
 /* LIGHTBOX */
 .lightbox {
-  position: fixed;
-  inset: 0;
-  background: rgba(10, 4, 6, 0.94);
-  z-index: 100;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 20px;
-  animation: lbFade .28s ease;
+  position: fixed; inset: 0; background: rgba(10, 4, 6, 0.94);
+  z-index: 100; display: flex; align-items: center; justify-content: center;
+  padding: 20px; animation: lbFade .28s ease;
 }
 .lightbox[hidden] { display: none; }
-@keyframes lbFade {
-  from { opacity: 0; }
-  to   { opacity: 1; }
-}
+@keyframes lbFade { from { opacity: 0; } to { opacity: 1; } }
 .lb-figure {
-  max-width: min(92vw, 900px);
-  max-height: 88vh;
-  margin: 0;
-  text-align: center;
+  max-width: min(92vw, 900px); max-height: 88vh;
+  margin: 0; text-align: center;
   animation: lbZoom .35s cubic-bezier(.2,.9,.3,1);
 }
-@keyframes lbZoom {
-  from { transform: scale(.85); opacity: 0; }
-  to   { transform: scale(1); opacity: 1; }
-}
+@keyframes lbZoom { from { transform: scale(.85); opacity: 0; } to { transform: scale(1); opacity: 1; } }
 .lb-figure img {
-  max-width: 100%;
-  max-height: 74vh;
+  max-width: 100%; max-height: 74vh;
   border: 6px solid var(--sheet);
   box-shadow: 0 20px 60px rgba(0,0,0,.6);
-  border-radius: 2px;
-  display: block;
-  margin: 0 auto;
+  border-radius: 2px; display: block; margin: 0 auto;
 }
 .lb-figure figcaption {
-  color: var(--gold);
-  font-family: var(--hand);
-  font-size: 1.5rem;
-  margin-top: 14px;
+  color: var(--gold); font-family: var(--hand);
+  font-size: 1.5rem; margin-top: 14px;
 }
 .lb-close, .lb-prev, .lb-next {
   position: absolute;
   background: rgba(242,196,109,.14);
-  border: 1px solid var(--gold);
-  color: var(--gold);
-  cursor: pointer;
-  border-radius: 50%;
+  border: 1px solid var(--gold); color: var(--gold);
+  cursor: pointer; border-radius: 50%;
   width: 46px; height: 46px;
-  font-size: 24px;
-  line-height: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  font-size: 24px; line-height: 1;
+  display: flex; align-items: center; justify-content: center;
   transition: background .2s ease, transform .15s ease;
   z-index: 2;
 }
 .lb-close:hover, .lb-prev:hover, .lb-next:hover {
-  background: var(--gold);
-  color: var(--ink);
+  background: var(--gold); color: var(--ink);
 }
 .lb-close:active, .lb-prev:active, .lb-next:active { transform: scale(.92); }
 .lb-close { top: 18px; right: 18px; }
@@ -679,17 +474,13 @@ h1.pop { animation: pop .7s cubic-bezier(.3,1.5,.5,1); }
 .lb-next  { right: 18px; top: 50%; margin-top: -23px; }
 
 #bits {
-  position: fixed;
-  inset: 0;
-  width: 100%; height: 100%;
-  pointer-events: none;
-  z-index: 30;
+  position: fixed; inset: 0; width: 100%; height: 100%;
+  pointer-events: none; z-index: 30;
 }
 
 /* SCROLL REVEAL */
 .reveal {
-  opacity: 0;
-  translate: 0 18px;
+  opacity: 0; translate: 0 18px;
   transition: opacity .7s ease, translate .7s cubic-bezier(.2,.7,.3,1);
 }
 .reveal.is-in { opacity: 1; translate: 0 0; }
@@ -726,10 +517,56 @@ h1.pop { animation: pop .7s cubic-bezier(.3,1.5,.5,1); }
 .app-topbar{position:fixed;z-index:90;top:12px;left:12px;right:12px;display:flex;align-items:center;gap:12px;pointer-events:none}
 .app-topbar>*{pointer-events:auto}.nav-toggle,.account-chip{border:1px solid rgba(242,196,109,.75);background:rgba(29,12,16,.88);color:var(--gold);border-radius:999px;min-width:44px;height:44px;padding:0 14px;cursor:pointer;box-shadow:0 4px 16px #25071244;backdrop-filter:blur(10px)}.nav-toggle{font-size:20px}.topbar-title{font:1.15rem var(--marker);color:var(--gold);text-shadow:0 2px 6px #300714;flex:1}.account-chip{font:12px var(--type);max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .nav-scrim{position:fixed;inset:0;background:#10050bc9;z-index:100}.nav-drawer{position:fixed;z-index:101;inset:0 auto 0 0;width:min(340px,88vw);padding:22px 18px;background:#260813;color:#fffaf7;box-shadow:20px 0 60px #0006;transform:translateX(-105%);transition:transform .28s ease;display:flex;flex-direction:column}.nav-drawer.open{transform:translateX(0)}.drawer-head{display:flex;align-items:center;gap:12px;padding:12px 4px 24px;border-bottom:1px solid #ffffff25}.drawer-mark{font-size:28px;color:var(--gold)}.drawer-head strong{display:block;font:1.35rem var(--marker)}.drawer-head small{color:#f2c46d99}.drawer-head button{margin-left:auto;background:none;border:0;color:var(--gold);font-size:30px;cursor:pointer}.drawer-links{display:grid;gap:7px;padding-top:20px}.drawer-links button{border:0;background:transparent;color:#fffaf7;text-align:left;padding:13px 12px;border-radius:12px;display:flex;gap:14px;align-items:center;cursor:pointer;font:16px var(--type)}.drawer-links button span{font-size:13px}.drawer-links button.active,.drawer-links button:hover{background:#ffffff16;color:var(--gold)}.drawer-account{margin-top:auto;padding:16px 8px;color:#f2c46dbb;font:12px var(--type);border-top:1px solid #ffffff25;overflow-wrap:anywhere}
-.auth-modal{position:fixed;inset:0;z-index:120;background:#10050bdc;display:grid;place-items:center;padding:20px}.auth-modal[hidden],.app-view[hidden],.nav-scrim[hidden]{display:none}.auth-card{width:min(440px,100%);background:#fffaf7;color:#241017;border-radius:18px;padding:30px;position:relative;box-shadow:0 24px 80px #0008}.auth-card h2{font:2rem var(--marker);margin:0 0 10px}.auth-card p{font-size:13px}.modal-x{position:absolute;right:14px;top:10px;border:0;background:none;font-size:26px;cursor:pointer}.small-muted{font-size:12px;color:#9d7c83}.auth-card .small-muted{margin-top:16px}.eyebrow{letter-spacing:.18em;font:11px var(--type);color:var(--gold);margin:0 0 8px}.backend-shell{max-width:1100px;margin:0 auto;padding:10px var(--gutter) 90px;color:var(--sheet);min-height:60vh}.app-view{animation:backendIn .3s ease both}.view-heading{padding:42px 0 22px}.view-heading h2{font:clamp(2.4rem,7vw,4rem) var(--marker);line-height:1;margin:0 0 12px}.view-heading p:not(.eyebrow){max-width:720px;color:#fffaf7cc}.panel{background:#fffaf7;color:#241017;border-radius:16px;padding:22px;margin:18px 0;box-shadow:0 12px 34px #25071233}.panel h3{font:1.65rem var(--marker);margin:0 0 10px}.panel label{display:block;font-size:12px;margin:13px 0 6px;color:#65313e}.panel input:not([type=checkbox]),.panel textarea,.admin-toolbar select,.admin-subgrid select,.admin-subgrid input:not([type=checkbox]),.admin-subgrid textarea,.story-compose input,.story-compose textarea{width:100%;border:1px solid #e3cbd0;border-radius:9px;padding:12px;background:#fff;color:#241017;font:14px var(--type);margin:4px 0}.panel textarea{min-height:110px;resize:vertical}.gold-button,.subtle-button{border:0;border-radius:999px;padding:11px 18px;cursor:pointer;font:13px var(--type)}.gold-button{background:var(--gold);color:#241017}.gold-button:disabled{opacity:.55;cursor:wait}.subtle-button{background:#f4e5e8;color:#5a1a2a}.panel-actions,.panel-title-row,.admin-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.inline-status{min-height:18px;font-size:12px;color:#8a243a;margin:8px 0 0}.content-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}.wish-card,.media-card{background:#fffaf7;color:#241017;border-radius:14px;padding:18px;box-shadow:0 10px 24px #25071233;overflow-wrap:anywhere}.wish-card p{white-space:pre-wrap;margin:8px 0}.wish-card small,.media-card small{color:#946d76;font-size:11px}.media-card img,.media-card video,.media-card .video-frame{width:100%;height:280px;max-height:300px;object-fit:cover;border:0;border-radius:9px;background:#2c111a}.media-card h3{font:1.35rem var(--marker);margin:10px 0 4px}.media-card p{font-size:12px;white-space:pre-wrap}.notice-panel{border:1px solid #f2c46d99;background:#3a0d1b;padding:16px 18px;border-radius:12px;font-size:13px}.notice-panel p{margin:8px 0 0;color:#fffaf7cc}.story-compose{max-width:760px}.story-row{padding:14px 0;border-bottom:1px solid #ead8dc}.story-row:last-child{border:0}.story-row h4{margin:0;font:1.3rem var(--marker)}.story-row p{font-size:12px;color:#85636b}.story-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.story-actions button,.record-actions button{border:0;border-radius:8px;padding:7px 10px;cursor:pointer;font-size:11px;background:#f3e4e7;color:#521727}.admin-toolbar{background:#fffaf7;color:#241017;padding:14px;border-radius:12px}.admin-toolbar select{max-width:260px;padding:10px;border-radius:8px}.admin-records{display:grid;gap:10px;margin:16px 0}.record-row{background:#fffaf7;color:#241017;border-radius:12px;padding:14px;overflow-wrap:anywhere}.record-row pre{white-space:pre-wrap;word-break:break-word;max-height:160px;overflow:auto;background:#f7edf0;padding:8px;border-radius:6px;font-size:10px}.record-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.record-actions button.danger{background:#f7d9de;color:#8a1029}.admin-subgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}.admin-subgrid .panel{margin:8px 0}.flag-list{display:grid;gap:10px}.flag-list label,.confirm-line{display:flex;align-items:center;gap:9px;font-size:12px}.diagnostic-output{white-space:pre-wrap;overflow-wrap:anywhere;background:#220914;color:#f2c46d;border-radius:10px;padding:16px;font-size:12px;max-height:500px;overflow:auto}.backend-footer{display:flex;justify-content:space-between;gap:10px;padding-top:28px;color:#f2c46d99;font-size:11px}.backend-footer #backendHealth{overflow-wrap:anywhere}.backend-footer .bad{color:#ffb6c2}.backend-footer .good{color:#b6efc4}
+.auth-modal{position:fixed;inset:0;z-index:120;background:#10050bdc;display:grid;place-items:center;padding:20px}.auth-modal[hidden],.app-view[hidden],.nav-scrim[hidden]{display:none}.auth-card{width:min(440px,100%);background:#fffaf7;color:#241017;border-radius:18px;padding:30px;position:relative;box-shadow:0 24px 80px #0008}.auth-card h2{font:2rem var(--marker);margin:0 0 10px}.auth-card p{font-size:13px}.modal-x{position:absolute;right:14px;top:10px;border:0;background:none;font-size:26px;cursor:pointer}.small-muted{font-size:12px;color:#9d7c83}.auth-card .small-muted{margin-top:16px}.eyebrow{letter-spacing:.18em;font:11px var(--type);color:var(--gold);margin:0 0 8px}.backend-shell{max-width:1100px;margin:0 auto;padding:10px var(--gutter) 90px;color:var(--sheet);min-height:60vh}.app-view{animation:backendIn .3s ease both}.view-heading{padding:42px 0 22px}.view-heading h2{font:clamp(2.4rem,7vw,4rem) var(--marker);line-height:1;margin:0 0 12px}.view-heading p:not(.eyebrow){max-width:720px;color:#fffaf7cc}.panel{background:#fffaf7;color:#241017;border-radius:16px;padding:22px;margin:18px 0;box-shadow:0 12px 34px #25071233}.panel h3{font:1.65rem var(--marker);margin:0 0 10px}.panel label{display:block;font-size:12px;margin:13px 0 6px;color:#65313e}.panel input:not([type=checkbox]),.panel textarea,.admin-toolbar select,.admin-subgrid select,.admin-subgrid input:not([type=checkbox]),.admin-subgrid textarea,.story-compose input,.story-compose textarea{width:100%;border:1px solid #e3cbd0;border-radius:9px;padding:12px;background:#fff;color:#241017;font:14px var(--type);margin:4px 0}.panel textarea{min-height:110px;resize:vertical}.gold-button,.subtle-button{border:0;border-radius:999px;padding:11px 18px;cursor:pointer;font:13px var(--type)}.gold-button{background:var(--gold);color:#241017}.gold-button:disabled{opacity:.55;cursor:wait}.subtle-button{background:#f4e5e8;color:#5a1a2a}.panel-actions,.panel-title-row,.admin-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.inline-status{min-height:18px;font-size:12px;color:#8a243a;margin:8px 0 0}.content-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}.wish-card,.media-card{background:#fffaf7;color:#241017;border-radius:14px;padding:18px;box-shadow:0 10px 24px #25071233;overflow-wrap:anywhere}.wish-card p{white-space:pre-wrap;margin:8px 0}.wish-card small,.media-card small{color:#946d76;font-size:11px}.media-card img,.media-card video,.media-card .video-frame{width:100%;height:280px;max-height:300px;object-fit:cover;border:0;border-radius:9px;background:#2c111a}.media-card h3{font:1.35rem var(--marker);margin:10px 0 4px}.media-card p{font-size:12px;white-space:pre-wrap}.notice-panel{border:1px solid #f2c46d99;background:#3a0d1b;padding:16px 18px;border-radius:12px;font-size:13px}.notice-panel p{margin:8px 0 0;color:#fffaf7cc}.story-compose{max-width:760px}.story-row{padding:14px 0;border-bottom:1px solid #ead8dc}.story-row:last-child{border:0}.story-row h4{margin:0;font:1.3rem var(--marker)}.story-row p{font-size:12px;color:#85636b}.story-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.story-actions button,.record-actions button{border:0;border-radius:8px;padding:7px 10px;cursor:pointer;font-size:11px;background:#f3e4e7;color:#521727}.admin-toolbar{background:#fffaf7;color:#241017;padding:14px;border-radius:12px}.admin-toolbar select{max-width:260px;padding:10px;border-radius:8px}.admin-records{display:grid;gap:10px;margin:16px 0}.record-row{background:#fffaf7;color:#241017;border-radius:12px;padding:14px;overflow-wrap:anywhere;cursor:pointer;transition:box-shadow .2s ease,transform .15s ease}.record-row:hover{box-shadow:0 6px 22px #25071244;transform:translateY(-1px)}.record-row pre{white-space:pre-wrap;word-break:break-word;max-height:160px;overflow:auto;background:#f7edf0;padding:8px;border-radius:6px;font-size:10px}.record-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.record-actions button.danger{background:#f7d9de;color:#8a1029}.record-badge{display:inline-block;background:var(--gold);color:#241017;border-radius:999px;font-size:10px;padding:1px 8px;margin-left:6px;font-weight:700}.admin-subgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}.admin-subgrid .panel{margin:8px 0}.flag-list{display:grid;gap:10px}.flag-list label,.confirm-line{display:flex;align-items:center;gap:9px;font-size:12px}.diagnostic-output{white-space:pre-wrap;overflow-wrap:anywhere;background:#220914;color:#f2c46d;border-radius:10px;padding:16px;font-size:12px;max-height:500px;overflow:auto}.backend-footer{display:flex;justify-content:space-between;gap:10px;padding-top:28px;color:#f2c46d99;font-size:11px}.backend-footer #backendHealth{overflow-wrap:anywhere}.backend-footer .bad{color:#ffb6c2}.backend-footer .good{color:#b6efc4}
 @keyframes backendIn{from{opacity:0;translate:0 8px}to{opacity:1;translate:0 0}}
+
+/* ============ NEW: homepage wish stream ============ */
+.wish-stream-section{margin-top:56px}
+.wish-stream-title{font-family:var(--marker);font-weight:400;font-size:clamp(2rem,6vw,3rem);color:var(--sheet);margin:0 0 6px;transform:rotate(1deg);line-height:1.05}
+.wish-stream-hint{font-family:var(--hand);font-size:1.6rem;color:var(--gold);margin:0 0 4px}
+.wish-stream-count{font-family:var(--type);font-size:12px;color:var(--gold);opacity:.8;margin:0 0 18px;letter-spacing:.05em}
+.wish-stream{position:relative;overflow:hidden;padding-block:14px;mask-image:linear-gradient(to right,transparent 0,#000 6%,#000 94%,transparent 100%);-webkit-mask-image:linear-gradient(to right,transparent 0,#000 6%,#000 94%,transparent 100%)}
+.wish-stream-track{display:flex;width:max-content;gap:16px;animation:wishScroll 90s linear infinite;will-change:transform}
+.wish-stream-track.paused{animation-play-state:paused}
+@keyframes wishScroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media (hover:hover){.wish-stream:hover .wish-stream-track{animation-play-state:paused}}
+.stream-wish{flex:0 0 auto;width:280px;background:var(--sheet);color:var(--ink);padding:18px 20px 16px;border-radius:14px;box-shadow:2px 4px 0 rgba(29,12,16,.12),0 14px 26px rgba(29,12,16,.24);transform:rotate(var(--rot,0deg));position:relative;overflow-wrap:anywhere}
+.stream-wish::before{content:"❝";position:absolute;top:4px;left:12px;font:36px var(--marker);color:var(--gold);opacity:.5;line-height:1}
+.stream-wish p{margin:6px 0 10px;font-family:var(--hand);font-size:1.15rem;line-height:1.25;white-space:pre-wrap;max-height:7.5em;overflow:hidden;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical}
+.stream-wish .meta{display:flex;justify-content:space-between;align-items:center;gap:6px;font:11px var(--type);color:#8a5a66}
+.stream-wish .meta strong{color:#c8102e;font:13px var(--marker);font-weight:400}
+.stream-wish .reply-chip{background:#ffe9b6;color:#7a4a0b;border-radius:999px;padding:1px 8px;font-size:10px;font-weight:700}
+.stream-empty{color:#f2c46d;font-family:var(--hand);font-size:1.4rem;text-align:center;padding:20px;opacity:.8}
+.wish-stream-cta{display:block;margin:14px auto 0;background:var(--gold);color:var(--ink);border:0;border-radius:999px;padding:9px 22px;cursor:pointer;font:13px var(--type)}
+
+/* ============ NEW: detail modal ============ */
+.detail-modal{position:fixed;inset:0;z-index:130;background:#0a0406e8;display:grid;place-items:center;padding:20px;overflow-y:auto}
+.detail-modal[hidden]{display:none}
+.detail-card{background:#fffaf7;color:#241017;border-radius:18px;width:min(760px,100%);max-height:calc(100vh - 40px);overflow-y:auto;box-shadow:0 24px 80px #0008;position:relative;display:flex;flex-direction:column}
+.detail-head{padding:22px 26px 16px;border-bottom:1px solid #e3cbd0;display:flex;align-items:flex-start;gap:14px;flex-wrap:wrap;position:sticky;top:0;background:#fffaf7;z-index:2;border-radius:18px 18px 0 0}
+.detail-head h2{font:1.8rem var(--marker);margin:0 0 4px;line-height:1.1;flex:1;min-width:220px}
+.detail-head .detail-close{border:0;background:none;font-size:26px;cursor:pointer;color:#521727;line-height:1}
+.detail-body{padding:20px 26px 26px}
+.detail-section{margin:0 0 22px}
+.detail-section h3{font:1.25rem var(--marker);margin:0 0 8px;color:#5a1a2a}
+.detail-meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;background:#f7edf0;border-radius:10px;padding:14px;font:12px var(--type);margin:0 0 16px}
+.detail-meta dt{font-size:10px;color:#8a5a66;letter-spacing:.06em;text-transform:uppercase;margin:0 0 2px}
+.detail-meta dd{margin:0;color:#241017;word-break:break-word}
+.detail-message{background:#f7edf0;border-radius:10px;padding:16px 18px;font:15px/1.55 var(--type);white-space:pre-wrap;overflow-wrap:anywhere;margin:0}
+.detail-cipher{background:#220914;color:#f2c46d;border-radius:10px;padding:14px;font:11px/1.5 var(--type);white-space:pre-wrap;word-break:break-all;overflow-wrap:anywhere;max-height:220px;overflow-y:auto;margin:0}
+.reply-list{display:grid;gap:10px;margin:0 0 16px}
+.reply-item{background:#f4e5e8;border-radius:10px;padding:12px 14px;font:13px var(--type);position:relative;overflow-wrap:anywhere}
+.reply-item .reply-meta{font:10px var(--type);color:#8a5a66;margin:0 0 4px;letter-spacing:.04em}
+.reply-item .reply-text{white-space:pre-wrap;margin:0;color:#241017}
+.reply-item .reply-del{margin-top:8px;background:#f7d9de;color:#8a1029;border:0;border-radius:8px;padding:5px 10px;font-size:11px;cursor:pointer}
+.reply-form{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+.reply-form textarea{width:100%;border:1px solid #e3cbd0;border-radius:9px;padding:12px;background:#fff;color:#241017;font:14px var(--type);min-height:90px;resize:vertical}
+.reply-form-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.reply-status{font:12px var(--type);color:#8a243a;min-height:16px;margin:0}
+@media(max-width:600px){.detail-head,.detail-body{padding-left:18px;padding-right:18px}}
+
 @media(max-width:600px){.topbar-title{font-size:1rem}.backend-shell{padding-top:0}.view-heading{padding-top:72px}.panel{padding:16px}.admin-toolbar{align-items:stretch}.admin-toolbar>*{width:100%;max-width:none!important}.backend-footer{flex-direction:column}.app-topbar{top:8px;left:8px;right:8px}}
-@media(prefers-reduced-motion:reduce){.nav-drawer,.app-view{transition:none;animation:none}}
+@media(prefers-reduced-motion:reduce){.nav-drawer,.app-view{transition:none;animation:none}.wish-stream-track{animation-duration:300s}}
 </style>
 
 </head>
@@ -823,6 +660,19 @@ h1.pop { animation: pop .7s cubic-bezier(.3,1.5,.5,1); }
     </div>
   </section>
 
+  <!-- ============ NEW: LIVE WISH STREAM ============ -->
+  <section class="wish-stream-section" aria-label="Birthday wishes from everyone">
+    <h2 class="wish-stream-title reveal">Wishes for Sir</h2>
+    <p class="wish-stream-hint reveal">Live notes from students, friends and well-wishers</p>
+    <p class="wish-stream-count reveal" id="wishStreamCount"></p>
+    <div class="wish-stream">
+      <div class="wish-stream-track" id="wishStreamTrack">
+        <div class="stream-empty">Loading wishes…</div>
+      </div>
+    </div>
+    <button class="wish-stream-cta" id="wishStreamCta" type="button">Leave your own wish →</button>
+  </section>
+
   <!-- STICKY NOTES -->
   <section class="notes" aria-label="Notes">
     <div class="note reveal"><div class="tape"></div><span id="n1"></span></div>
@@ -844,15 +694,9 @@ h1.pop { animation: pop .7s cubic-bezier(.3,1.5,.5,1); }
 
     <div class="cake" id="cake">
       <div class="candles" id="candles">
-        <button class="candle" aria-label="Blow out candle">
-          <span class="candle-stick"></span><span class="flame"></span>
-        </button>
-        <button class="candle" aria-label="Blow out candle">
-          <span class="candle-stick"></span><span class="flame"></span>
-        </button>
-        <button class="candle" aria-label="Blow out candle">
-          <span class="candle-stick"></span><span class="flame"></span>
-        </button>
+        <button class="candle" aria-label="Blow out candle"><span class="candle-stick"></span><span class="flame"></span></button>
+        <button class="candle" aria-label="Blow out candle"><span class="candle-stick"></span><span class="flame"></span></button>
+        <button class="candle" aria-label="Blow out candle"><span class="candle-stick"></span><span class="flame"></span></button>
       </div>
       <div class="cake-tier cake-tier-1"></div>
       <div class="cake-tier cake-tier-2"></div>
@@ -862,9 +706,7 @@ h1.pop { animation: pop .7s cubic-bezier(.3,1.5,.5,1); }
     <p class="cake-wish" id="cakeWish" hidden>✨ Your wish is on its way, Sir ✨</p>
   </section>
 
-  <button class="again reveal" id="again" type="button">
-    Do the scratch again
-  </button>
+  <button class="again reveal" id="again" type="button">Do the scratch again</button>
 
 </div>
 </div>
@@ -877,44 +719,51 @@ h1.pop { animation: pop .7s cubic-bezier(.3,1.5,.5,1); }
     <div class="panel wish-compose"><label for="wishMessage">Your message</label><textarea id="wishMessage" maxlength="1000" placeholder="Write your birthday wish here…"></textarea><div class="panel-actions"><span class="small-muted" id="wishCounter">0 / 1000</span><button class="gold-button" id="submitWishBtn" type="button">Submit wish</button></div><p class="inline-status" id="wishStatus" role="status"></p></div>
     <div class="content-grid" id="publicWishes"><p class="small-muted">Loading wishes…</p></div>
   </section>
+
   <section class="app-view" id="view-photos" hidden>
     <div class="view-heading"><p class="eyebrow">MEMORIES</p><h2>Photo Gallery</h2><p>Photos approved for public viewing appear here. Select a photo to open it.</p></div>
     <div class="panel visitor-upload-panel"><h3>Share a photo or video</h3><p class="small-muted">Signed-in visitors can contribute media. Uploads stay pending until approved by the administrator.</p><label for="visitorMediaType">Media type</label><select id="visitorMediaType"><option value="photos">Photo</option><option value="videos">Video</option></select><label for="visitorMediaFile">Choose file (up to 6 MB)</label><input id="visitorMediaFile" type="file" accept="image/jpeg,image/png,image/webp,image/gif,video/mp4,video/webm,video/quicktime" /><label for="visitorMediaTitle">Title</label><input id="visitorMediaTitle" maxlength="180" placeholder="A memory with Rana Sir" /><label for="visitorMediaShort">Short caption</label><input id="visitorMediaShort" maxlength="300" placeholder="A short caption" /><label for="visitorMediaLong">Message (optional)</label><textarea id="visitorMediaLong" maxlength="3000" placeholder="Add a little context…"></textarea><button class="gold-button" id="visitorMediaUploadBtn" type="button">Upload contribution</button><p class="inline-status" id="visitorMediaStatus" role="status"></p></div>
     <div class="content-grid media-grid" id="backendPhotos"><p class="small-muted">Loading photos…</p></div>
   </section>
+
   <section class="app-view" id="view-videos" hidden>
     <div class="view-heading"><p class="eyebrow">MOVING MEMORIES</p><h2>Videos</h2><p>Videos approved for public viewing appear here.</p></div>
     <div class="content-grid media-grid" id="backendVideos"><p class="small-muted">Loading videos…</p></div>
   </section>
+
   <section class="app-view" id="view-stories" hidden>
-    <div class="view-heading"><p class="eyebrow">PRIVATE & ENCRYPTED</p><h2>Tell Your Personal Secret to Rana Sir</h2><p>Your story is encrypted in this browser before it is sent. Only the same Google account can retrieve its ciphertext through this site.</p></div>
-    <div class="notice-panel"><strong>Important privacy note</strong><p>Choose a strong story passphrase and keep it safe. The backend stores encrypted text and encrypted attachments; it does not store your passphrase. If you lose it, your story cannot be recovered. The current backend does <b>not</b> provide an admin decryption key, so the administrator can manage or delete stories but cannot read their plaintext yet.</p></div>
+    <div class="view-heading"><p class="eyebrow">PRIVATE &amp; ENCRYPTED</p><h2>Tell Your Personal Secret to Rana Sir</h2><p>Your story is encrypted in this browser before it is sent. Only the same Google account can retrieve its ciphertext through this site.</p></div>
+    <div class="notice-panel"><strong>Important privacy note</strong><p>Choose a strong story passphrase and keep it safe. The backend stores encrypted text and encrypted attachments; it does not store your passphrase. If you lose it, your story cannot be recovered. The administrator can manage or delete stories but cannot read their plaintext.</p></div>
     <div class="panel story-compose">
       <label for="storyTitle">Story title</label><input id="storyTitle" maxlength="180" placeholder="A message for Sir (optional title)" />
       <label for="storyMessage">Your personal story</label><textarea id="storyMessage" rows="7" maxlength="140000" placeholder="Write your personal message…"></textarea>
       <label for="storyPassphrase">Encryption passphrase</label><input id="storyPassphrase" type="password" autocomplete="new-password" placeholder="Use at least 12 characters" /><label for="storyPassphraseConfirm">Confirm passphrase</label><input id="storyPassphraseConfirm" type="password" autocomplete="new-password" placeholder="Enter the same passphrase again" />
       <small class="small-muted">Use a passphrase you can remember. It is never sent to the server.</small>
       <label for="storyFiles">Optional attachments (each up to 4.9 MB)</label><input id="storyFiles" type="file" multiple accept="image/*,.pdf,.doc,.docx,.txt" />
-      <button class="gold-button" id="submitStoryBtn" type="button">Encrypt & submit privately</button><p class="inline-status" id="storyStatus" role="status"></p>
+      <button class="gold-button" id="submitStoryBtn" type="button">Encrypt &amp; submit privately</button><p class="inline-status" id="storyStatus" role="status"></p>
     </div>
     <div class="panel"><div class="panel-title-row"><h3>My private stories</h3><button class="subtle-button" id="refreshStoriesBtn" type="button">Refresh</button></div><div id="myStories"><p class="small-muted">Sign in to view your stories.</p></div></div>
   </section>
+
   <section class="app-view" id="view-admin" hidden>
-    <div class="view-heading"><p class="eyebrow">OWNER / ADMIN ACCESS</p><h2>Admin Dashboard</h2><p>Manage wishes, photos, videos, users, feature flags, activity logs and exports. All actions are checked again by the backend.</p></div>
-    <div class="admin-toolbar"><label for="adminListType">Manage</label><select id="adminListType"><option value="Wishes">Wishes</option><option value="Photos">Photos</option><option value="Videos">Videos</option><option value="Stories">Private stories (encrypted)</option><option value="Users">Users</option><option value="ActivityLog">Activity log</option><option value="Visitors">Visitors</option><option value="Attachments">Attachments</option><option value="Settings">Settings</option></select><button class="gold-button" id="loadAdminListBtn" type="button">Load records</button><button class="subtle-button" id="syncDriveBtn" type="button">Sync Drive</button></div>
-    <p class="inline-status" id="adminStatus" role="status"></p><div class="admin-records" id="adminRecords"><p class="small-muted">Choose a record type and load it.</p></div>
+    <div class="view-heading"><p class="eyebrow">OWNER / ADMIN ACCESS</p><h2>Admin Dashboard</h2><p>Manage wishes, photos, videos, users, feature flags, activity logs and exports. Click any row to open its full detail view and reply.</p></div>
+    <div class="admin-toolbar"><label for="adminListType">Manage</label><select id="adminListType"><option value="Wishes">Wishes</option><option value="Photos">Photos</option><option value="Videos">Videos</option><option value="Stories">Private stories (encrypted)</option><option value="Replies">Replies</option><option value="Users">Users</option><option value="ActivityLog">Activity log</option><option value="Visitors">Visitors</option><option value="Attachments">Attachments</option><option value="Settings">Settings</option></select><button class="gold-button" id="loadAdminListBtn" type="button">Load records</button><button class="subtle-button" id="syncDriveBtn" type="button">Sync Drive</button></div>
+    <p class="inline-status" id="adminStatus" role="status"></p>
+    <div class="admin-records" id="adminRecords"><p class="small-muted">Choose a record type and load it. Click any row to see full details and reply.</p></div>
     <div class="admin-subgrid">
       <div class="panel"><h3>Upload public media</h3><p class="small-muted">Visitor uploads are marked pending by the backend. Approve them from the Photos/Videos list.</p><label for="adminMediaType">Media type</label><select id="adminMediaType"><option value="photos">Photo</option><option value="videos">Video</option></select><input id="adminMediaFile" type="file" accept="image/jpeg,image/png,image/webp,image/gif,video/mp4,video/webm,video/quicktime" /><input id="adminMediaTitle" placeholder="Title" /><input id="adminMediaShort" placeholder="Short caption" maxlength="300" /><textarea id="adminMediaLong" placeholder="Long description" maxlength="3000"></textarea><button class="gold-button" id="uploadMediaBtn" type="button">Upload media</button></div>
       <div class="panel"><h3>Feature controls</h3><p class="small-muted">Changes are saved to the Settings sheet.</p><div id="featureFlags" class="flag-list">Loading settings…</div><button class="gold-button" id="saveFlagsBtn" type="button">Save feature settings</button></div>
       <div class="panel"><h3>Change user role</h3><p class="small-muted">Only the site owner can change user roles. The user must sign in once before their role can be changed.</p><input id="roleEmail" type="email" placeholder="Google account email" /><select id="roleValue"><option value="student">Student</option><option value="developer">Developer</option><option value="admin">Admin</option></select><button class="gold-button" id="saveRoleBtn" type="button">Update role</button></div>
-      <div class="panel"><h3>Export data</h3><p class="small-muted">Exports require a recent Google sign-in. Private story content remains ciphertext in this backend version.</p><select id="exportType"><option>Wishes</option><option>Stories</option><option>Photos</option><option>Videos</option><option>Users</option><option>Visitors</option><option>ActivityLog</option><option>Attachments</option><option>Settings</option></select><label class="confirm-line"><input id="exportConfirm" type="checkbox" /> I confirm this data export.</label><button class="gold-button" id="exportBtn" type="button">Export JSON</button></div>
+      <div class="panel"><h3>Export data</h3><p class="small-muted">Exports require a recent Google sign-in. Private story content remains ciphertext in this backend version.</p><select id="exportType"><option>Wishes</option><option>Stories</option><option>Photos</option><option>Videos</option><option>Replies</option><option>Users</option><option>Visitors</option><option>ActivityLog</option><option>Attachments</option><option>Settings</option></select><label class="confirm-line"><input id="exportConfirm" type="checkbox" /> I confirm this data export.</label><button class="gold-button" id="exportBtn" type="button">Export JSON</button></div>
     </div>
   </section>
+
   <section class="app-view" id="view-developer" hidden>
     <div class="view-heading"><p class="eyebrow">TECHNICAL DIAGNOSTICS</p><h2>Developer Console</h2><p>Developer access is limited to technical metadata returned by the backend. It does not expose private story plaintext or admin record lists.</p></div>
     <div class="panel"><div class="panel-title-row"><h3>Backend diagnostics</h3><button class="gold-button" id="runDiagnosticsBtn" type="button">Run diagnostics</button></div><pre class="diagnostic-output" id="diagnosticsOutput">Diagnostics have not been run.</pre></div>
   </section>
-  <div class="backend-footer"><span id="backendHealth">Connecting to birthday backend…</span><span>Backend v1.1.0</span></div>
+
+  <div class="backend-footer"><span id="backendHealth">Connecting to birthday backend…</span><span>Backend v1.3.0</span></div>
 </main>
 
 <!-- LIGHTBOX -->
@@ -928,33 +777,34 @@ h1.pop { animation: pop .7s cubic-bezier(.3,1.5,.5,1); }
   </figure>
 </div>
 
+<!-- ============ NEW: ADMIN DETAIL MODAL ============ -->
+<div class="detail-modal" id="detailModal" hidden role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+  <div class="detail-card" id="detailCard">
+    <div class="detail-head">
+      <h2 id="detailTitle">Detail</h2>
+      <button class="detail-close" id="detailClose" type="button" aria-label="Close">×</button>
+    </div>
+    <div class="detail-body" id="detailBody">
+      <p class="small-muted">Loading…</p>
+    </div>
+  </div>
+</div>
+
+<!-- ============ HOMEPAGE IIFE (unchanged from v1.1.0) ============ -->
 <script>
 (function () {
   "use strict";
-
-  /* ============================================================
-     CONFIG
-  ============================================================ */
-
   var CONFIG = {
     name: "Rana Chandra Pratap Singh Sir",
     from: "With Respect & Gratitude",
     song: "music/birthday-song.mp3",
     loopSong: true,
-
-    github: {
-      owner: "lucifer954020",
-      repo:  "birthday-surprise",
-      path:  "photos",
-      branch: "main"
-    },
-
+    github: { owner: "lucifer954020", repo: "birthday-surprise", path: "photos", branch: "main" },
     photos: [
       { src: "photos/p1.jpg", cap: "Respect, always" },
       { src: "photos/p2.jpg", cap: "A true inspiration" },
       { src: "photos/p3.jpg", cap: "Memories of respect" }
     ],
-
     wish: `Dear Rana Chandra Pratap Singh Sir,
 
 Some people inspire us through their words,
@@ -968,40 +818,21 @@ good health, success and countless beautiful moments.
 
 Happy Birthday, Sir! ❤️
 With Respect & Gratitude.`,
-
     notes: [
       "Your guidance gives us direction, and your example inspires us to move forward.",
       "Discipline, courage and dedication — lessons we learn from you every day.",
       "A great mentor doesn't just guide the journey; he inspires us to believe in ourselves."
     ],
-
     scratches: [
-      "You make us proud, Sir.",
-      "Discipline is your quiet gift to us.",
-      "A leader by example — that's you.",
-      "Your courage keeps us steady.",
-      "Thank you for guiding us.",
-      "Health and happiness, always.",
-      "You lead; we follow with pride.",
-      "Calm in chaos — your signature.",
-      "Your patience teaches us more than books.",
-      "Every lesson you give stays with us.",
-      "You turn hard days into lessons.",
-      "Respect, Sir. Always.",
-      "Your service inspires us daily.",
-      "Strength with kindness — that's you.",
-      "You make us want to be better.",
-      "Thank you for believing in us.",
-      "A mentor, a guide, a true gentleman.",
-      "May this year be your best one yet.",
-      "Your example speaks louder than words.",
-      "We're lucky to learn from you.",
-      "Hard work feels lighter with your lead.",
-      "You turn effort into excellence.",
-      "Here's to many more years of your guidance.",
-      "Wishing you peace, health and joy."
+      "You make us proud, Sir.","Discipline is your quiet gift to us.","A leader by example — that's you.",
+      "Your courage keeps us steady.","Thank you for guiding us.","Health and happiness, always.",
+      "You lead; we follow with pride.","Calm in chaos — your signature.","Your patience teaches us more than books.",
+      "Every lesson you give stays with us.","You turn hard days into lessons.","Respect, Sir. Always.",
+      "Your service inspires us daily.","Strength with kindness — that's you.","You make us want to be better.",
+      "Thank you for believing in us.","A mentor, a guide, a true gentleman.","May this year be your best one yet.",
+      "Your example speaks louder than words.","We're lucky to learn from you.","Hard work feels lighter with your lead.",
+      "You turn effort into excellence.","Here's to many more years of your guidance.","Wishing you peace, health and joy."
     ],
-
     letter: [
       "Dear Rana Chandra Pratap Singh Sir,",
       "I am bad at speeches so this is a website. (Yes, I made a website. Yes, I know.) But some people deserve more than an ordinary birthday message, and you are one of them.",
@@ -1014,51 +845,25 @@ With Respect & Gratitude.`,
     ]
   };
 
-
-  /* ============================================================
-     HELPERS
-  ============================================================ */
-
   var $ = function (id) { return document.getElementById(id); };
-
-  var reduce = !!(
-    window.matchMedia &&
-    window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  );
+  var reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 
   function placeholder(label, w, h) {
     var m = Math.min(w, h);
-    var svg =
-      '<svg xmlns="http://www.w3.org/2000/svg" width="' + w + '" height="' + h + '" viewBox="0 0 ' + w + ' ' + h + '">' +
-        '<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">' +
-          '<stop offset="0%" stop-color="#c8102e"/><stop offset="100%" stop-color="#5c0a1c"/>' +
-        '</linearGradient></defs>' +
-        '<rect width="' + w + '" height="' + h + '" fill="url(#g)"/>' +
-        '<circle cx="' + (w / 2) + '" cy="' + (h * 0.42) + '" r="' + (m * 0.17) +
-          '" fill="none" stroke="#f2c46d" stroke-width="' + (m * 0.014) + '"/>' +
-        '<text x="50%" y="' + (h * 0.42) + '" fill="#f2c46d" font-family="Georgia,serif" ' +
-          'font-size="' + (m * 0.14) + '" text-anchor="middle" dominant-baseline="middle">' + label + '</text>' +
-        '<text x="50%" y="' + (h * 0.74) + '" fill="#f2c46d" font-family="Georgia,serif" ' +
-          'font-size="' + (m * 0.065) + '" text-anchor="middle" letter-spacing="2">PHOTO</text>' +
-      '</svg>';
+    var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="'+w+'" height="'+h+'" viewBox="0 0 '+w+' '+h+'">'
+      + '<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#c8102e"/><stop offset="100%" stop-color="#5c0a1c"/></linearGradient></defs>'
+      + '<rect width="'+w+'" height="'+h+'" fill="url(#g)"/>'
+      + '<circle cx="'+(w/2)+'" cy="'+(h*0.42)+'" r="'+(m*0.17)+'" fill="none" stroke="#f2c46d" stroke-width="'+(m*0.014)+'"/>'
+      + '<text x="50%" y="'+(h*0.42)+'" fill="#f2c46d" font-family="Georgia,serif" font-size="'+(m*0.14)+'" text-anchor="middle" dominant-baseline="middle">'+label+'</text>'
+      + '<text x="50%" y="'+(h*0.74)+'" fill="#f2c46d" font-family="Georgia,serif" font-size="'+(m*0.065)+'" text-anchor="middle" letter-spacing="2">PHOTO</text>'
+      + '</svg>';
     return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
   }
 
-  var initials = CONFIG.name
-    .split(/\s+/)
-    .filter(function (w) { return /^[A-Z]/.test(w); })
-    .map(function (w) { return w.charAt(0); })
-    .slice(0, 3)
-    .join('') || 'RCP';
-
-
-  /* ============================================================
-     GREETING + PERSONAL DETAILS
-  ============================================================ */
+  var initials = CONFIG.name.split(/\s+/).filter(function(w){return /^[A-Z]/.test(w);}).map(function(w){return w.charAt(0);}).slice(0,3).join('') || 'RCP';
 
   (function greeting() {
-    var h = new Date().getHours();
-    var g;
+    var h = new Date().getHours(); var g;
     if (h >= 5 && h < 12)       g = 'Good morning';
     else if (h >= 12 && h < 17) g = 'Good afternoon';
     else if (h >= 17 && h < 21) g = 'Good evening';
@@ -1068,258 +873,101 @@ With Respect & Gratitude.`,
 
   $('signOut').textContent = CONFIG.from;
   $('wishOut').textContent = CONFIG.wish;
-
-  ['n1', 'n2', 'n3'].forEach(function (id, i) {
-    $(id).textContent = CONFIG.notes[i] || '';
-  });
+  ['n1','n2','n3'].forEach(function(id,i){ $(id).textContent = CONFIG.notes[i] || ''; });
 
   (function buildLetter() {
     var lo = $('letterOut');
-    CONFIG.letter.forEach(function (t) {
-      var p = document.createElement('p');
-      p.textContent = t;
-      lo.appendChild(p);
-    });
+    CONFIG.letter.forEach(function(t){ var p = document.createElement('p'); p.textContent = t; lo.appendChild(p); });
   })();
 
-
-  /* ============================================================
-     GITHUB IMAGE AUTO-FETCH (kept for reference — not used now)
-  ============================================================ */
-
   var IMAGE_EXT = /\.(jpe?g|png|webp|gif|avif|svg)$/i;
-
-  function ghApiUrl() {
-    var g = CONFIG.github;
-    var base = 'https://api.github.com/repos/' +
-               encodeURIComponent(g.owner) + '/' +
-               encodeURIComponent(g.repo) + '/contents/' +
-               encodeURIComponent(g.path);
-    if (g.branch) base += '?ref=' + encodeURIComponent(g.branch);
-    return base;
-  }
-
-  function prettyCaption(filename) {
-    return filename
-      .replace(IMAGE_EXT, '')
-      .replace(/[-_]+/g, ' ')
-      .replace(/\s+/g, ' ')
-      .trim()
-      .replace(/\b\w/g, function (c) { return c.toUpperCase(); });
-  }
+  function prettyCaption(filename){ return filename.replace(IMAGE_EXT,'').replace(/[-_]+/g,' ').replace(/\s+/g,' ').trim().replace(/\b\w/g,function(c){return c.toUpperCase();}); }
 
   function fetchBackendPhotos() {
     var url = 'https://script.google.com/macros/s/AKfycby0Z1i3RB5bFb6Ch70npQRUHo15vmWV3B0m4zzyWsQpIqQ8kL4D8W_Pz3h9GpXjdUAF/exec?action=listPhotos&v=' + Date.now();
     return fetch(url, { method: 'GET', cache: 'no-store', redirect: 'follow' })
-      .then(function (res) {
-        if (!res.ok) throw new Error('Photo API returned HTTP ' + res.status);
-        return res.json();
-      })
+      .then(function (res) { if (!res.ok) throw new Error('HTTP ' + res.status); return res.json(); })
       .then(function (body) {
-        if (!body || body.ok !== true || !Array.isArray(body.data)) {
-          throw new Error((body && body.error && body.error.message) || 'Invalid listPhotos response');
-        }
+        if (!body || body.ok !== true || !Array.isArray(body.data)) throw new Error((body && body.error && body.error.message) || 'Invalid listPhotos response');
         return body.data.map(function (item) {
           var filename = item.fileName || item.title || 'A birthday memory';
-          return {
-            src: item.url,
-            cap: item.title || prettyCaption(filename),
-            shortMessage: item.shortMessage || '',
-            longMessage: item.longMessage || '',
-            mimeType: item.mimeType || '',
-            id: item.id || ''
-          };
+          return { src: item.url, cap: item.title || prettyCaption(filename), shortMessage: item.shortMessage || '', longMessage: item.longMessage || '', mimeType: item.mimeType || '', id: item.id || '' };
         }).filter(function (photo) { return !!photo.src; });
       });
   }
 
-
-  /* ============================================================
-     MAIN PHOTO
-  ============================================================ */
-
   var revealPic = $('revealPic');
   var picFallbackUsed = false;
   var picReady = false;
-
-  function onPicReady() { if (!picReady) { picReady = true; ensureFoil(); } }
-
+  function onPicReady(){ if(!picReady){ picReady = true; ensureFoil(); } }
   revealPic.addEventListener('load', onPicReady);
   revealPic.addEventListener('error', function () {
     if (picFallbackUsed) { onPicReady(); return; }
     picFallbackUsed = true;
     revealPic.src = placeholder(initials, 800, 1000);
   });
-
   window.addEventListener('load', ensureFoil);
   setTimeout(onPicReady, 800);
 
-
-  /* ============================================================
-     MUSIC — AUTOPLAY + FIRST INTERACTION FALLBACK
-  ============================================================ */
-
-  var audio = $('birthdayAudio');
-  var musicBtn = $('musicBtn');
-  var musicStatus = $('musicStatus');
-
-  audio.loop = !!CONFIG.loopSong;
-  audio.preload = 'auto';
-  audio.volume = 1;
-  audio.muted = false;
-
-  if (CONFIG.song) {
-    audio.src = CONFIG.song;
-    audio.load();
-  } else {
-    musicStatus.textContent = 'Set CONFIG.song to your MP3 path.';
-  }
-
-  function setMusicUI(playing, msg) {
-    musicBtn.textContent = playing ? '❚❚ Pause music' : '▶ Play birthday music';
-    musicBtn.setAttribute('aria-pressed', playing ? 'true' : 'false');
-    if (msg) musicStatus.textContent = msg;
-  }
-
-  audio.addEventListener('playing', function () {
-    setMusicUI(true, 'Playing birthday music 🎵');
-  });
-
-  audio.addEventListener('pause', function () {
-    if (!audio.ended) setMusicUI(false, 'Music paused');
-  });
-
-  audio.addEventListener('waiting', function () {
-    if (!audio.paused) musicStatus.textContent = 'Buffering birthday music…';
-  });
-
-  audio.addEventListener('error', function () {
-    var err = audio.error;
-    var messages = {
-      1: 'Playback was interrupted.',
-      2: 'Network error while loading the song.',
-      3: 'The browser could not decode this audio file.',
-      4: 'MP3 file not found or format not supported.'
-    };
-    setMusicUI(false, (err && messages[err.code]) || 'Audio loading error.');
-  });
-
-  function startMusic(isAutomatic) {
+  var audio = $('birthdayAudio'), musicBtn = $('musicBtn'), musicStatus = $('musicStatus');
+  audio.loop = !!CONFIG.loopSong; audio.preload = 'auto'; audio.volume = 1; audio.muted = false;
+  if (CONFIG.song) { audio.src = CONFIG.song; audio.load(); } else { musicStatus.textContent = 'Set CONFIG.song to your MP3 path.'; }
+  function setMusicUI(playing, msg){ musicBtn.textContent = playing ? '❚❚ Pause music' : '▶ Play birthday music'; musicBtn.setAttribute('aria-pressed', playing ? 'true' : 'false'); if (msg) musicStatus.textContent = msg; }
+  audio.addEventListener('playing', function(){ setMusicUI(true, 'Playing birthday music 🎵'); });
+  audio.addEventListener('pause', function(){ if(!audio.ended) setMusicUI(false, 'Music paused'); });
+  audio.addEventListener('waiting', function(){ if(!audio.paused) musicStatus.textContent = 'Buffering birthday music…'; });
+  audio.addEventListener('error', function(){ var err = audio.error; var messages = {1:'Playback was interrupted.',2:'Network error while loading the song.',3:'The browser could not decode this audio file.',4:'MP3 file not found or format not supported.'}; setMusicUI(false, (err && messages[err.code]) || 'Audio loading error.'); });
+  function startMusic(isAutomatic){
     audio.muted = false;
     if (audio.ended) { try { audio.currentTime = 0; } catch (e) {} }
-
     var promise;
-    try {
-      promise = audio.play();
-    } catch (err) {
-      setMusicUI(false, isAutomatic
-        ? 'Autoplay blocked. Tap anywhere to start music 🎵'
-        : 'Could not start the music.');
-      return Promise.reject(err);
-    }
-
+    try { promise = audio.play(); } catch (err) { setMusicUI(false, isAutomatic ? 'Autoplay blocked. Tap anywhere to start music 🎵' : 'Could not start the music.'); return Promise.reject(err); }
     if (promise && typeof promise.then === 'function') {
-      return promise.then(function () {
-        setMusicUI(true, 'Playing birthday music 🎵');
-      }).catch(function (err) {
-        if (err && err.name === 'NotAllowedError') {
-          setMusicUI(false, 'Your browser blocked autoplay. Tap anywhere to start music 🎵');
-        } else if (err && err.name === 'NotSupportedError') {
-          setMusicUI(false, 'Unsupported audio file. Please check your MP3.');
-        } else {
-          setMusicUI(false, 'Could not load the birthday song.');
-        }
-        throw err;
-      });
+      return promise.then(function(){ setMusicUI(true, 'Playing birthday music 🎵'); })
+        .catch(function(err){
+          if (err && err.name === 'NotAllowedError') setMusicUI(false, 'Your browser blocked autoplay. Tap anywhere to start music 🎵');
+          else if (err && err.name === 'NotSupportedError') setMusicUI(false, 'Unsupported audio file. Please check your MP3.');
+          else setMusicUI(false, 'Could not load the birthday song.');
+          throw err;
+        });
     }
-
     setMusicUI(true, 'Playing birthday music 🎵');
     return Promise.resolve();
   }
-
-  if (CONFIG.song) {
-    setMusicUI(false, 'Starting your birthday song…');
-    setTimeout(function () { startMusic(true).catch(function () {}); }, 100);
-  }
-
-  (function firstInteraction() {
-    var events = ['pointerdown', 'touchstart', 'keydown'];
-    var started = false;
-
-    function removeListeners() {
-      events.forEach(function (eventName) {
-        document.removeEventListener(eventName, handleInteraction, true);
-      });
-    }
-
-    function handleInteraction(e) {
+  if (CONFIG.song) { setMusicUI(false, 'Starting your birthday song…'); setTimeout(function(){ startMusic(true).catch(function(){}); }, 100); }
+  (function firstInteraction(){
+    var events = ['pointerdown','touchstart','keydown'], started = false;
+    function removeListeners(){ events.forEach(function(eventName){ document.removeEventListener(eventName, handleInteraction, true); }); }
+    function handleInteraction(e){
       if (started) return;
       if (musicBtn.contains(e.target)) return;
-      if (!audio.paused && !audio.muted) {
-        started = true; removeListeners(); return;
-      }
-      startMusic(false).then(function () {
-        started = true; removeListeners();
-      }).catch(function () { /* keep listeners */ });
+      if (!audio.paused && !audio.muted) { started = true; removeListeners(); return; }
+      startMusic(false).then(function(){ started = true; removeListeners(); }).catch(function(){});
     }
-
-    events.forEach(function (eventName) {
-      document.addEventListener(eventName, handleInteraction, true);
-    });
+    events.forEach(function(eventName){ document.addEventListener(eventName, handleInteraction, true); });
   })();
-
-  musicBtn.addEventListener('click', function () {
-    if (audio.paused || audio.ended) {
-      startMusic(false).catch(function () {
-        setMusicUI(false, 'Could not start the audio. Please try again.');
-      });
-    } else {
-      audio.pause();
-      setMusicUI(false, 'Music paused');
-    }
+  musicBtn.addEventListener('click', function(){
+    if (audio.paused || audio.ended) startMusic(false).catch(function(){ setMusicUI(false, 'Could not start the audio. Please try again.'); });
+    else { audio.pause(); setMusicUI(false, 'Music paused'); }
   });
 
-
-  /* ============================================================
-     MARQUEE GALLERY
-  ============================================================ */
-
   var photosList = [];
-  var marqueeTop = $('trackTop');
-  var marqueeBottom = $('trackBottom');
-  var photoCountEl = $('photoCount');
-
+  var marqueeTop = $('trackTop'), marqueeBottom = $('trackBottom'), photoCountEl = $('photoCount');
   function makeMarqueeItem(ph, idx) {
     var fig = document.createElement('figure');
-    fig.className = 'marquee-item';
-    fig.tabIndex = 0;
-    fig.setAttribute('role', 'button');
-    fig.setAttribute('aria-label', 'Open photo: ' + ph.cap);
+    fig.className = 'marquee-item'; fig.tabIndex = 0;
+    fig.setAttribute('role', 'button'); fig.setAttribute('aria-label', 'Open photo: ' + ph.cap);
     fig.style.setProperty('--rot', ((idx % 3) - 1) * 1.5 + 'deg');
-
     var img = document.createElement('img');
-    img.src = ph.src;
-    img.alt = ph.cap;
-    img.decoding = 'async';
-    img.draggable = false;
-    img.addEventListener('error', function () {
-      img.src = placeholder(initials, 400, 500);
-    }, { once: true });
+    img.src = ph.src; img.alt = ph.cap; img.decoding = 'async'; img.draggable = false;
+    img.addEventListener('error', function(){ img.src = placeholder(initials, 400, 500); }, { once: true });
     fig.appendChild(img);
-
-    var cap = document.createElement('figcaption');
-    cap.textContent = ph.cap;
-    fig.appendChild(cap);
-
-    function open() { openLightbox(idx); }
+    var cap = document.createElement('figcaption'); cap.textContent = ph.cap; fig.appendChild(cap);
+    function open(){ openLightbox(idx); }
     fig.addEventListener('click', open);
-    fig.addEventListener('keydown', function (e) {
-      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); }
-    });
-
+    fig.addEventListener('keydown', function(e){ if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
     return fig;
   }
-
   function buildMarquee(photos) {
     photosList = photos;
     [marqueeTop, marqueeBottom].forEach(function (track) {
@@ -1327,558 +975,182 @@ With Respect & Gratitude.`,
       photos.forEach(function (p, i) { track.appendChild(makeMarqueeItem(p, i)); });
       photos.forEach(function (p, i) { track.appendChild(makeMarqueeItem(p, i)); });
     });
-    photoCountEl.textContent =
-      photos.length + (photos.length === 1 ? ' memory' : ' memories') + ' and counting';
+    photoCountEl.textContent = photos.length + (photos.length === 1 ? ' memory' : ' memories') + ' and counting';
   }
 
-
-  /* ============================================================
-     LIGHTBOX
-  ============================================================ */
-
-  var lightbox = $('lightbox');
-  var lbImg = $('lbImg');
-  var lbCap = $('lbCap');
-  var lbIndex = 0;
-
-  function openLightbox(idx) {
-    lbIndex = idx;
-    renderLightbox();
-    lightbox.hidden = false;
-    lightbox.setAttribute('aria-hidden', 'false');
-    document.body.style.overflow = 'hidden';
-  }
-
-  function closeLightbox() {
-    lightbox.hidden = true;
-    lightbox.setAttribute('aria-hidden', 'true');
-    document.body.style.overflow = '';
-  }
-
-  function renderLightbox() {
-    var ph = photosList[lbIndex];
-    if (!ph) return;
-    lbImg.src = ph.src;
-    lbImg.alt = ph.cap;
-    lbCap.textContent = ph.cap;
-  }
-
-  function nextPhoto() {
-    if (!photosList.length) return;
-    lbIndex = (lbIndex + 1) % photosList.length;
-    renderLightbox();
-  }
-  function prevPhoto() {
-    if (!photosList.length) return;
-    lbIndex = (lbIndex - 1 + photosList.length) % photosList.length;
-    renderLightbox();
-  }
-
+  var lightbox = $('lightbox'), lbImg = $('lbImg'), lbCap = $('lbCap'), lbIndex = 0;
+  function openLightbox(idx){ lbIndex = idx; renderLightbox(); lightbox.hidden = false; lightbox.setAttribute('aria-hidden','false'); document.body.style.overflow = 'hidden'; }
+  function closeLightbox(){ lightbox.hidden = true; lightbox.setAttribute('aria-hidden','true'); document.body.style.overflow = ''; }
+  function renderLightbox(){ var ph = photosList[lbIndex]; if(!ph) return; lbImg.src = ph.src; lbImg.alt = ph.cap; lbCap.textContent = ph.cap; }
+  function nextPhoto(){ if(!photosList.length) return; lbIndex = (lbIndex + 1) % photosList.length; renderLightbox(); }
+  function prevPhoto(){ if(!photosList.length) return; lbIndex = (lbIndex - 1 + photosList.length) % photosList.length; renderLightbox(); }
   $('lbClose').addEventListener('click', closeLightbox);
   $('lbPrev').addEventListener('click', prevPhoto);
   $('lbNext').addEventListener('click', nextPhoto);
-
-  lightbox.addEventListener('click', function (e) {
-    if (e.target === lightbox) closeLightbox();
-  });
-
-  document.addEventListener('keydown', function (e) {
-    if (lightbox.hidden) return;
-    if (e.key === 'Escape')     closeLightbox();
-    if (e.key === 'ArrowRight') nextPhoto();
-    if (e.key === 'ArrowLeft')  prevPhoto();
-  });
-
+  lightbox.addEventListener('click', function(e){ if(e.target === lightbox) closeLightbox(); });
+  document.addEventListener('keydown', function(e){ if(lightbox.hidden) return; if(e.key === 'Escape') closeLightbox(); if(e.key === 'ArrowRight') nextPhoto(); if(e.key === 'ArrowLeft') prevPhoto(); });
   var touchStartX = 0;
-  lightbox.addEventListener('touchstart', function (e) {
-    if (e.touches.length === 1) touchStartX = e.touches[0].clientX;
-  }, { passive: true });
-  lightbox.addEventListener('touchend', function (e) {
-    if (!e.changedTouches.length) return;
-    var diff = e.changedTouches[0].clientX - touchStartX;
-    if (Math.abs(diff) > 50) { if (diff > 0) prevPhoto(); else nextPhoto(); }
-  });
+  lightbox.addEventListener('touchstart', function(e){ if(e.touches.length === 1) touchStartX = e.touches[0].clientX; }, { passive: true });
+  lightbox.addEventListener('touchend', function(e){ if(!e.changedTouches.length) return; var diff = e.changedTouches[0].clientX - touchStartX; if (Math.abs(diff) > 50) { if (diff > 0) prevPhoto(); else nextPhoto(); } });
 
-
-  /* ============================================================
-     CAKE — REPEATABLE CANDLE CELEBRATION
-  ============================================================ */
-
-  (function cake() {
+  (function cake(){
     var candles = Array.prototype.slice.call(document.querySelectorAll('.candle'));
-    var wish = $('cakeWish');
-    var blown = 0;
-    var celebrationRunning = false;
-
-    window.resetCakeCelebration = function () {
-      blown = 0;
-      celebrationRunning = false;
-      candles.forEach(function (c) { c.classList.remove('blown'); });
-      if (wish) wish.hidden = true;
-    };
-
-    candles.forEach(function (c) {
-      c.addEventListener('click', function () {
+    var wish = $('cakeWish'), blown = 0, celebrationRunning = false;
+    window.resetCakeCelebration = function(){ blown = 0; celebrationRunning = false; candles.forEach(function(c){ c.classList.remove('blown'); }); if (wish) wish.hidden = true; };
+    candles.forEach(function(c){
+      c.addEventListener('click', function(){
         if (c.classList.contains('blown')) return;
         if (celebrationRunning) return;
-        c.classList.add('blown');
-        blown++;
-        var r = c.getBoundingClientRect();
-        sparkle(r.left + r.width / 2, r.top + 20, 14);
-
+        c.classList.add('blown'); blown++;
+        var r = c.getBoundingClientRect(); sparkle(r.left + r.width / 2, r.top + 20, 14);
         if (blown === candles.length) {
           celebrationRunning = true;
-          setTimeout(function () {
+          setTimeout(function(){
             if (wish) wish.hidden = false;
             burst(window.innerWidth / 2, window.innerHeight * 0.55, 220);
-            setTimeout(function () {
-              burst(window.innerWidth * 0.25, window.innerHeight * 0.4, 120);
-              burst(window.innerWidth * 0.75, window.innerHeight * 0.4, 120);
-            }, 260);
+            setTimeout(function(){ burst(window.innerWidth * 0.25, window.innerHeight * 0.4, 120); burst(window.innerWidth * 0.75, window.innerHeight * 0.4, 120); }, 260);
           }, 420);
         }
       });
     });
   })();
 
+  fetchBackendPhotos().then(function (photos) {
+    if (!Array.isArray(photos) || photos.length === 0) throw new Error("No photos were loaded.");
+    revealPic.src = photos[0].src;
+    buildMarquee(photos);
+    var sec = document.querySelector('section[aria-label="Photos"]');
+    if (sec) sec.classList.add('is-in');
+  }).catch(function (error) {
+    console.error("[photos] Gallery loading failed:", error);
+    var sec = document.querySelector('section[aria-label="Photos"]');
+    if (sec) sec.classList.add('is-in');
+  });
 
-  /* ============================================================
-     FETCH PHOTOS THEN BUILD EVERYTHING
-  ============================================================ */
-
-  fetchBackendPhotos()
-    .then(function (photos) {
-      if (!Array.isArray(photos) || photos.length === 0) throw new Error("No photos were loaded.");
-      revealPic.src = photos[0].src;
-      buildMarquee(photos);
-      var sec = document.querySelector('section[aria-label="Photos"]');
-      if (sec) sec.classList.add('is-in');
-      console.log("[photos] Successfully loaded:", photos.length);
-    })
-    .catch(function (error) {
-      console.error("[photos] Gallery loading failed:", error);
-      var sec = document.querySelector('section[aria-label="Photos"]');
-      if (sec) sec.classList.add('is-in');
-    });
-
-
-  /* ============================================================
-     CONFETTI + SPARKLES
-  ============================================================ */
-
-  var cv = $('bits');
-  var cx = cv.getContext('2d');
-  var bits = [];
-  var raf = null;
-  var cols = ['#f2c46d', '#fffaf7', '#f5b5bf', '#1d0c10', '#f2c46d'];
-  var sparkleCols = ['#f2c46d', '#ffe0a0', '#fffaf7', '#f5b5bf'];
-
-  function sizeCanvas() {
-    var dpr = Math.min(2, window.devicePixelRatio || 1);
-    cv.width = Math.floor(window.innerWidth * dpr);
-    cv.height = Math.floor(window.innerHeight * dpr);
-    cx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  }
+  var cv = $('bits'), cx = cv.getContext('2d');
+  var bits = [], raf = null;
+  var cols = ['#f2c46d','#fffaf7','#f5b5bf','#1d0c10','#f2c46d'];
+  var sparkleCols = ['#f2c46d','#ffe0a0','#fffaf7','#f5b5bf'];
+  function sizeCanvas(){ var dpr = Math.min(2, window.devicePixelRatio || 1); cv.width = Math.floor(window.innerWidth * dpr); cv.height = Math.floor(window.innerHeight * dpr); cx.setTransform(dpr, 0, 0, dpr, 0, 0); }
   sizeCanvas();
+  function burst(x, y, n){ if (reduce) n = Math.max(10, Math.round(n / 4)); for (var i = 0; i < n; i++) { var a = Math.random() * Math.PI * 2; var sp = 3 + Math.random() * 10; bits.push({ x: x, y: y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 8, w: 6 + Math.random() * 8, h: 5 + Math.random() * 8, r: Math.random() * 6, vr: Math.random() * 0.4 - 0.2, c: cols[(Math.random() * cols.length) | 0], life: 0, max: 100 + Math.random() * 80 }); } if (!raf) raf = requestAnimationFrame(tick); }
+  function sparkle(x, y, n){ if (reduce) n = Math.max(1, Math.round(n / 3)); for (var i = 0; i < n; i++) { var a = Math.random() * Math.PI * 2; var sp = 1 + Math.random() * 4.5; bits.push({ x: x, y: y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 1.4, w: 3 + Math.random() * 6, h: 3 + Math.random() * 6, r: Math.random() * 6, vr: Math.random() * 0.5 - 0.25, c: sparkleCols[(Math.random() * sparkleCols.length) | 0], life: 0, max: 30 + Math.random() * 36 }); } if (!raf) raf = requestAnimationFrame(tick); }
+  function tick(){ cx.clearRect(0, 0, window.innerWidth, window.innerHeight); bits = bits.filter(function(b){ return b.life < b.max && b.y < window.innerHeight + 40; }); bits.forEach(function(b){ b.life++; b.vy += 0.3; b.vx *= 0.99; b.x += b.vx; b.y += b.vy; b.r += b.vr; cx.save(); cx.translate(b.x, b.y); cx.rotate(b.r); cx.globalAlpha = Math.max(0, 1 - b.life / b.max); cx.fillStyle = b.c; cx.fillRect(-b.w / 2, -b.h / 2, b.w, b.h); cx.restore(); }); if (bits.length) raf = requestAnimationFrame(tick); else { raf = null; cx.clearRect(0, 0, window.innerWidth, window.innerHeight); } }
 
-  function burst(x, y, n) {
-    if (reduce) n = Math.max(10, Math.round(n / 4));
-    for (var i = 0; i < n; i++) {
-      var a = Math.random() * Math.PI * 2;
-      var sp = 3 + Math.random() * 10;
-      bits.push({
-        x: x, y: y,
-        vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 8,
-        w: 6 + Math.random() * 8, h: 5 + Math.random() * 8,
-        r: Math.random() * 6, vr: Math.random() * 0.4 - 0.2,
-        c: cols[(Math.random() * cols.length) | 0],
-        life: 0, max: 100 + Math.random() * 80
-      });
-    }
-    if (!raf) raf = requestAnimationFrame(tick);
-  }
-
-  function sparkle(x, y, n) {
-    if (reduce) n = Math.max(1, Math.round(n / 3));
-    for (var i = 0; i < n; i++) {
-      var a = Math.random() * Math.PI * 2;
-      var sp = 1 + Math.random() * 4.5;
-      bits.push({
-        x: x, y: y,
-        vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 1.4,
-        w: 3 + Math.random() * 6, h: 3 + Math.random() * 6,
-        r: Math.random() * 6, vr: Math.random() * 0.5 - 0.25,
-        c: sparkleCols[(Math.random() * sparkleCols.length) | 0],
-        life: 0, max: 30 + Math.random() * 36
-      });
-    }
-    if (!raf) raf = requestAnimationFrame(tick);
-  }
-
-  function tick() {
-    cx.clearRect(0, 0, window.innerWidth, window.innerHeight);
-    bits = bits.filter(function (b) { return b.life < b.max && b.y < window.innerHeight + 40; });
-    bits.forEach(function (b) {
-      b.life++; b.vy += 0.3; b.vx *= 0.99;
-      b.x += b.vx; b.y += b.vy; b.r += b.vr;
-      cx.save();
-      cx.translate(b.x, b.y); cx.rotate(b.r);
-      cx.globalAlpha = Math.max(0, 1 - b.life / b.max);
-      cx.fillStyle = b.c;
-      cx.fillRect(-b.w / 2, -b.h / 2, b.w, b.h);
-      cx.restore();
-    });
-    if (bits.length) raf = requestAnimationFrame(tick);
-    else { raf = null; cx.clearRect(0, 0, window.innerWidth, window.innerHeight); }
-  }
-
-
-  /* ============================================================
-     SCRATCH-ANYWHERE
-  ============================================================ */
-
-  var floatLayer = $('floatLayer');
-  var hintEl = $('scratchHint');
-  var scratchDeck = [];
-  var cooldownUntil = 0;
-  var foundCount = 0;
-
+  var floatLayer = $('floatLayer'), hintEl = $('scratchHint');
+  var scratchDeck = [], cooldownUntil = 0, foundCount = 0;
   setTimeout(function () { if (hintEl) hintEl.hidden = false; }, 4200);
-
-  function nextScratchMessage() {
-    if (!scratchDeck.length) {
-      scratchDeck = (CONFIG.scratches || []).slice();
-      for (var i = scratchDeck.length - 1; i > 0; i--) {
-        var j = (Math.random() * (i + 1)) | 0;
-        var t = scratchDeck[i]; scratchDeck[i] = scratchDeck[j]; scratchDeck[j] = t;
-      }
-    }
-    return scratchDeck.pop();
-  }
-
+  function nextScratchMessage() { if (!scratchDeck.length) { scratchDeck = (CONFIG.scratches || []).slice(); for (var i = scratchDeck.length - 1; i > 0; i--) { var j = (Math.random() * (i + 1)) | 0; var t = scratchDeck[i]; scratchDeck[i] = scratchDeck[j]; scratchDeck[j] = t; } } return scratchDeck.pop(); }
   function showScratchMessage(x, y) {
-    var now = performance.now();
-    if (now < cooldownUntil) return;
+    var now = performance.now(); if (now < cooldownUntil) return;
     if (!CONFIG.scratches || !CONFIG.scratches.length) return;
     cooldownUntil = now + 1200;
-
-    var text = nextScratchMessage();
-    var el = document.createElement('div');
-    el.className = 'scratch-msg';
-    el.textContent = text;
-
-    var maxW = Math.min(280, window.innerWidth - 24);
-    el.style.maxWidth = maxW + 'px';
+    var text = nextScratchMessage(); var el = document.createElement('div'); el.className = 'scratch-msg'; el.textContent = text;
+    var maxW = Math.min(280, window.innerWidth - 24); el.style.maxWidth = maxW + 'px';
     var approxW = Math.min(maxW, 40 + text.length * 9.5);
     var left = Math.min(Math.max(12, x - approxW / 2), Math.max(12, window.innerWidth - approxW - 12));
     var top = Math.max(90, Math.min(y - 70, window.innerHeight - 90));
-    el.style.left = left + 'px';
-    el.style.top = top + 'px';
-
+    el.style.left = left + 'px'; el.style.top = top + 'px';
     floatLayer.appendChild(el);
-    el.addEventListener('animationend', function () {
-      if (el.parentNode) el.parentNode.removeChild(el);
-    });
-
-    sparkle(x, y, 16);
-    foundCount++;
-    if (hintEl) {
-      hintEl.textContent = foundCount === 1
-        ? 'psst — 1 little note found · keep scratching'
-        : 'psst — ' + foundCount + ' little notes found · keep scratching';
-    }
+    el.addEventListener('animationend', function () { if (el.parentNode) el.parentNode.removeChild(el); });
+    sparkle(x, y, 16); foundCount++;
+    if (hintEl) { hintEl.textContent = foundCount === 1 ? 'psst — 1 little note found · keep scratching' : 'psst — ' + foundCount + ' little notes found · keep scratching'; }
   }
-
-  var PROTECTED_SELECTOR = [
-    'button', 'a', 'input', 'textarea', 'select', 'label',
-    'audio', 'video', 'img', 'svg', 'canvas',
-    '#foil', '#floatLayer', '#lightbox',
-    '.marquee-item', '.note', '.letter', '.music-box',
-    '.cake-section', '.skip', '.cue', '.again', '.scratch-msg',
-    'h1', 'h2', 'p', 'span', 'figure'
-  ].join(',');
-
-  function isScratchableTarget(el) {
-    if (!el || el.nodeType !== 1) return false;
-    if (el.closest(PROTECTED_SELECTOR)) return false;
-    return true;
-  }
-
-  var scratchDown = false;
-  var scratchLast = null;
-  var scratchAccum = 0;
-  var scratchType = 'mouse';
-
-  document.addEventListener('pointerdown', function (e) {
-    if (!isScratchableTarget(e.target)) return;
-    scratchDown = true;
-    scratchType = e.pointerType || 'mouse';
-    scratchLast = { x: e.clientX, y: e.clientY };
-    scratchAccum = 0;
-  }, true);
-
+  var PROTECTED_SELECTOR = ['button','a','input','textarea','select','label','audio','video','img','svg','canvas','#foil','#floatLayer','#lightbox','.marquee-item','.note','.letter','.music-box','.cake-section','.skip','.cue','.again','.scratch-msg','.wish-stream-section','.stream-wish','.detail-modal','h1','h2','p','span','figure'].join(',');
+  function isScratchableTarget(el) { if (!el || el.nodeType !== 1) return false; if (el.closest(PROTECTED_SELECTOR)) return false; return true; }
+  var scratchDown = false, scratchLast = null, scratchAccum = 0, scratchType = 'mouse';
+  document.addEventListener('pointerdown', function (e) { if (!isScratchableTarget(e.target)) return; scratchDown = true; scratchType = e.pointerType || 'mouse'; scratchLast = { x: e.clientX, y: e.clientY }; scratchAccum = 0; }, true);
   document.addEventListener('pointermove', function (e) {
     if (!scratchDown || !scratchLast) return;
     if (e.pointerType && e.pointerType !== scratchType) return;
-    if (scratchType === 'mouse' && e.buttons === 0) {
-      scratchDown = false; scratchLast = null; scratchAccum = 0; return;
-    }
-    var dx = e.clientX - scratchLast.x;
-    var dy = e.clientY - scratchLast.y;
-    var dist = Math.sqrt(dx * dx + dy * dy);
+    if (scratchType === 'mouse' && e.buttons === 0) { scratchDown = false; scratchLast = null; scratchAccum = 0; return; }
+    var dx = e.clientX - scratchLast.x; var dy = e.clientY - scratchLast.y; var dist = Math.sqrt(dx * dx + dy * dy);
     if (dist < 1) return;
-
-    scratchAccum += dist;
-    scratchLast = { x: e.clientX, y: e.clientY };
-
-    if (dist > 5) {
-      sparkle(e.clientX + (Math.random() - 0.5) * 18,
-              e.clientY + (Math.random() - 0.5) * 18, 2);
-    }
-    if (scratchAccum > 48) {
-      showScratchMessage(e.clientX, e.clientY);
-      scratchAccum = 0;
-    }
+    scratchAccum += dist; scratchLast = { x: e.clientX, y: e.clientY };
+    if (dist > 5) sparkle(e.clientX + (Math.random() - 0.5) * 18, e.clientY + (Math.random() - 0.5) * 18, 2);
+    if (scratchAccum > 48) { showScratchMessage(e.clientX, e.clientY); scratchAccum = 0; }
   }, true);
-
   function endScratchPointer() { scratchDown = false; scratchLast = null; scratchAccum = 0; }
   document.addEventListener('pointerup', endScratchPointer, true);
   document.addEventListener('pointercancel', endScratchPointer, true);
   window.addEventListener('blur', endScratchPointer);
 
-
-  /* ============================================================
-     SCRATCH CARD
-  ============================================================ */
-
-  var foil = $('foil');
-  var fc = foil.getContext('2d');
-  var area = $('cardArea');
-  var hook = $('hook');
-
-  var isDown = false;
-  var scratched = false;
-  var revealed = false;
-  var moves = 0;
-  var last = null;
-  var demoRun = false;
-  var hookBefore = hook.innerHTML;
-
+  var foil = $('foil'), fc = foil.getContext('2d'), area = $('cardArea'), hook = $('hook');
+  var isDown = false, scratched = false, revealed = false, moves = 0, last = null, demoRun = false, hookBefore = hook.innerHTML;
   function paintFoil() {
-    var w = area.clientWidth, h = area.clientHeight;
-    if (!w || !h) return;
-
+    var w = area.clientWidth, h = area.clientHeight; if (!w || !h) return;
     var dpr = Math.min(2, window.devicePixelRatio || 1);
-    foil.width = Math.floor(w * dpr);
-    foil.height = Math.floor(h * dpr);
-    fc.setTransform(dpr, 0, 0, dpr, 0, 0);
-    fc.globalCompositeOperation = 'source-over';
-
+    foil.width = Math.floor(w * dpr); foil.height = Math.floor(h * dpr);
+    fc.setTransform(dpr, 0, 0, dpr, 0, 0); fc.globalCompositeOperation = 'source-over';
     var g = fc.createLinearGradient(0, 0, w, h);
-    g.addColorStop(0, '#c9972f');
-    g.addColorStop(0.5, '#f6dc94');
-    g.addColorStop(1, '#b98524');
-    fc.fillStyle = g;
-    fc.fillRect(0, 0, w, h);
-
-    for (var i = 0; i < 420; i++) {
-      fc.fillStyle = 'rgba(' +
-        (Math.random() > 0.5 ? '255,255,255,' : '23,21,26,') +
-        (Math.random() * 0.12) + ')';
-      fc.fillRect(Math.random() * w, Math.random() * h, 1 + Math.random() * 20, 1);
-    }
-
-    var fs = Math.min(64, w * 0.17);
-    fc.fillStyle = '#1d0c10';
-    fc.textAlign = 'center';
-    fc.textBaseline = 'middle';
-
-    fc.save();
-    fc.translate(w / 2, h / 2);
-    fc.rotate(-0.05);
-    fc.font = fs + 'px "Caveat Brush", "Comic Sans MS", cursive';
-    fc.fillText('SCRATCH ME', 0, -fs * 0.3);
-    fc.font = Math.max(14, fs * 0.3) + 'px "Special Elite", "Courier New", monospace';
-    fc.fillText('your gift is under here', 0, fs * 0.55);
+    g.addColorStop(0, '#c9972f'); g.addColorStop(0.5, '#f6dc94'); g.addColorStop(1, '#b98524');
+    fc.fillStyle = g; fc.fillRect(0, 0, w, h);
+    for (var i = 0; i < 420; i++) { fc.fillStyle = 'rgba(' + (Math.random() > 0.5 ? '255,255,255,' : '23,21,26,') + (Math.random() * 0.12) + ')'; fc.fillRect(Math.random() * w, Math.random() * h, 1 + Math.random() * 20, 1); }
+    var fs = Math.min(64, w * 0.17); fc.fillStyle = '#1d0c10'; fc.textAlign = 'center'; fc.textBaseline = 'middle';
+    fc.save(); fc.translate(w / 2, h / 2); fc.rotate(-0.05);
+    fc.font = fs + 'px "Caveat Brush", "Comic Sans MS", cursive'; fc.fillText('SCRATCH ME', 0, -fs * 0.3);
+    fc.font = Math.max(14, fs * 0.3) + 'px "Special Elite", "Courier New", monospace'; fc.fillText('your gift is under here', 0, fs * 0.55);
     fc.restore();
   }
-
   function ensureFoil() { if (!scratched && !revealed) paintFoil(); }
-
-  if (document.fonts && document.fonts.ready && document.fonts.ready.then) {
-    document.fonts.ready.then(function () { ensureFoil(); setTimeout(demo, 1500); });
-  } else {
-    ensureFoil(); setTimeout(demo, 1500);
-  }
-
+  if (document.fonts && document.fonts.ready && document.fonts.ready.then) { document.fonts.ready.then(function () { ensureFoil(); setTimeout(demo, 1500); }); } else { ensureFoil(); setTimeout(demo, 1500); }
   function demo() {
     if (scratched || revealed || reduce || demoRun) return;
-    var w = area.clientWidth, h = area.clientHeight;
-    if (!w || !h) return;
-    demoRun = true;
-    var t0 = performance.now(), dur = 1300, prev = null;
-
+    var w = area.clientWidth, h = area.clientHeight; if (!w || !h) return;
+    demoRun = true; var t0 = performance.now(), dur = 1300, prev = null;
     function step(now) {
       if (scratched || revealed) return;
-      var t = Math.min(1, (now - t0) / dur);
-      var x = w * (0.18 + 0.64 * t);
-      var y = h * (0.42 + 0.1 * Math.sin(t * 11));
-
-      fc.globalCompositeOperation = 'destination-out';
-      fc.lineWidth = 46; fc.lineCap = 'round';
+      var t = Math.min(1, (now - t0) / dur); var x = w * (0.18 + 0.64 * t); var y = h * (0.42 + 0.1 * Math.sin(t * 11));
+      fc.globalCompositeOperation = 'destination-out'; fc.lineWidth = 46; fc.lineCap = 'round';
       fc.beginPath();
-      if (prev) { fc.moveTo(prev.x, prev.y); fc.lineTo(x, y); }
-      else { fc.arc(x, y, 23, 0, Math.PI * 2); }
-      fc.stroke(); fc.fill();
-      prev = { x: x, y: y };
+      if (prev) { fc.moveTo(prev.x, prev.y); fc.lineTo(x, y); } else { fc.arc(x, y, 23, 0, Math.PI * 2); }
+      fc.stroke(); fc.fill(); prev = { x: x, y: y };
       if (t < 1) requestAnimationFrame(step);
     }
     requestAnimationFrame(step);
   }
-
-  function pos(e) {
-    if (typeof e.offsetX === 'number' && typeof e.offsetY === 'number') {
-      return { x: e.offsetX, y: e.offsetY };
-    }
-    var r = foil.getBoundingClientRect();
-    return { x: e.clientX - r.left, y: e.clientY - r.top };
-  }
-
-  function scratch(e) {
-    var p = pos(e);
-    fc.globalCompositeOperation = 'destination-out';
-    fc.beginPath();
-    fc.arc(p.x, p.y, 26, 0, Math.PI * 2);
-    fc.fill();
-    if (last) {
-      fc.lineWidth = 52; fc.lineCap = 'round';
-      fc.beginPath(); fc.moveTo(last.x, last.y); fc.lineTo(p.x, p.y); fc.stroke();
-    }
-    last = p;
-  }
-
-  function cleared() {
-    var w = foil.width, h = foil.height;
-    if (!w || !h) return 0;
-    var d, n = 0, tot = 0, step = 16;
-    try { d = fc.getImageData(0, 0, w, h).data; } catch (err) { return 0; }
-    for (var y = 0; y < h; y += step)
-      for (var x = 0; x < w; x += step) {
-        tot++;
-        if (d[(y * w + x) * 4 + 3] < 40) n++;
-      }
-    return tot ? n / tot : 0;
-  }
-
+  function pos(e) { if (typeof e.offsetX === 'number' && typeof e.offsetY === 'number') return { x: e.offsetX, y: e.offsetY }; var r = foil.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; }
+  function scratch(e) { var p = pos(e); fc.globalCompositeOperation = 'destination-out'; fc.beginPath(); fc.arc(p.x, p.y, 26, 0, Math.PI * 2); fc.fill(); if (last) { fc.lineWidth = 52; fc.lineCap = 'round'; fc.beginPath(); fc.moveTo(last.x, last.y); fc.lineTo(p.x, p.y); fc.stroke(); } last = p; }
+  function cleared() { var w = foil.width, h = foil.height; if (!w || !h) return 0; var d, n = 0, tot = 0, step = 16; try { d = fc.getImageData(0, 0, w, h).data; } catch (err) { return 0; } for (var y = 0; y < h; y += step) for (var x = 0; x < w; x += step) { tot++; if (d[(y * w + x) * 4 + 3] < 40) n++; } return tot ? n / tot : 0; }
   function reveal() {
     if (revealed) return;
     revealed = true; scratched = true; isDown = false; last = null;
-
-    foil.classList.add('gone');
-    $('skip').hidden = true;
-    $('cue').hidden = false;
-
+    foil.classList.add('gone'); $('skip').hidden = true; $('cue').hidden = false;
     hook.innerHTML = '<span class="hk">Happy birthday,</span> <span class="hl"></span>';
     hook.querySelector('.hl').textContent = CONFIG.name;
-    hook.classList.remove('pop');
-    void hook.offsetWidth;
-    hook.classList.add('pop');
-
-    var r = area.getBoundingClientRect();
-    burst(r.left + r.width / 2, r.top + r.height * 0.45, 170);
+    hook.classList.remove('pop'); void hook.offsetWidth; hook.classList.add('pop');
+    var r = area.getBoundingClientRect(); burst(r.left + r.width / 2, r.top + r.height * 0.45, 170);
   }
-
-  foil.addEventListener('pointerdown', function (e) {
-    if (revealed) return;
-    isDown = true; scratched = true; last = null;
-    try { foil.setPointerCapture(e.pointerId); } catch (err) {}
-    scratch(e);
-  });
-
-  foil.addEventListener('pointermove', function (e) {
-    if (!isDown || revealed) return;
-    scratch(e);
-    if (++moves % 10 === 0 && cleared() > 0.5) reveal();
-  });
-
-  function endStroke() {
-    if (!isDown) return;
-    isDown = false; last = null;
-    if (!revealed && scratched && cleared() > 0.5) reveal();
-  }
-
+  foil.addEventListener('pointerdown', function (e) { if (revealed) return; isDown = true; scratched = true; last = null; try { foil.setPointerCapture(e.pointerId); } catch (err) {} scratch(e); });
+  foil.addEventListener('pointermove', function (e) { if (!isDown || revealed) return; scratch(e); if (++moves % 10 === 0 && cleared() > 0.5) reveal(); });
+  function endStroke() { if (!isDown) return; isDown = false; last = null; if (!revealed && scratched && cleared() > 0.5) reveal(); }
   foil.addEventListener('pointerup', endStroke);
   foil.addEventListener('pointercancel', endStroke);
-
-  foil.addEventListener('keydown', function (e) {
-    if (e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar') {
-      e.preventDefault(); reveal();
-    }
-  });
-
+  foil.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar') { e.preventDefault(); reveal(); } });
   $('skip').addEventListener('click', reveal);
-  $('cue').addEventListener('click', function () {
-    $('more').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
-  });
-
-
-  /* ============================================================
-     RESET SCRATCH CARD
-  ============================================================ */
-
+  $('cue').addEventListener('click', function () { $('more').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); });
   $('again').addEventListener('click', function () {
     window.resetCakeCelebration();
-    revealed = false; scratched = false; isDown = false;
-    last = null; moves = 0; demoRun = false;
-
-    hook.innerHTML = hookBefore;
-    hook.classList.remove('pop');
-    foil.classList.remove('gone');
-    $('skip').hidden = false;
-    $('cue').hidden = true;
-
-    requestAnimationFrame(function () {
-      paintFoil();
-      $('top').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
-      setTimeout(demo, 1200);
-    });
+    revealed = false; scratched = false; isDown = false; last = null; moves = 0; demoRun = false;
+    hook.innerHTML = hookBefore; hook.classList.remove('pop'); foil.classList.remove('gone');
+    $('skip').hidden = false; $('cue').hidden = true;
+    requestAnimationFrame(function () { paintFoil(); $('top').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); setTimeout(demo, 1200); });
   });
-
-
-  /* ============================================================
-     RESIZE + SCROLL REVEAL
-  ============================================================ */
 
   var resizeTimer = null;
-  window.addEventListener('resize', function () {
-    clearTimeout(resizeTimer);
-    resizeTimer = setTimeout(function () { sizeCanvas(); ensureFoil(); }, 180);
-  });
+  window.addEventListener('resize', function () { clearTimeout(resizeTimer); resizeTimer = setTimeout(function () { sizeCanvas(); ensureFoil(); }, 180); });
 
   (function scrollReveal() {
     var items = document.querySelectorAll('.reveal');
-    if (!('IntersectionObserver' in window) || reduce) {
-      for (var i = 0; i < items.length; i++) items[i].classList.add('is-in');
-      return;
-    }
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-in');
-          io.unobserve(entry.target);
-        }
-      });
-    }, { rootMargin: '0px 0px -12% 0px', threshold: 0.08 });
+    if (!('IntersectionObserver' in window) || reduce) { for (var i = 0; i < items.length; i++) items[i].classList.add('is-in'); return; }
+    var io = new IntersectionObserver(function (entries) { entries.forEach(function (entry) { if (entry.isIntersecting) { entry.target.classList.add('is-in'); io.unobserve(entry.target); } }); }, { rootMargin: '0px 0px -12% 0px', threshold: 0.08 });
     for (var j = 0; j < items.length; j++) io.observe(items[j]);
   })();
 
 })();
 </script>
 
-
-<!-- ============================================================
-     BACKEND-POWERED APP (auth, wishes, stories, admin, etc.)
-============================================================ -->
+<!-- ============ BACKEND-POWERED APP (v1.3.0) ============ -->
 <script>
 (function birthdayBackendApp(){
   'use strict';
@@ -1896,68 +1168,41 @@ With Respect & Gratitude.`,
     user: null,
     flags: {wishesEnabled:true,storiesEnabled:true,photosEnabled:true,videosEnabled:true,visitorMediaUploadsEnabled:true,animatedWishesEnabled:true,maintenanceMode:false},
     currentView: 'home',
-    photos: [], videos: [], wishes: []
+    photos: [], videos: [], wishes: [],
+    wishStreamLoaded: false,
+    detailContext: null // {targetType, targetId, canDelete}
   };
 
   var nav = $('navDrawer'), scrim = $('navScrim');
 
-  /* ============================================================
-     UTILITIES
-  ============================================================ */
-
-  function escapeHtml(v){
-    return String(v==null?'':v).replace(/[&<>"']/g,function(c){
-      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
-    });
+  function escapeHtml(v){ return String(v==null?'':v).replace(/[&<>"']/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  function setStatus(id,msg,isError){ var el=$(id); if(el){ el.textContent=msg||''; el.style.color=isError?'#b21f3a':''; } }
+  function setBusy(btn,busy,label){ if(!btn) return; if(busy){ btn.dataset.orig=btn.textContent; btn.textContent=label||'Working…'; btn.disabled=true; } else{ btn.textContent=btn.dataset.orig||btn.textContent; btn.disabled=false; } }
+  function b64(buf){ var bytes=new Uint8Array(buf), s=''; for(var i=0;i<bytes.length;i++) s+=String.fromCharCode(bytes[i]); return btoa(s); }
+  function fmtTime(v){
+    if(!v) return '';
+    try { var d = new Date(v); if (isNaN(d.getTime())) return String(v); return d.toLocaleString(); } catch(e){ return String(v); }
   }
-  function setStatus(id,msg,isError){
-    var el=$(id);
-    if(el){ el.textContent=msg||''; el.style.color=isError?'#b21f3a':''; }
-  }
-  function setBusy(btn,busy,label){
-    if(!btn) return;
-    if(busy){ btn.dataset.orig=btn.textContent; btn.textContent=label||'Working…'; btn.disabled=true; }
-    else{ btn.textContent=btn.dataset.orig||btn.textContent; btn.disabled=false; }
-  }
-  function b64(buf){
-    var bytes=new Uint8Array(buf), s='';
-    for(var i=0;i<bytes.length;i++) s+=String.fromCharCode(bytes[i]);
-    return btoa(s);
-  }
-  function b64FromBytes(bytes){ return b64(bytes); }
-  function arrayBufferToBase64(buf){ return b64(buf); }
-
-  /* ============================================================
-     API LAYER
-  ============================================================ */
 
   function apiGet(action){
     return fetch(APP_CONFIG.apiUrl+'?action='+encodeURIComponent(action)+'&t='+Date.now(),{cache:'no-store',redirect:'follow'})
       .then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); })
-      .then(function(x){
-        if(!x||x.ok!==true) throw new Error(x&&x.error&&x.error.message||'Backend request failed');
-        return x.data;
-      });
+      .then(function(x){ if(!x||x.ok!==true) throw new Error(x&&x.error&&x.error.message||'Backend request failed'); return x.data; });
   }
 
   function apiPost(action,payload){
     if(!state.idToken) return Promise.reject(new Error('Please sign in with Google first.'));
     return fetch(APP_CONFIG.apiUrl,{
-      method:'POST',
-      mode:'cors',
-      redirect:'follow',
+      method:'POST', mode:'cors', redirect:'follow',
       headers:{'Content-Type':'text/plain;charset=utf-8'},
       body: JSON.stringify({action:action,payload:payload||{},idToken:state.idToken})
     })
     .then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.text(); })
     .then(function(t){
-      var x;
-      try{ x=JSON.parse(t); }
-      catch(e){ throw new Error('The backend returned a non-JSON response. Check the Apps Script deployment and browser CORS access.'); }
+      var x; try{ x=JSON.parse(t); } catch(e){ throw new Error('Backend returned non-JSON. Check deployment.'); }
       if(!x||x.ok!==true){
         var msg=x&&x.error&&x.error.message||'Backend request failed';
         var code=x&&x.error&&x.error.code;
-        // FIX #7: clear stale token on any auth-related failure
         if(['AUTH_REQUIRED','REAUTH_REQUIRED','INVALID_GOOGLE_TOKEN','ACCOUNT_DISABLED'].indexOf(code)>=0){
           state.idToken=''; state.user=null; renderAccount();
           if(code!=='ACCOUNT_DISABLED') openAuth();
@@ -1970,130 +1215,70 @@ With Respect & Gratitude.`,
 
   function requireSignIn(){ if(state.user&&state.idToken) return true; openAuth(); return false; }
 
-  /* ============================================================
-     AUTH UI
-  ============================================================ */
-
-  function openAuth(){
-    $('authModal').hidden=false;
-    initGoogle();
-  }
+  /* ============ AUTH ============ */
+  function openAuth(){ $('authModal').hidden=false; initGoogle(); }
   function closeAuth(){ $('authModal').hidden=true; }
-
   function renderAccount(){
-    var label = state.user
-      ? (state.user.name||state.user.email)+' · '+state.user.role
-      : 'Sign in';
+    var label = state.user ? (state.user.name||state.user.email)+' · '+state.user.role : 'Sign in';
     $('accountChip').textContent = label;
-    $('drawerAccount').textContent = state.user
-      ? state.user.email+' · '+state.user.role+(state.user.isOwner?' (owner)':'')
-      : 'You are viewing as a guest.';
+    $('drawerAccount').textContent = state.user ? state.user.email+' · '+state.user.role+(state.user.isOwner?' (owner)':'') : 'You are viewing as a guest.';
     $('adminNavItem').hidden = !(state.user && state.user.role==='admin');
     $('developerNavItem').hidden = !(state.user && (state.user.role==='developer'||state.user.role==='admin'));
-    // FIX #13: owner-only role editing
     var roleEmail=$('roleEmail'), roleValue=$('roleValue'), saveRoleBtn=$('saveRoleBtn');
     if(roleEmail && roleValue && saveRoleBtn){
       var canEdit = !!(state.user && state.user.isOwner);
-      roleEmail.disabled = !canEdit;
-      roleValue.disabled = !canEdit;
-      saveRoleBtn.disabled = !canEdit;
+      roleEmail.disabled = !canEdit; roleValue.disabled = !canEdit; saveRoleBtn.disabled = !canEdit;
       saveRoleBtn.title = canEdit ? '' : 'Only the site owner can change roles.';
     }
   }
-
   function handleCredential(response){
     state.idToken = response.credential;
     apiPost('authStatus',{})
       .then(function(user){
-        state.user = user;
-        renderAccount();
-        closeAuth();
+        state.user = user; renderAccount(); closeAuth();
         if(state.currentView==='stories') loadMyStories();
+        if(state.currentView==='wishes') loadWishes();
       })
-      .catch(function(e){
-        state.idToken=''; state.user=null;
-        renderAccount();
-        $('authStatusText').textContent = e.message;
-      });
+      .catch(function(e){ state.idToken=''; state.user=null; renderAccount(); $('authStatusText').textContent = e.message; });
   }
-
   var googleInitialized = false;
   function initGoogle(){
-    if(APP_CONFIG.googleClientId.indexOf('PASTE_')===0){
-      $('authStatusText').textContent = 'Set APP_CONFIG.googleClientId in index.html.';
-      return;
-    }
+    if(APP_CONFIG.googleClientId.indexOf('PASTE_')===0){ $('authStatusText').textContent = 'Set APP_CONFIG.googleClientId in index.html.'; return; }
     if(!window.google || !google.accounts || !google.accounts.id) return;
     if(!googleInitialized){
-      google.accounts.id.initialize({
-        client_id: APP_CONFIG.googleClientId,
-        callback: handleCredential,
-        auto_select: false,
-        cancel_on_tap_outside: true
-      });
+      google.accounts.id.initialize({ client_id: APP_CONFIG.googleClientId, callback: handleCredential, auto_select: false, cancel_on_tap_outside: true });
       googleInitialized = true;
     }
-    google.accounts.id.renderButton($('googleSignInButton'),{
-      theme:'outline', size:'large', shape:'pill', text:'signin_with', width:260
-    });
+    google.accounts.id.renderButton($('googleSignInButton'),{ theme:'outline', size:'large', shape:'pill', text:'signin_with', width:260 });
   }
 
-  /* ============================================================
-     VIEW ROUTER
-  ============================================================ */
-
+  /* ============ ROUTER ============ */
   function showView(name){
     state.currentView = name;
     $('homeView').hidden = name!=='home';
     $('backendViews').style.display = name==='home' ? 'none' : '';
     document.querySelectorAll('.app-view').forEach(function(v){ v.hidden = v.id!=='view-'+name; });
-    document.querySelectorAll('.drawer-links button[data-view]').forEach(function(b){
-      b.classList.toggle('active', b.getAttribute('data-view')===name);
-    });
+    document.querySelectorAll('.drawer-links button[data-view]').forEach(function(b){ b.classList.toggle('active', b.getAttribute('data-view')===name); });
     closeNav();
-
     if(name==='wishes') loadWishes();
     if(name==='photos') loadPhotos();
     if(name==='videos') loadVideos();
     if(name==='stories' && state.user) loadMyStories();
     if(name==='admin' && state.user && state.user.role==='admin'){ loadAdminList(); renderFlags(); }
     if(name==='developer' && state.user && (state.user.role==='developer'||state.user.role==='admin')) runDiagnostics();
-
     window.scrollTo({top:0,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
   }
-
-  function openNav(){
-    nav.classList.add('open');
-    nav.setAttribute('aria-hidden','false');
-    scrim.hidden=false;
-    $('navToggle').setAttribute('aria-expanded','true');
-  }
-  function closeNav(){
-    nav.classList.remove('open');
-    nav.setAttribute('aria-hidden','true');
-    scrim.hidden=true;
-    $('navToggle').setAttribute('aria-expanded','false');
-  }
-
-  /* ============================================================
-     EVENT WIRING
-  ============================================================ */
+  function openNav(){ nav.classList.add('open'); nav.setAttribute('aria-hidden','false'); scrim.hidden=false; $('navToggle').setAttribute('aria-expanded','true'); }
+  function closeNav(){ nav.classList.remove('open'); nav.setAttribute('aria-hidden','true'); scrim.hidden=true; $('navToggle').setAttribute('aria-expanded','false'); }
 
   $('navToggle').addEventListener('click', openNav);
   $('navClose').addEventListener('click', closeNav);
   scrim.addEventListener('click', closeNav);
   $('authClose').addEventListener('click', closeAuth);
-
   $('accountChip').addEventListener('click', function(){
-    if(state.user){
-      if(confirm('Sign out of this birthday website?')){
-        state.idToken=''; state.user=null; renderAccount();
-      }
-    } else {
-      openAuth();
-    }
+    if(state.user){ if(confirm('Sign out of this birthday website?')){ state.idToken=''; state.user=null; renderAccount(); } }
+    else openAuth();
   });
-
   document.querySelectorAll('.drawer-links button[data-view]').forEach(function(b){
     b.addEventListener('click', function(){
       var v=b.getAttribute('data-view');
@@ -2103,173 +1288,149 @@ With Respect & Gratitude.`,
     });
   });
 
-  /* ============================================================
-     WISHES
-  ============================================================ */
+  /* ============ HOMEPAGE WISH STREAM ============ */
+  function loadHomepageWishStream(){
+    if (state.wishStreamLoaded) return;
+    state.wishStreamLoaded = true;
+    var track = $('wishStreamTrack');
+    var countEl = $('wishStreamCount');
+    apiGet('listWishesFull')
+      .then(function(data){
+        var wishes = (data && data.wishes) || [];
+        var total = (data && data.total) || wishes.length;
+        countEl.textContent = total + (total===1 ? ' wish' : ' wishes') + ' so far';
+        if(!wishes.length){
+          track.innerHTML = '<div class="stream-empty">Be the first to leave a wish for Sir ✨</div>';
+          return;
+        }
+        // Render two copies for seamless loop
+        var itemsHtml = wishes.map(function(w, i){
+          var rot = ((i % 5) - 2) * 0.6;
+          var reply = w.replyCount ? '<span class="reply-chip">'+w.replyCount+' repl'+ (w.replyCount===1?'y':'ies') +'</span>' : '';
+          return '<div class="stream-wish" style="--rot:'+rot+'deg">'
+            + '<p>'+escapeHtml(w.message)+'</p>'
+            + '<div class="meta"><strong>— '+escapeHtml(w.name)+'</strong>'+reply+'</div>'
+            + '</div>';
+        }).join('');
+        track.innerHTML = itemsHtml + itemsHtml;
+      })
+      .catch(function(e){
+        track.innerHTML = '<div class="stream-empty">Could not load wishes: '+escapeHtml(e.message)+'</div>';
+      });
+  }
+  $('wishStreamCta').addEventListener('click', function(){ showView('wishes'); });
 
+  /* ============ WISHES (public view) ============ */
   function loadWishes(){
     $('publicWishes').innerHTML = '<p class="small-muted">Loading wishes…</p>';
     apiGet('listWishes')
       .then(function(wishes){
         state.wishes = wishes;
-        if(!wishes.length){
-          $('publicWishes').innerHTML = '<p class="small-muted">No wishes yet. Be the first!</p>';
-          return;
-        }
+        if(!wishes.length){ $('publicWishes').innerHTML = '<p class="small-muted">No wishes yet. Be the first!</p>'; return; }
         $('publicWishes').innerHTML = wishes.map(function(w){
+          var mine = state.user && w.id && (w.googleSub === state.user.sub);
+          // We don't return googleSub for public wishes, so ownership check
+          // is only possible if the wish author is currently signed in and
+          // we ask the backend for their own wishes. Keep it simple: show
+          // a "View replies" button for any signed-in user; backend will
+          // 403 if they aren't the author.
+          var replyBtn = (state.user && w.replyCount)
+            ? '<button class="subtle-button" style="font-size:11px;padding:5px 10px;margin-top:8px" data-replies="'+escapeHtml(w.id)+'" data-name="'+escapeHtml(w.name)+'" data-message="'+escapeHtml(w.message)+'" data-time="'+escapeHtml(String(w.createdAt||''))+'">See '+w.replyCount+' repl'+(w.replyCount===1?'y':'ies')+'</button>'
+            : '';
           return '<div class="wish-card">'
             + '<strong>'+escapeHtml(w.name)+'</strong>'
             + '<p>'+escapeHtml(w.message)+'</p>'
-            + '<small>'+escapeHtml(String(w.createdAt||''))+'</small>'
+            + '<small>'+escapeHtml(fmtTime(w.createdAt))+'</small>'
+            + replyBtn
             + '</div>';
         }).join('');
+        $('publicWishes').querySelectorAll('button[data-replies]').forEach(function(b){
+          b.addEventListener('click', function(){
+            openUserRepliesPanel('wish', b.getAttribute('data-replies'), b.getAttribute('data-name'), b.getAttribute('data-message'), b.getAttribute('data-time'));
+          });
+        });
       })
-      .catch(function(e){
-        $('publicWishes').innerHTML = '<p class="small-muted">Could not load wishes: '+escapeHtml(e.message)+'</p>';
-      });
+      .catch(function(e){ $('publicWishes').innerHTML = '<p class="small-muted">Could not load wishes: '+escapeHtml(e.message)+'</p>'; });
   }
 
-  $('wishMessage').addEventListener('input', function(){
-    $('wishCounter').textContent = this.value.length+' / 1000';
-  });
-
+  $('wishMessage').addEventListener('input', function(){ $('wishCounter').textContent = this.value.length+' / 1000'; });
   $('submitWishBtn').addEventListener('click', function(){
     if(!requireSignIn()) return;
     var btn=this, msg=$('wishMessage').value.trim();
     if(!msg){ setStatus('wishStatus','Write a wish before submitting.',true); return; }
-    setBusy(btn,true,'Submitting…');
-    setStatus('wishStatus','');
+    setBusy(btn,true,'Submitting…'); setStatus('wishStatus','');
     apiPost('submitWish',{message:msg})
       .then(function(d){
         setStatus('wishStatus','Wish submitted. '+d.remaining+' remaining.');
-        $('wishMessage').value='';
-        $('wishCounter').textContent='0 / 1000';
+        $('wishMessage').value=''; $('wishCounter').textContent='0 / 1000';
         loadWishes();
+        // Also refresh the homepage stream on next visit
+        state.wishStreamLoaded = false;
       })
       .catch(function(e){ setStatus('wishStatus',e.message,true); })
       .finally(function(){ setBusy(btn,false); });
   });
 
-  /* ============================================================
-     PUBLIC PHOTOS / VIDEOS
-  ============================================================ */
-
+  /* ============ PUBLIC MEDIA ============ */
   function renderMediaGrid(target, items, kind){
-    if(!items.length){
-      target.innerHTML = '<p class="small-muted">No '+kind+' yet.</p>';
-      return;
-    }
+    if(!items.length){ target.innerHTML = '<p class="small-muted">No '+kind+' yet.</p>'; return; }
     target.innerHTML = items.map(function(m){
       var media;
-      if(kind==='photos'){
-        media = '<img src="'+escapeHtml(m.url)+'" alt="'+escapeHtml(m.title||m.fileName)+'" loading="lazy" />';
-      } else {
-        media = '<video controls preload="metadata" src="'+escapeHtml(m.url)+'"></video>';
-      }
-      return '<div class="media-card">'
-        + media
-        + '<h3>'+escapeHtml(m.title||m.fileName)+'</h3>'
-        + (m.shortMessage?'<p>'+escapeHtml(m.shortMessage)+'</p>':'')
-        + '</div>';
+      if(kind==='photos') media = '<img src="'+escapeHtml(m.url)+'" alt="'+escapeHtml(m.title||m.fileName)+'" loading="lazy" />';
+      else media = '<video controls preload="metadata" src="'+escapeHtml(m.url)+'"></video>';
+      return '<div class="media-card">'+media+'<h3>'+escapeHtml(m.title||m.fileName)+'</h3>'+(m.shortMessage?'<p>'+escapeHtml(m.shortMessage)+'</p>':'')+'</div>';
     }).join('');
   }
-
   function loadPhotos(){
     $('backendPhotos').innerHTML = '<p class="small-muted">Loading photos…</p>';
-    apiGet('listPhotos')
-      .then(function(items){ state.photos=items; renderMediaGrid($('backendPhotos'),items,'photos'); })
-      .catch(function(e){ $('backendPhotos').innerHTML='<p class="small-muted">Could not load photos: '+escapeHtml(e.message)+'</p>'; });
+    apiGet('listPhotos').then(function(items){ state.photos=items; renderMediaGrid($('backendPhotos'),items,'photos'); }).catch(function(e){ $('backendPhotos').innerHTML='<p class="small-muted">Could not load photos: '+escapeHtml(e.message)+'</p>'; });
   }
-
   function loadVideos(){
     $('backendVideos').innerHTML = '<p class="small-muted">Loading videos…</p>';
-    apiGet('listVideos')
-      .then(function(items){ state.videos=items; renderMediaGrid($('backendVideos'),items,'videos'); })
-      .catch(function(e){ $('backendVideos').innerHTML='<p class="small-muted">Could not load videos: '+escapeHtml(e.message)+'</p>'; });
+    apiGet('listVideos').then(function(items){ state.videos=items; renderMediaGrid($('backendVideos'),items,'videos'); }).catch(function(e){ $('backendVideos').innerHTML='<p class="small-muted">Could not load videos: '+escapeHtml(e.message)+'</p>'; });
   }
 
-  /* ============================================================
-     VISITOR MEDIA UPLOAD
-  ============================================================ */
-
+  /* ============ VISITOR MEDIA UPLOAD ============ */
   $('visitorMediaUploadBtn').addEventListener('click', function(){
     if(!requireSignIn()) return;
     var btn=this;
     var type=$('visitorMediaType').value;
     var file=$('visitorMediaFile').files[0];
     if(!file){ setStatus('visitorMediaStatus','Choose a file first.',true); return; }
-    if(file.size>APP_CONFIG.maxMediaBytes){
-      setStatus('visitorMediaStatus','File exceeds '+Math.round(APP_CONFIG.maxMediaBytes/1024/1024)+' MB.',true);
-      return;
-    }
+    if(file.size>APP_CONFIG.maxMediaBytes){ setStatus('visitorMediaStatus','File exceeds '+Math.round(APP_CONFIG.maxMediaBytes/1024/1024)+' MB.',true); return; }
     var reader = new FileReader();
-    setBusy(btn,true,'Uploading…');
-    setStatus('visitorMediaStatus','Reading file…');
+    setBusy(btn,true,'Uploading…'); setStatus('visitorMediaStatus','Reading file…');
     reader.onload = function(){
       var b64Data = String(reader.result).split(',')[1];
-      apiPost('uploadPublicMedia',{
-        type: type,
-        base64: b64Data,
-        mimeType: file.type,
-        fileName: file.name,
-        title: $('visitorMediaTitle').value.trim() || file.name,
-        shortMessage: $('visitorMediaShort').value.trim(),
-        longMessage: $('visitorMediaLong').value.trim()
-      })
-      .then(function(d){
-        setStatus('visitorMediaStatus','Uploaded — status: '+d.status+'. An admin will review it.');
-        $('visitorMediaFile').value='';
-        $('visitorMediaTitle').value='';
-        $('visitorMediaShort').value='';
-        $('visitorMediaLong').value='';
-      })
+      apiPost('uploadPublicMedia',{ type: type, base64: b64Data, mimeType: file.type, fileName: file.name, title: $('visitorMediaTitle').value.trim() || file.name, shortMessage: $('visitorMediaShort').value.trim(), longMessage: $('visitorMediaLong').value.trim() })
+      .then(function(d){ setStatus('visitorMediaStatus','Uploaded — status: '+d.status+'. An admin will review it.'); $('visitorMediaFile').value=''; $('visitorMediaTitle').value=''; $('visitorMediaShort').value=''; $('visitorMediaLong').value=''; })
       .catch(function(e){ setStatus('visitorMediaStatus',e.message,true); })
       .finally(function(){ setBusy(btn,false); });
     };
-    reader.onerror = function(){
-      setStatus('visitorMediaStatus','Could not read the file.',true);
-      setBusy(btn,false);
-    };
+    reader.onerror = function(){ setStatus('visitorMediaStatus','Could not read the file.',true); setBusy(btn,false); };
     reader.readAsDataURL(file);
   });
 
-  /* ============================================================
-     STORIES — WebCrypto encryption
-  ============================================================ */
-
-  // FIX (crypto): separate IV per ciphertext (title vs message) is more
-  // robust; we derive both from a single random base IV + counter.
+  /* ============ STORIES ============ */
+  function arrayBufferToBase64(buf){ return b64(buf); }
   function encryptStory(title, message, passphrase){
     var enc = new TextEncoder();
     var salt = crypto.getRandomValues(new Uint8Array(16));
     var ivBase = crypto.getRandomValues(new Uint8Array(12));
     return crypto.subtle.importKey('raw', enc.encode(passphrase), 'PBKDF2', false, ['deriveKey'])
-      .then(function(baseKey){
-        return crypto.subtle.deriveKey(
-          {name:'PBKDF2', salt:salt, iterations:250000, hash:'SHA-256'},
-          baseKey, {name:'AES-GCM', length:256}, false, ['encrypt']
-        );
-      })
+      .then(function(baseKey){ return crypto.subtle.deriveKey({name:'PBKDF2', salt:salt, iterations:250000, hash:'SHA-256'}, baseKey, {name:'AES-GCM', length:256}, false, ['encrypt']); })
       .then(function(key){
         var ivTitle = new Uint8Array(ivBase);
-        var ivMsg   = new Uint8Array(ivBase);
-        ivMsg[11] ^= 1; // tweak last byte so title/message use distinct IVs
+        var ivMsg = new Uint8Array(ivBase); ivMsg[11] ^= 1;
         return Promise.all([
           crypto.subtle.encrypt({name:'AES-GCM', iv:ivTitle}, key, enc.encode(title||'')),
           crypto.subtle.encrypt({name:'AES-GCM', iv:ivMsg}, key, enc.encode(message))
         ]);
       })
       .then(function(r){
-        return {
-          titleCiphertext: arrayBufferToBase64(r[0]),
-          messageCiphertext: arrayBufferToBase64(r[1]),
-          iv: arrayBufferToBase64(ivBase),
-          salt: arrayBufferToBase64(salt),
-          cryptoVersion: 'AES-GCM-PBKDF2-v1'
-        };
+        return { titleCiphertext: arrayBufferToBase64(r[0]), messageCiphertext: arrayBufferToBase64(r[1]), iv: arrayBufferToBase64(ivBase), salt: arrayBufferToBase64(salt), cryptoVersion: 'AES-GCM-PBKDF2-v1' };
       });
   }
-
   $('submitStoryBtn').addEventListener('click', function(){
     if(!requireSignIn()) return;
     var btn=this;
@@ -2280,126 +1441,106 @@ With Respect & Gratitude.`,
     if(!message){ setStatus('storyStatus','Write your story first.',true); return; }
     if(p1.length < 12){ setStatus('storyStatus','Passphrase must be at least 12 characters.',true); return; }
     if(p1 !== p2){ setStatus('storyStatus','Passphrases do not match.',true); return; }
-
     var files = Array.prototype.slice.call($('storyFiles').files || []);
-    for(var i=0;i<files.length;i++){
-      if(files[i].size>APP_CONFIG.maxAttachmentBytes){
-        setStatus('storyStatus','Attachment "'+files[i].name+'" exceeds 4.9 MB.',true);
-        return;
-      }
-    }
-
-    setBusy(btn,true,'Encrypting…');
-    setStatus('storyStatus','Encrypting in your browser…');
-
+    for(var i=0;i<files.length;i++){ if(files[i].size>APP_CONFIG.maxAttachmentBytes){ setStatus('storyStatus','Attachment "'+files[i].name+'" exceeds 4.9 MB.',true); return; } }
+    setBusy(btn,true,'Encrypting…'); setStatus('storyStatus','Encrypting in your browser…');
     encryptStory(title, message, p1)
-      .then(function(c){
-        setStatus('storyStatus','Uploading encrypted story…');
-        return apiPost('createStory', c);
-      })
+      .then(function(c){ setStatus('storyStatus','Uploading encrypted story…'); return apiPost('createStory', c); })
       .then(function(story){
-        // Upload attachments sequentially (simple + reliable)
-        var chain = Promise.resolve();
-        var uploaded = 0;
+        var chain = Promise.resolve(); var uploaded = 0;
         files.forEach(function(f){
           chain = chain.then(function(){
             return new Promise(function(resolve,reject){
               var r=new FileReader();
-              r.onload=function(){
-                var b64Data=String(r.result).split(',')[1];
-                apiPost('uploadEncryptedAttachment',{
-                  storyId: story.id,
-                  encryptedBase64: b64Data,
-                  fileName: f.name,
-                  originalMimeType: f.type || 'application/octet-stream'
-                }).then(resolve,reject);
-              };
+              r.onload=function(){ var b64Data=String(r.result).split(',')[1]; apiPost('uploadEncryptedAttachment',{ storyId: story.id, encryptedBase64: b64Data, fileName: f.name, originalMimeType: f.type || 'application/octet-stream' }).then(resolve,reject); };
               r.onerror=function(){ reject(new Error('Could not read '+f.name)); };
               r.readAsDataURL(f);
             });
           }).then(function(){ uploaded++; });
         });
-
         return chain.then(function(){
           setStatus('storyStatus','Story saved ('+(uploaded?uploaded+' attachment(s) uploaded':'no attachments')+').');
-          $('storyTitle').value=''; $('storyMessage').value='';
-          $('storyPassphrase').value=''; $('storyPassphraseConfirm').value='';
-          $('storyFiles').value='';
+          $('storyTitle').value=''; $('storyMessage').value=''; $('storyPassphrase').value=''; $('storyPassphraseConfirm').value=''; $('storyFiles').value='';
           loadMyStories();
         });
       })
       .catch(function(e){ setStatus('storyStatus',e.message,true); })
       .finally(function(){ setBusy(btn,false); });
   });
-
   function loadMyStories(){
     var box = $('myStories');
-    if(!state.user){
-      box.innerHTML = '<p class="small-muted">Sign in to view your stories.</p>';
-      return;
-    }
+    if(!state.user){ box.innerHTML = '<p class="small-muted">Sign in to view your stories.</p>'; return; }
     box.innerHTML = '<p class="small-muted">Loading…</p>';
     apiPost('listMyStories',{})
       .then(function(stories){
-        if(!stories.length){
-          box.innerHTML = '<p class="small-muted">You have no private stories yet.</p>';
-          return;
-        }
+        if(!stories.length){ box.innerHTML = '<p class="small-muted">You have no private stories yet.</p>'; return; }
         box.innerHTML = stories.map(function(s){
           return '<div class="story-row">'
             + '<h4>Private story</h4>'
-            + '<p>Created '+escapeHtml(String(s.createdAt||''))+' · status: '+escapeHtml(s.status||'')+'</p>'
+            + '<p>Created '+escapeHtml(fmtTime(s.createdAt))+' · status: '+escapeHtml(s.status||'')+'</p>'
             + '<div class="story-actions">'
+            +   '<button type="button" data-replies="'+escapeHtml(s.id)+'">See replies</button>'
             +   '<button type="button" data-del="'+escapeHtml(s.id)+'">Delete</button>'
             + '</div>'
             + '</div>';
         }).join('');
+        box.querySelectorAll('button[data-replies]').forEach(function(b){
+          b.addEventListener('click', function(){ openUserRepliesPanel('story', b.getAttribute('data-replies'), 'Your private story', '', ''); });
+        });
         box.querySelectorAll('button[data-del]').forEach(function(b){
           b.addEventListener('click', function(){
             if(!confirm('Delete this private story?')) return;
-            apiPost('deleteMyStory',{storyId:b.getAttribute('data-del')})
-              .then(function(){ loadMyStories(); })
-              .catch(function(e){ alert(e.message); });
+            apiPost('deleteMyStory',{storyId:b.getAttribute('data-del')}).then(function(){ loadMyStories(); }).catch(function(e){ alert(e.message); });
           });
         });
       })
-      .catch(function(e){
-        box.innerHTML = '<p class="small-muted">Could not load stories: '+escapeHtml(e.message)+'</p>';
-      });
+      .catch(function(e){ box.innerHTML = '<p class="small-muted">Could not load stories: '+escapeHtml(e.message)+'</p>'; });
   }
-
   $('refreshStoriesBtn').addEventListener('click', loadMyStories);
 
-  /* ============================================================
-     ADMIN
-  ============================================================ */
+  /* ============ USER-SIDE REPLIES PANEL ============ */
+  function openUserRepliesPanel(targetType, targetId, label, message, time){
+    state.detailContext = { targetType: targetType, targetId: targetId, mode: 'user' };
+    $('detailTitle').textContent = targetType==='wish' ? 'Replies to your wish' : 'Replies to your private story';
+    var body = $('detailBody');
+    body.innerHTML = '<p class="small-muted">Loading replies…</p>';
+    $('detailModal').hidden = false;
 
-  function renderFlags(){
-    var box=$('featureFlags');
-    if(!box) return;
-    var keys=['wishesEnabled','storiesEnabled','photosEnabled','videosEnabled','visitorMediaUploadsEnabled','animatedWishesEnabled','maintenanceMode'];
-    box.innerHTML = keys.map(function(k){
-      return '<label><input type="checkbox" data-flag="'+k+'"'+(state.flags[k]?' checked':'')+'> '+k+'</label>';
-    }).join('');
+    var headerHtml = '<div class="detail-section">'
+      + '<h3>'+escapeHtml(label||'Item')+'</h3>'
+      + (message ? '<p class="detail-message">'+escapeHtml(message)+'</p>' : '')
+      + (time ? '<p class="small-muted" style="margin-top:8px">Submitted '+escapeHtml(fmtTime(time))+'</p>' : '')
+      + '</div>';
+
+    apiPost('listRepliesForTarget',{ targetType: targetType, targetId: targetId })
+      .then(function(replies){
+        var repliesHtml = replies.length
+          ? '<div class="reply-list">'+replies.map(function(r){
+              return '<div class="reply-item">'
+                + '<div class="reply-meta">'+escapeHtml(r.adminName||r.adminEmail||'Admin')+' · '+escapeHtml(fmtTime(r.createdAt))+'</div>'
+                + '<p class="reply-text">'+escapeHtml(r.message)+'</p>'
+                + '</div>';
+            }).join('')+'</div>'
+          : '<p class="small-muted">No replies yet. Rana Sir or the admin will get back to you here.</p>';
+        body.innerHTML = headerHtml + '<div class="detail-section"><h3>Replies from the admin</h3>'+repliesHtml+'</div>';
+      })
+      .catch(function(e){ body.innerHTML = headerHtml + '<p class="small-muted" style="color:#b21f3a">Could not load replies: '+escapeHtml(e.message)+'</p>'; });
   }
 
-  function recordActionButtons(type,row){
-    var id = row.id || '';
-    var btns = [];
-    if(type==='Wishes' || type==='Stories'){
-      btns.push('<button data-act="visible">Visible</button>');
-      btns.push('<button data-act="hidden">Hide</button>');
-      btns.push('<button class="danger" data-act="deleted">Delete</button>');
-    }
-    if(type==='Photos' || type==='Videos'){
-      btns.push('<button data-act="visible">Approve</button>');
-      btns.push('<button data-act="hidden">Hide</button>');
-      btns.push('<button class="danger" data-act="deleted">Delete</button>');
-    }
-    if(type==='Stories' && row.id){
-      btns.push('<button class="danger" data-act="adminDeleteStory">Hard-delete</button>');
-    }
-    return btns.join(' ');
+  /* ============ ADMIN — LIST + DETAIL + REPLY ============ */
+  function renderFlags(){
+    var box=$('featureFlags'); if(!box) return;
+    var keys=['wishesEnabled','storiesEnabled','photosEnabled','videosEnabled','visitorMediaUploadsEnabled','animatedWishesEnabled','maintenanceMode'];
+    box.innerHTML = keys.map(function(k){ return '<label><input type="checkbox" data-flag="'+k+'"'+(state.flags[k]?' checked':'')+'> '+k+'</label>'; }).join('');
+  }
+
+  function recordSummary(type, r){
+    if(type==='Wishes') return escapeHtml(r.displayName||'(anonymous)')+' · '+escapeHtml(r.status||'')+' · '+escapeHtml(fmtTime(r.createdAt))+'<br>'+escapeHtml(String(r.message||'').slice(0,140))+(String(r.message||'').length>140?'…':'');
+    if(type==='Users') return escapeHtml(r.email||'')+' · role: '+escapeHtml(r.role||'')+' · status: '+escapeHtml(r.status||'');
+    if(type==='Photos'||type==='Videos') return escapeHtml(r.title||r.fileName||'')+' · status: '+escapeHtml(r.status||'')+' · by '+escapeHtml(r.source||'');
+    if(type==='Stories') return 'Encrypted story · status: '+escapeHtml(r.status||'')+' · '+escapeHtml(fmtTime(r.createdAt));
+    if(type==='Replies') return escapeHtml(r.adminName||r.adminEmail||'')+' → '+escapeHtml(r.targetType||'')+' · '+escapeHtml(fmtTime(r.createdAt));
+    return '<pre>'+escapeHtml(JSON.stringify(r,null,2))+'</pre>';
   }
 
   function loadAdminList(){
@@ -2410,121 +1551,316 @@ With Respect & Gratitude.`,
     setStatus('adminStatus','');
     apiPost('adminList',{type:type})
       .then(function(rows){
-        if(!rows.length){
-          out.innerHTML = '<p class="small-muted">No rows in '+escapeHtml(type)+'.</p>';
-          return;
-        }
+        if(!rows.length){ out.innerHTML = '<p class="small-muted">No rows in '+escapeHtml(type)+'.</p>'; return; }
         out.innerHTML = rows.map(function(r){
-          var summary = '';
-          if(type==='Wishes') summary = escapeHtml((r.displayName||'')+' · '+String(r.createdAt||'')) + '<br>'+escapeHtml(r.message||'');
-          else if(type==='Users') summary = escapeHtml(r.email||'')+' · role: '+escapeHtml(r.role||'')+' · status: '+escapeHtml(r.status||'');
-          else if(type==='Photos'||type==='Videos') summary = escapeHtml(r.title||r.fileName||'')+' · status: '+escapeHtml(r.status||'');
-          else summary = '<pre>'+escapeHtml(JSON.stringify(r,null,2))+'</pre>';
-          return '<div class="record-row" data-id="'+escapeHtml(r.id||'')+'">'
-            + summary
-            + '<div class="record-actions">'+recordActionButtons(type,r)+'</div>'
+          var canOpen = ['Wishes','Stories','Photos','Videos'].indexOf(type)>=0;
+          return '<div class="record-row" data-id="'+escapeHtml(r.id||'')+'" data-type="'+escapeHtml(type)+'" data-can-open="'+(canOpen?'1':'0')+'">'
+            + recordSummary(type, r)
             + '</div>';
         }).join('');
-
         out.querySelectorAll('.record-row').forEach(function(node){
-          var id = node.getAttribute('data-id');
-          node.querySelectorAll('button[data-act]').forEach(function(b){
-            b.addEventListener('click', function(){
-              var act = b.getAttribute('data-act');
-              if(act==='adminDeleteStory'){
-                if(!confirm('Permanently delete this story and its attachments?')) return;
-                apiPost('adminDeleteStory',{storyId:id})
-                  .then(function(){ setStatus('adminStatus','Deleted.'); loadAdminList(); })
-                  .catch(function(e){ setStatus('adminStatus',e.message,true); });
-                return;
-              }
-              var typeKey = type==='Wishes'?'wishes':(type==='Stories'?'stories':(type==='Photos'?'photos':'videos'));
-              apiPost('setStatus',{type:typeKey,id:id,status:act})
-                .then(function(){ setStatus('adminStatus','Updated.'); loadAdminList(); })
-                .catch(function(e){ setStatus('adminStatus',e.message,true); });
+          var canOpen = node.getAttribute('data-can-open')==='1';
+          if(canOpen){
+            node.style.cursor = 'pointer';
+            node.addEventListener('click', function(){
+              var id = node.getAttribute('data-id');
+              openAdminDetail(type, id);
             });
-          });
+          }
         });
       })
-      .catch(function(e){
-        out.innerHTML = '<p class="small-muted">Could not load: '+escapeHtml(e.message)+'</p>';
-      });
+      .catch(function(e){ out.innerHTML = '<p class="small-muted">Could not load: '+escapeHtml(e.message)+'</p>'; });
   }
-
   $('loadAdminListBtn').addEventListener('click', loadAdminList);
 
+  function openAdminDetail(type, id){
+    state.detailContext = { targetType: type, targetId: id, mode: 'admin' };
+    $('detailModal').hidden = false;
+    var body = $('detailBody');
+    $('detailTitle').textContent = type + ' detail';
+    body.innerHTML = '<p class="small-muted">Loading…</p>';
+
+    var action;
+    if(type==='Wishes') action = 'getWishDetail';
+    else if(type==='Stories') action = 'getStoryDetail';
+    else action = 'getMediaDetail';
+
+    var payload;
+    if(type==='Photos') payload = { type:'photos', id:id };
+    else if(type==='Videos') payload = { type:'videos', id:id };
+    else payload = { id:id };
+
+    apiPost(action, payload)
+      .then(function(data){
+        if(type==='Wishes') renderWishDetail(data);
+        else if(type==='Stories') renderStoryDetail(data);
+        else renderMediaDetail(type, data);
+      })
+      .catch(function(e){ body.innerHTML = '<p class="small-muted" style="color:#b21f3a">Could not load: '+escapeHtml(e.message)+'</p>'; });
+  }
+
+  function metaRow(dt, dd){ return '<div><dt>'+escapeHtml(dt)+'</dt><dd>'+dd+'</dd></div>'; }
+
+  function renderWishDetail(data){
+    var w = data.wish;
+    var body = $('detailBody');
+    var status = w.status || 'visible';
+    var headerHtml = ''
+      + '<div class="detail-section">'
+      +   '<h3>Full wish</h3>'
+      +   '<p class="detail-message">'+escapeHtml(w.message)+'</p>'
+      + '</div>'
+      + '<dl class="detail-meta">'
+      +   metaRow('From', escapeHtml(w.displayName||'(anonymous)'))
+      +   metaRow('Email', escapeHtml(w.email||'—'))
+      +   metaRow('Status', escapeHtml(status))
+      +   metaRow('Submitted', escapeHtml(fmtTime(w.createdAt)))
+      + '</dl>'
+      + '<div class="detail-section">'
+      +   '<h3>Manage status</h3>'
+      +   '<div class="reply-form-actions">'
+      +     '<button class="subtle-button" data-status="visible" '+(status==='visible'?'disabled':'')+'>Set visible</button>'
+      +     '<button class="subtle-button" data-status="hidden" '+(status==='hidden'?'disabled':'')+'>Hide</button>'
+      +     '<button class="subtle-button" data-status="deleted" '+(status==='deleted'?'disabled':'')+'>Delete</button>'
+      +   '</div>'
+      +   '<p class="reply-status" id="detailStatusMsg" role="status"></p>'
+      + '</div>';
+
+    var repliesHtml = data.replies && data.replies.length
+      ? '<div class="reply-list">'+data.replies.map(function(r){
+          return '<div class="reply-item">'
+            + '<div class="reply-meta">'+escapeHtml(r.adminName||r.adminEmail||'Admin')+' · '+escapeHtml(fmtTime(r.createdAt))+'</div>'
+            + '<p class="reply-text">'+escapeHtml(r.message)+'</p>'
+            + '<button class="reply-del" data-del-reply="'+escapeHtml(r.id)+'">Delete reply</button>'
+            + '</div>';
+        }).join('')+'</div>'
+      : '<p class="small-muted">No replies yet.</p>';
+
+    var formHtml = '<div class="detail-section">'
+      + '<h3>Replies ('+(data.replies?data.replies.length:0)+')</h3>'
+      + repliesHtml
+      + '<div class="reply-form">'
+      +   '<label for="detailReplyInput" style="font-size:12px;color:#65313e;font-weight:600">Write a reply (optional)</label>'
+      +   '<textarea id="detailReplyInput" maxlength="2000" placeholder="Reply to this wish…"></textarea>'
+      +   '<div class="reply-form-actions"><button class="gold-button" id="detailReplyBtn" type="button">Send reply</button></div>'
+      +   '<p class="reply-status" id="detailReplyStatus" role="status"></p>'
+      + '</div>'
+      + '</div>';
+
+    body.innerHTML = headerHtml + formHtml;
+    wireDetailActions('Wishes', w.id);
+  }
+
+  function renderStoryDetail(data){
+    var s = data.story;
+    var body = $('detailBody');
+    var headerHtml = ''
+      + '<div class="detail-section">'
+      +   '<h3>About this story</h3>'
+      +   '<p class="small-muted" style="background:#fff5d1;padding:12px;border-radius:8px;color:#5a1a2a;font-size:13px">'+escapeHtml(s.note||'Encrypted end-to-end. You can manage and reply, but not read the plaintext.')+'</p>'
+      + '</div>'
+      + '<dl class="detail-meta">'
+      +   metaRow('From email', escapeHtml(s.email||'—'))
+      +   metaRow('Status', escapeHtml(s.status||''))
+      +   metaRow('Crypto', escapeHtml(s.cryptoVersion||''))
+      +   metaRow('Submitted', escapeHtml(fmtTime(s.createdAt)))
+      +   metaRow('Attachments', String(data.attachments?data.attachments.length:0))
+      + '</dl>'
+      + '<div class="detail-section">'
+      +   '<h3>Encrypted title</h3>'
+      +   '<pre class="detail-cipher">'+escapeHtml(s.titleCiphertext||'')+'</pre>'
+      + '</div>'
+      + '<div class="detail-section">'
+      +   '<h3>Encrypted message</h3>'
+      +   '<pre class="detail-cipher">'+escapeHtml(s.messageCiphertext||'')+'</pre>'
+      + '</div>'
+      + '<div class="detail-section">'
+      +   '<h3>Danger zone</h3>'
+      +   '<div class="reply-form-actions">'
+      +     '<button class="subtle-button" data-admin-delete-story="1" style="background:#f7d9de;color:#8a1029">Permanently delete story + attachments</button>'
+      +   '</div>'
+      +   '<p class="reply-status" id="detailStatusMsg" role="status"></p>'
+      + '</div>';
+
+    var repliesHtml = data.replies && data.replies.length
+      ? '<div class="reply-list">'+data.replies.map(function(r){
+          return '<div class="reply-item">'
+            + '<div class="reply-meta">'+escapeHtml(r.adminName||r.adminEmail||'Admin')+' · '+escapeHtml(fmtTime(r.createdAt))+'</div>'
+            + '<p class="reply-text">'+escapeHtml(r.message)+'</p>'
+            + '<button class="reply-del" data-del-reply="'+escapeHtml(r.id)+'">Delete reply</button>'
+            + '</div>';
+        }).join('')+'</div>'
+      : '<p class="small-muted">No replies yet.</p>';
+
+    var formHtml = '<div class="detail-section">'
+      + '<h3>Replies ('+(data.replies?data.replies.length:0)+')</h3>'
+      + repliesHtml
+      + '<div class="reply-form">'
+      +   '<label for="detailReplyInput" style="font-size:12px;color:#65313e;font-weight:600">Write a reply (optional)</label>'
+      +   '<textarea id="detailReplyInput" maxlength="2000" placeholder="Acknowledge this private story…"></textarea>'
+      +   '<div class="reply-form-actions"><button class="gold-button" id="detailReplyBtn" type="button">Send reply</button></div>'
+      +   '<p class="reply-status" id="detailReplyStatus" role="status"></p>'
+      + '</div>'
+      + '</div>';
+
+    body.innerHTML = headerHtml + formHtml;
+    wireDetailActions('Stories', s.id);
+    var delBtn = body.querySelector('button[data-admin-delete-story]');
+    if(delBtn){
+      delBtn.addEventListener('click', function(){
+        if(!confirm('Permanently delete this story and its attachments? This cannot be undone.')) return;
+        apiPost('adminDeleteStory',{ storyId: s.id })
+          .then(function(){ setStatus('detailStatusMsg','Deleted.'); $('detailModal').hidden = true; loadAdminList(); })
+          .catch(function(e){ setStatus('detailStatusMsg', e.message, true); });
+      });
+    }
+  }
+
+  function renderMediaDetail(type, data){
+    var m = data.media;
+    var body = $('detailBody');
+    var typeKey = type==='Photos'?'photos':'videos';
+    var preview = type==='Photos'
+      ? '<img src="'+escapeHtml(m.url)+'" alt="" style="width:100%;max-height:340px;object-fit:contain;background:#220914;border-radius:10px" />'
+      : '<video src="'+escapeHtml(m.url)+'" controls style="width:100%;max-height:340px;background:#220914;border-radius:10px"></video>';
+
+    var headerHtml = ''
+      + '<div class="detail-section">'+preview+'</div>'
+      + (m.longMessage ? '<div class="detail-section"><h3>Message from the uploader</h3><p class="detail-message">'+escapeHtml(m.longMessage)+'</p></div>' : '')
+      + '<dl class="detail-meta">'
+      +   metaRow('Title', escapeHtml(m.title||m.fileName||'—'))
+      +   metaRow('File name', escapeHtml(m.fileName||'—'))
+      +   metaRow('MIME', escapeHtml(m.mimeType||'—'))
+      +   metaRow('Status', escapeHtml(m.status||''))
+      +   metaRow('Source', escapeHtml(m.source||''))
+      +   metaRow('Short caption', escapeHtml(m.shortMessage||'—'))
+      +   metaRow('Submitted', escapeHtml(fmtTime(m.createdAt)))
+      + '</dl>'
+      + '<div class="detail-section">'
+      +   '<h3>Manage status</h3>'
+      +   '<div class="reply-form-actions">'
+      +     '<button class="subtle-button" data-status="visible" '+(m.status==='visible'?'disabled':'')+'>Approve (visible)</button>'
+      +     '<button class="subtle-button" data-status="hidden" '+(m.status==='hidden'?'disabled':'')+'>Hide</button>'
+      +     '<button class="subtle-button" data-status="deleted" '+(m.status==='deleted'?'disabled':'')+'>Delete</button>'
+      +   '</div>'
+      +   '<p class="reply-status" id="detailStatusMsg" role="status"></p>'
+      + '</div>';
+
+    var repliesHtml = data.replies && data.replies.length
+      ? '<div class="reply-list">'+data.replies.map(function(r){
+          return '<div class="reply-item">'
+            + '<div class="reply-meta">'+escapeHtml(r.adminName||r.adminEmail||'Admin')+' · '+escapeHtml(fmtTime(r.createdAt))+'</div>'
+            + '<p class="reply-text">'+escapeHtml(r.message)+'</p>'
+            + '<button class="reply-del" data-del-reply="'+escapeHtml(r.id)+'">Delete reply</button>'
+            + '</div>';
+        }).join('')+'</div>'
+      : '<p class="small-muted">No replies yet.</p>';
+
+    var formHtml = '<div class="detail-section">'
+      + '<h3>Replies ('+(data.replies?data.replies.length:0)+')</h3>'
+      + repliesHtml
+      + '<div class="reply-form">'
+      +   '<label for="detailReplyInput" style="font-size:12px;color:#65313e;font-weight:600">Write a reply (optional)</label>'
+      +   '<textarea id="detailReplyInput" maxlength="2000" placeholder="Reply to this upload…"></textarea>'
+      +   '<div class="reply-form-actions"><button class="gold-button" id="detailReplyBtn" type="button">Send reply</button></div>'
+      +   '<p class="reply-status" id="detailReplyStatus" role="status"></p>'
+      + '</div>'
+      + '</div>';
+
+    body.innerHTML = headerHtml + formHtml;
+    wireDetailActions(type, m.id, typeKey);
+  }
+
+  function wireDetailActions(type, id, typeKey){
+    var body = $('detailBody');
+    var targetType = type==='Wishes'?'wish':(type==='Stories'?'story':(typeKey==='photos'?'photo':'video'));
+
+    // status buttons
+    body.querySelectorAll('button[data-status]').forEach(function(b){
+      b.addEventListener('click', function(){
+        var status = b.getAttribute('data-status');
+        if(!confirm('Set status to '+status+'?')) return;
+        apiPost('setStatus',{ type: typeKey || (type==='Wishes'?'wishes':'stories'), id: id, status: status })
+          .then(function(){ setStatus('detailStatusMsg','Status updated to '+status+'.'); })
+          .catch(function(e){ setStatus('detailStatusMsg', e.message, true); });
+      });
+    });
+
+    // reply send
+    var replyBtn = $('detailReplyBtn');
+    if(replyBtn){
+      replyBtn.addEventListener('click', function(){
+        var ta = $('detailReplyInput');
+        var msg = (ta.value||'').trim();
+        if(!msg){ setStatus('detailReplyStatus','Write a reply first.',true); return; }
+        setBusy(replyBtn,true,'Sending…');
+        apiPost('replyTo',{ targetType: targetType, targetId: id, message: msg })
+          .then(function(){
+            setStatus('detailReplyStatus','Reply sent.');
+            ta.value='';
+            // reload detail
+            openAdminDetail(type, id);
+          })
+          .catch(function(e){ setStatus('detailReplyStatus', e.message, true); })
+          .finally(function(){ setBusy(replyBtn,false); });
+      });
+    }
+
+    // delete reply buttons
+    body.querySelectorAll('button[data-del-reply]').forEach(function(b){
+      b.addEventListener('click', function(){
+        if(!confirm('Delete this reply?')) return;
+        var rid = b.getAttribute('data-del-reply');
+        apiPost('deleteReply',{ id: rid })
+          .then(function(){ openAdminDetail(type, id); })
+          .catch(function(e){ setStatus('detailReplyStatus', e.message, true); });
+      });
+    });
+  }
+
+  /* detail modal close */
+  $('detailClose').addEventListener('click', function(){ $('detailModal').hidden = true; state.detailContext = null; });
+  $('detailModal').addEventListener('click', function(e){ if(e.target === $('detailModal')){ $('detailModal').hidden = true; state.detailContext = null; } });
+  document.addEventListener('keydown', function(e){ if(!$('detailModal').hidden && e.key==='Escape'){ $('detailModal').hidden = true; state.detailContext = null; } });
+
+  /* ============ ADMIN SUB-PANELS ============ */
   $('syncDriveBtn').addEventListener('click', function(){
     if(!state.user || state.user.role!=='admin') return;
-    var btn=this;
-    setBusy(btn,true,'Syncing…');
-    setStatus('adminStatus','Syncing Drive folders…');
+    var btn=this; setBusy(btn,true,'Syncing…'); setStatus('adminStatus','Syncing Drive folders…');
     apiPost('syncDrive',{})
-      .then(function(d){
-        setStatus('adminStatus','Photos: +'+d.photos.added+' / ~'+d.photos.updated+' / ↺'+d.photos.restored+'. Videos: +'+d.videos.added+' / ~'+d.videos.updated+' / ↺'+d.videos.restored+'.');
-      })
+      .then(function(d){ setStatus('adminStatus','Photos: +'+d.photos.added+' / ~'+d.photos.updated+' / ↺'+d.photos.restored+'. Videos: +'+d.videos.added+' / ~'+d.videos.updated+' / ↺'+d.videos.restored+'.'); })
       .catch(function(e){ setStatus('adminStatus',e.message,true); })
       .finally(function(){ setBusy(btn,false); });
   });
-
   $('uploadMediaBtn').addEventListener('click', function(){
     if(!state.user || state.user.role!=='admin') return;
-    var btn=this;
-    var type=$('adminMediaType').value;
-    var file=$('adminMediaFile').files[0];
+    var btn=this; var type=$('adminMediaType').value; var file=$('adminMediaFile').files[0];
     if(!file){ setStatus('adminStatus','Choose a file first.',true); return; }
-    if(file.size>APP_CONFIG.maxMediaBytes){
-      setStatus('adminStatus','File exceeds 8 MB.',true); return;
-    }
-    setBusy(btn,true,'Uploading…');
-    var reader=new FileReader();
+    if(file.size>APP_CONFIG.maxMediaBytes){ setStatus('adminStatus','File exceeds 8 MB.',true); return; }
+    setBusy(btn,true,'Uploading…'); var reader=new FileReader();
     reader.onload=function(){
       var b64Data=String(reader.result).split(',')[1];
-      apiPost('uploadPublicMedia',{
-        type:type,
-        base64:b64Data,
-        mimeType:file.type,
-        fileName:file.name,
-        title:$('adminMediaTitle').value.trim()||file.name,
-        shortMessage:$('adminMediaShort').value.trim(),
-        longMessage:$('adminMediaLong').value.trim()
-      })
-      .then(function(d){
-        setStatus('adminStatus','Uploaded — status: '+d.status+'.');
-        $('adminMediaFile').value=''; $('adminMediaTitle').value=''; $('adminMediaShort').value=''; $('adminMediaLong').value='';
-      })
-      .catch(function(e){ setStatus('adminStatus',e.message,true); })
-      .finally(function(){ setBusy(btn,false); });
+      apiPost('uploadPublicMedia',{ type:type, base64:b64Data, mimeType:file.type, fileName:file.name, title:$('adminMediaTitle').value.trim()||file.name, shortMessage:$('adminMediaShort').value.trim(), longMessage:$('adminMediaLong').value.trim() })
+        .then(function(d){ setStatus('adminStatus','Uploaded — status: '+d.status+'.'); $('adminMediaFile').value=''; $('adminMediaTitle').value=''; $('adminMediaShort').value=''; $('adminMediaLong').value=''; })
+        .catch(function(e){ setStatus('adminStatus',e.message,true); })
+        .finally(function(){ setBusy(btn,false); });
     };
     reader.onerror=function(){ setStatus('adminStatus','Could not read file.',true); setBusy(btn,false); };
     reader.readAsDataURL(file);
   });
-
   $('saveFlagsBtn').addEventListener('click', function(){
     if(!state.user || state.user.role!=='admin') return;
-    var btn=this;
-    var payload={};
-    document.querySelectorAll('#featureFlags input[data-flag]').forEach(function(cb){
-      payload[cb.getAttribute('data-flag')] = cb.checked;
-    });
+    var btn=this; var payload={};
+    document.querySelectorAll('#featureFlags input[data-flag]').forEach(function(cb){ payload[cb.getAttribute('data-flag')] = cb.checked; });
     setBusy(btn,true,'Saving…');
     apiPost('setFeatureFlags', payload)
-      .then(function(d){
-        state.flags = d.flags;
-        renderFlags();
-        setStatus('adminStatus','Feature flags saved.');
-      })
+      .then(function(d){ state.flags = d.flags; renderFlags(); setStatus('adminStatus','Feature flags saved.'); })
       .catch(function(e){ setStatus('adminStatus',e.message,true); })
       .finally(function(){ setBusy(btn,false); });
   });
-
   $('saveRoleBtn').addEventListener('click', function(){
-    if(!state.user || !state.user.isOwner){
-      setStatus('adminStatus','Only the site owner can change user roles.',true);
-      return;
-    }
-    var btn=this;
-    var email=$('roleEmail').value.trim();
-    var role=$('roleValue').value;
+    if(!state.user || !state.user.isOwner){ setStatus('adminStatus','Only the site owner can change user roles.',true); return; }
+    var btn=this; var email=$('roleEmail').value.trim(); var role=$('roleValue').value;
     if(!email){ setStatus('adminStatus','Enter an email.',true); return; }
     setBusy(btn,true,'Updating…');
     apiPost('setUserRole',{email:email,role:role})
@@ -2532,7 +1868,6 @@ With Respect & Gratitude.`,
       .catch(function(e){ setStatus('adminStatus',e.message,true); })
       .finally(function(){ setBusy(btn,false); });
   });
-
   $('exportBtn').addEventListener('click', function(){
     if(!state.user || state.user.role!=='admin') return;
     var btn=this;
@@ -2543,9 +1878,7 @@ With Respect & Gratitude.`,
       .then(function(d){
         var blob=new Blob([JSON.stringify(d,null,2)],{type:'application/json'});
         var url=URL.createObjectURL(blob);
-        var a=document.createElement('a');
-        a.href=url;
-        a.download='export-'+type+'-'+Date.now()+'.json';
+        var a=document.createElement('a'); a.href=url; a.download='export-'+type+'-'+Date.now()+'.json';
         document.body.appendChild(a); a.click(); a.remove();
         setTimeout(function(){ URL.revokeObjectURL(url); }, 500);
         setStatus('adminStatus','Exported '+d.rows.length+' rows.');
@@ -2554,10 +1887,7 @@ With Respect & Gratitude.`,
       .finally(function(){ setBusy(btn,false); });
   });
 
-  /* ============================================================
-     DEVELOPER DIAGNOSTICS
-  ============================================================ */
-
+  /* ============ DEVELOPER DIAGNOSTICS ============ */
   function runDiagnostics(){
     if(!state.user || ['developer','admin'].indexOf(state.user.role)<0) return;
     $('diagnosticsOutput').textContent = 'Running…';
@@ -2567,43 +1897,27 @@ With Respect & Gratitude.`,
   }
   $('runDiagnosticsBtn').addEventListener('click', runDiagnostics);
 
-  /* ============================================================
-     BACKEND HEALTH CHECK
-  ============================================================ */
-
+  /* ============ BACKEND HEALTH ============ */
   function checkHealth(){
     var el = $('backendHealth');
     apiGet('health')
-      .then(function(d){
-        el.textContent = 'Backend online · v'+d.version;
-        el.className = 'good';
-      })
-      .catch(function(e){
-        el.textContent = 'Backend unreachable: '+e.message;
-        el.className = 'bad';
-      });
+      .then(function(d){ el.textContent = 'Backend online · v'+d.version; el.className = 'good'; })
+      .catch(function(e){ el.textContent = 'Backend unreachable: '+e.message; el.className = 'bad'; });
   }
 
-  /* ============================================================
-     BOOT
-  ============================================================ */
-
+  /* ============ BOOT ============ */
   showView('home');
   renderAccount();
   checkHealth();
+  loadHomepageWishStream();
   apiGet('getPublicConfig')
     .then(function(d){ state.flags = d.flags; if(state.currentView==='admin') renderFlags(); })
     .catch(function(){});
 
-  // Try to render the Google button once the GSI script has loaded
   var gsiCheckCount = 0;
   var gsiCheck = setInterval(function(){
-    if(window.google && google.accounts && google.accounts.id){
-      clearInterval(gsiCheck);
-      // Pre-render in a hidden container so the modal shows instantly
-      if(!googleInitialized) initGoogle();
-    }
-    if(++gsiCheckCount > 40) clearInterval(gsiCheck); // give up after ~20s
+    if(window.google && google.accounts && google.accounts.id){ clearInterval(gsiCheck); if(!googleInitialized) initGoogle(); }
+    if(++gsiCheckCount > 40) clearInterval(gsiCheck);
   }, 500);
 
 })();
