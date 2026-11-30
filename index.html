@@ -719,138 +719,22 @@ h1.pop { animation: pop .7s cubic-bezier(.3,1.5,.5,1); }
   .scratch-msg { animation-duration: 4.5s; }
   .marquee-track { animation-duration: 200s; }
 }
-
-
-/* ============================================================
-   PLATFORM NAVIGATION + NEW SECTION SHELLS
-   Added without changing the existing birthday feature styles.
-============================================================ */
-body { padding-top: 0; }
-
-.birthday-menu-toggle {
-  position: fixed; top: 16px; left: 16px; z-index: 120;
-  width: 48px; height: 48px; border: 1px solid rgba(242,196,109,.75);
-  border-radius: 14px; color: var(--gold); background: rgba(29,12,16,.94);
-  box-shadow: 0 8px 24px rgba(0,0,0,.24); cursor: pointer;
-  display: grid; place-items: center; padding: 10px;
-}
-.birthday-menu-toggle:hover { background: #35101a; }
-.birthday-menu-toggle span,
-.birthday-menu-toggle::before,
-.birthday-menu-toggle::after {
-  content: ""; display: block; width: 22px; height: 2px;
-  border-radius: 2px; background: currentColor; transition: transform .2s ease, opacity .2s ease;
-}
-.birthday-menu-toggle span { margin: 4px 0; }
-.birthday-menu-toggle[aria-expanded="true"] span { opacity: 0; }
-.birthday-menu-toggle[aria-expanded="true"]::before { transform: translateY(6px) rotate(45deg); }
-.birthday-menu-toggle[aria-expanded="true"]::after { transform: translateY(-6px) rotate(-45deg); }
-
-.birthday-menu-backdrop {
-  position: fixed; inset: 0; z-index: 121; background: rgba(12,5,8,.62);
-  opacity: 0; visibility: hidden; transition: opacity .22s ease, visibility .22s ease;
-}
-.birthday-menu-backdrop.open { opacity: 1; visibility: visible; }
-.birthday-menu-panel {
-  position: fixed; z-index: 122; inset: 0 auto 0 0; width: min(330px, 88vw);
-  padding: 86px 22px 28px; overflow-y: auto; color: var(--ink);
-  background: var(--sheet); box-shadow: 18px 0 50px rgba(0,0,0,.28);
-  transform: translateX(-105%); transition: transform .24s ease;
-}
-.birthday-menu-panel.open { transform: translateX(0); }
-.birthday-menu-brand { margin: 0 0 22px; font-family: var(--marker); font-size: 1.65rem; line-height: 1.15; }
-.birthday-menu-brand small { display: block; margin-top: 5px; font-family: var(--type); font-size: .68rem; opacity: .7; }
-.birthday-menu-links { display: grid; gap: 8px; }
-.birthday-menu-link {
-  display: flex; align-items: center; gap: 12px; width: 100%; padding: 12px 13px;
-  border: 1px solid rgba(122,15,38,.14); border-radius: 12px; background: transparent;
-  color: var(--ink); text-align: left; cursor: pointer; font: inherit; font-size: .92rem;
-}
-.birthday-menu-link:hover, .birthday-menu-link[aria-current="page"] { background: #f7e8d9; border-color: rgba(122,15,38,.3); }
-.birthday-menu-link .menu-symbol { width: 25px; text-align: center; font-size: 1.1rem; }
-.birthday-menu-link small { margin-left: auto; color: #7a0f26; font-size: .65rem; }
-.birthday-menu-foot { margin-top: 24px; padding-top: 14px; border-top: 1px solid rgba(29,12,16,.12); font-size: .72rem; opacity: .72; }
-
-.site-page[hidden] { display: none !important; }
-.platform-page {
-  width: min(980px, calc(100% - 36px)); min-height: 65vh; margin: 88px auto 70px;
-  padding: clamp(22px, 5vw, 46px); border-radius: 5px; color: var(--ink);
-  background: var(--sheet); box-shadow: 2px 4px 0 rgba(29,12,16,.12), 0 14px 28px rgba(29,12,16,.12);
-  position: relative; isolation: isolate;
-}
-.platform-page::before {
-  content: ""; position: absolute; inset: 0; z-index: -1; opacity: .15;
-  background-image: radial-gradient(#7a0f26 .55px, transparent .55px); background-size: 7px 7px;
-  pointer-events: none;
-}
-.platform-eyebrow { margin: 0 0 8px; color: #8d1730; font: .72rem var(--type); letter-spacing: .12em; text-transform: uppercase; }
-.platform-title { margin: 0; color: var(--ink); font: clamp(2rem, 6vw, 3.2rem)/1.08 var(--marker); }
-.platform-intro { max-width: 680px; margin: 14px 0 26px; font-size: .92rem; }
-.platform-notice {
-  margin: 22px 0; padding: 16px 18px; border-left: 4px solid var(--gold);
-  border-radius: 8px; background: #fff1d7; font-size: .84rem;
-}
-.platform-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; margin-top: 22px; }
-.platform-card { padding: 18px; border: 1px solid rgba(122,15,38,.18); border-radius: 12px; background: rgba(255,255,255,.72); }
-.platform-card h3 { margin: 0 0 7px; font: 1.35rem var(--marker); }
-.platform-card p { margin: 0; font-size: .78rem; opacity: .78; }
-.platform-action {
-  display: inline-flex; align-items: center; justify-content: center; min-height: 42px;
-  margin-top: 14px; padding: 9px 16px; border: 1px solid #7a0f26; border-radius: 9px;
-  color: #fffaf7; background: #7a0f26; font: inherit; font-size: .82rem; text-decoration: none; cursor: pointer;
-}
-.platform-action:disabled { opacity: .5; cursor: not-allowed; }
-.platform-action.secondary { color: #7a0f26; background: transparent; }
-.platform-empty { margin-top: 22px; padding: 28px 18px; border: 1px dashed rgba(122,15,38,.32); border-radius: 12px; text-align: center; }
-.platform-empty strong { display: block; font: 1.5rem var(--marker); }
-.platform-empty p { margin: 6px 0 0; font-size: .8rem; opacity: .75; }
-.platform-field { display: grid; gap: 6px; margin: 14px 0; font-size: .8rem; }
-.platform-field input, .platform-field textarea {
-  width: 100%; padding: 11px 12px; border: 1px solid rgba(122,15,38,.28); border-radius: 8px;
-  color: var(--ink); background: #fff; font: inherit; font-size: .9rem;
-}
-.platform-field textarea { min-height: 120px; resize: vertical; }
-.platform-page .back-home { margin-top: 28px; }
-
-body:not(.home-active) #bits,
-body:not(.home-active) #floatLayer { display: none; }
-
-@media (max-width: 560px) {
-  .birthday-menu-toggle { top: 10px; left: 10px; width: 44px; height: 44px; }
-  .platform-page { width: calc(100% - 22px); margin-top: 68px; padding: 24px 18px; }
-  .platform-title { font-size: 2.25rem; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .birthday-menu-panel, .birthday-menu-backdrop,
-  .birthday-menu-toggle span, .birthday-menu-toggle::before,
-  .birthday-menu-toggle::after { transition: none; }
-}
-
 </style>
+
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+<style>
+.app-topbar{position:fixed;z-index:90;top:12px;left:12px;right:12px;display:flex;align-items:center;gap:12px;pointer-events:none}
+.app-topbar>*{pointer-events:auto}.nav-toggle,.account-chip{border:1px solid rgba(242,196,109,.75);background:rgba(29,12,16,.88);color:var(--gold);border-radius:999px;min-width:44px;height:44px;padding:0 14px;cursor:pointer;box-shadow:0 4px 16px #25071244;backdrop-filter:blur(10px)}.nav-toggle{font-size:20px}.topbar-title{font:1.15rem var(--marker);color:var(--gold);text-shadow:0 2px 6px #300714;flex:1}.account-chip{font:12px var(--type);max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nav-scrim{position:fixed;inset:0;background:#10050bc9;z-index:100}.nav-drawer{position:fixed;z-index:101;inset:0 auto 0 0;width:min(340px,88vw);padding:22px 18px;background:#260813;color:#fffaf7;box-shadow:20px 0 60px #0006;transform:translateX(-105%);transition:transform .28s ease;display:flex;flex-direction:column}.nav-drawer.open{transform:translateX(0)}.drawer-head{display:flex;align-items:center;gap:12px;padding:12px 4px 24px;border-bottom:1px solid #ffffff25}.drawer-mark{font-size:28px;color:var(--gold)}.drawer-head strong{display:block;font:1.35rem var(--marker)}.drawer-head small{color:#f2c46d99}.drawer-head button{margin-left:auto;background:none;border:0;color:var(--gold);font-size:30px;cursor:pointer}.drawer-links{display:grid;gap:7px;padding-top:20px}.drawer-links button{border:0;background:transparent;color:#fffaf7;text-align:left;padding:13px 12px;border-radius:12px;display:flex;gap:14px;align-items:center;cursor:pointer;font:16px var(--type)}.drawer-links button span{font-size:13px}.drawer-links button.active,.drawer-links button:hover{background:#ffffff16;color:var(--gold)}.drawer-account{margin-top:auto;padding:16px 8px;color:#f2c46dbb;font:12px var(--type);border-top:1px solid #ffffff25;overflow-wrap:anywhere}
+.auth-modal{position:fixed;inset:0;z-index:120;background:#10050bdc;display:grid;place-items:center;padding:20px}.auth-modal[hidden],.app-view[hidden],.nav-scrim[hidden]{display:none}.auth-card{width:min(440px,100%);background:#fffaf7;color:#241017;border-radius:18px;padding:30px;position:relative;box-shadow:0 24px 80px #0008}.auth-card h2{font:2rem var(--marker);margin:0 0 10px}.auth-card p{font-size:13px}.modal-x{position:absolute;right:14px;top:10px;border:0;background:none;font-size:26px;cursor:pointer}.small-muted{font-size:12px;color:#9d7c83}.auth-card .small-muted{margin-top:16px}.eyebrow{letter-spacing:.18em;font:11px var(--type);color:var(--gold);margin:0 0 8px}.backend-shell{max-width:1100px;margin:0 auto;padding:10px var(--gutter) 90px;color:var(--sheet);min-height:60vh}.app-view{animation:backendIn .3s ease both}.view-heading{padding:42px 0 22px}.view-heading h2{font:clamp(2.4rem,7vw,4rem) var(--marker);line-height:1;margin:0 0 12px}.view-heading p:not(.eyebrow){max-width:720px;color:#fffaf7cc}.panel{background:#fffaf7;color:#241017;border-radius:16px;padding:22px;margin:18px 0;box-shadow:0 12px 34px #25071233}.panel h3{font:1.65rem var(--marker);margin:0 0 10px}.panel label{display:block;font-size:12px;margin:13px 0 6px;color:#65313e}.panel input:not([type=checkbox]),.panel textarea,.admin-toolbar select,.admin-subgrid select,.admin-subgrid input:not([type=checkbox]),.admin-subgrid textarea,.story-compose input,.story-compose textarea{width:100%;border:1px solid #e3cbd0;border-radius:9px;padding:12px;background:#fff;color:#241017;font:14px var(--type);margin:4px 0}.panel textarea{min-height:110px;resize:vertical}.gold-button,.subtle-button{border:0;border-radius:999px;padding:11px 18px;cursor:pointer;font:13px var(--type)}.gold-button{background:var(--gold);color:#241017}.gold-button:disabled{opacity:.55;cursor:wait}.subtle-button{background:#f4e5e8;color:#5a1a2a}.panel-actions,.panel-title-row,.admin-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.inline-status{min-height:18px;font-size:12px;color:#8a243a;margin:8px 0 0}.content-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}.wish-card,.media-card{background:#fffaf7;color:#241017;border-radius:14px;padding:18px;box-shadow:0 10px 24px #25071233;overflow-wrap:anywhere}.wish-card p{white-space:pre-wrap;margin:8px 0}.wish-card small,.media-card small{color:#946d76;font-size:11px}.media-card img,.media-card video,.media-card .video-frame{width:100%;height:280px;max-height:300px;object-fit:cover;border:0;border-radius:9px;background:#2c111a}.media-card h3{font:1.35rem var(--marker);margin:10px 0 4px}.media-card p{font-size:12px;white-space:pre-wrap}.notice-panel{border:1px solid #f2c46d99;background:#3a0d1b;padding:16px 18px;border-radius:12px;font-size:13px}.notice-panel p{margin:8px 0 0;color:#fffaf7cc}.story-compose{max-width:760px}.story-row{padding:14px 0;border-bottom:1px solid #ead8dc}.story-row:last-child{border:0}.story-row h4{margin:0;font:1.3rem var(--marker)}.story-row p{font-size:12px;color:#85636b}.story-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.story-actions button,.record-actions button{border:0;border-radius:8px;padding:7px 10px;cursor:pointer;font-size:11px;background:#f3e4e7;color:#521727}.admin-toolbar{background:#fffaf7;color:#241017;padding:14px;border-radius:12px}.admin-toolbar select{max-width:260px;padding:10px;border-radius:8px}.admin-records{display:grid;gap:10px;margin:16px 0}.record-row{background:#fffaf7;color:#241017;border-radius:12px;padding:14px;overflow-wrap:anywhere}.record-row pre{white-space:pre-wrap;word-break:break-word;max-height:160px;overflow:auto;background:#f7edf0;padding:8px;border-radius:6px;font-size:10px}.record-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.record-actions button.danger{background:#f7d9de;color:#8a1029}.admin-subgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}.admin-subgrid .panel{margin:8px 0}.flag-list{display:grid;gap:10px}.flag-list label,.confirm-line{display:flex;align-items:center;gap:9px;font-size:12px}.diagnostic-output{white-space:pre-wrap;overflow-wrap:anywhere;background:#220914;color:#f2c46d;border-radius:10px;padding:16px;font-size:12px;max-height:500px;overflow:auto}.backend-footer{display:flex;justify-content:space-between;gap:10px;padding-top:28px;color:#f2c46d99;font-size:11px}.backend-footer #backendHealth{overflow-wrap:anywhere}.backend-footer .bad{color:#ffb6c2}.backend-footer .good{color:#b6efc4}
+@keyframes backendIn{from{opacity:0;translate:0 8px}to{opacity:1;translate:0 0}}
+@media(max-width:600px){.topbar-title{font-size:1rem}.backend-shell{padding-top:0}.view-heading{padding-top:72px}.panel{padding:16px}.admin-toolbar{align-items:stretch}.admin-toolbar>*{width:100%;max-width:none!important}.backend-footer{flex-direction:column}.app-topbar{top:8px;left:8px;right:8px}}
+@media(prefers-reduced-motion:reduce){.nav-drawer,.app-view{transition:none;animation:none}}
+</style>
+
 </head>
 
 <body>
-
-
-<!-- PLATFORM NAVIGATION: the existing birthday page remains Home -->
-<button class="birthday-menu-toggle" id="birthdayMenuToggle" type="button"
-        aria-label="Open navigation menu" aria-controls="birthdayMenuPanel" aria-expanded="false">
-  <span></span>
-</button>
-<div class="birthday-menu-backdrop" id="birthdayMenuBackdrop" hidden></div>
-<nav class="birthday-menu-panel" id="birthdayMenuPanel" aria-label="Main navigation" aria-hidden="true">
-  <p class="birthday-menu-brand">A Birthday Tribute<small>For Rana Chandra Pratap Singh Sir</small></p>
-  <div class="birthday-menu-links">
-    <button class="birthday-menu-link" type="button" data-page="home" aria-current="page"><span class="menu-symbol">⌂</span> Home</button>
-    <button class="birthday-menu-link" type="button" data-page="wishes"><span class="menu-symbol">♡</span> Wishes</button>
-    <button class="birthday-menu-link" type="button" data-page="photos"><span class="menu-symbol">▧</span> Photos</button>
-    <button class="birthday-menu-link" type="button" data-page="videos"><span class="menu-symbol">▷</span> Videos</button>
-    <button class="birthday-menu-link" type="button" data-page="stories"><span class="menu-symbol">▤</span> Student Stories <small>ADMIN</small></button>
-    <button class="birthday-menu-link" type="button" data-page="admin"><span class="menu-symbol">⚙</span> Admin Dashboard</button>
-  </div>
-  <p class="birthday-menu-foot">A tribute made with respect, gratitude and memories.</p>
-</nav>
-
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <filter id="rough" x="-5%" y="-5%" width="110%" height="110%">
@@ -862,8 +746,31 @@ body:not(.home-active) #floatLayer { display: none; }
 <canvas id="bits" aria-hidden="true"></canvas>
 <div id="floatLayer" aria-hidden="true"></div>
 
-<main class="site-page" id="homePage">
-<div class="wrap">
+<!-- APP NAVIGATION + ACCOUNT -->
+<div class="app-topbar" aria-label="Website navigation">
+  <button class="nav-toggle" id="navToggle" type="button" aria-label="Open navigation" aria-expanded="false">☰</button>
+  <span class="topbar-title">A Birthday Tribute</span>
+  <button class="account-chip" id="accountChip" type="button">Sign in</button>
+</div>
+<div class="nav-scrim" id="navScrim" hidden></div>
+<aside class="nav-drawer" id="navDrawer" aria-label="Main menu" aria-hidden="true">
+  <div class="drawer-head"><span class="drawer-mark">✦</span><div><strong>Birthday Tribute</strong><small>For Rana Sir</small></div><button id="navClose" type="button" aria-label="Close menu">×</button></div>
+  <nav class="drawer-links">
+    <button type="button" data-view="home" class="active">⌂ <span>Home</span></button>
+    <button type="button" data-view="wishes">♡ <span>Wishes</span></button>
+    <button type="button" data-view="photos">▧ <span>Photos</span></button>
+    <button type="button" data-view="videos">▷ <span>Videos</span></button>
+    <button type="button" data-view="stories">✉ <span>Tell Your Personal Secret to Rana Sir</span></button>
+    <button type="button" data-view="admin" id="adminNavItem" hidden>⚙ <span>Admin dashboard</span></button>
+    <button type="button" data-view="developer" id="developerNavItem" hidden>⌘ <span>Developer diagnostics</span></button>
+  </nav>
+  <div class="drawer-account" id="drawerAccount">You are viewing as a guest.</div>
+</aside>
+<div class="auth-modal" id="authModal" hidden role="dialog" aria-modal="true" aria-labelledby="authTitle">
+  <div class="auth-card"><button class="modal-x" id="authClose" type="button" aria-label="Close">×</button><p class="eyebrow">YOUR ACCOUNT</p><h2 id="authTitle">Sign in with Google</h2><p>Sign in to submit a birthday wish, upload memories or write a private story. Your Google account determines your permissions.</p><div id="googleSignInButton"></div><p class="small-muted" id="authStatusText">Your email and role are verified by the Apps Script backend.</p></div>
+</div>
+
+<div class="wrap" id="homeView">
 
 <header class="hero2" id="top">
 
@@ -960,55 +867,55 @@ body:not(.home-active) #floatLayer { display: none; }
   </button>
 
 </div>
+</div>
+
+
+<!-- BACKEND-POWERED SECTIONS -->
+<main class="backend-shell" id="backendViews">
+  <section class="app-view" id="view-wishes" hidden>
+    <div class="view-heading"><p class="eyebrow">COMMUNITY WALL</p><h2>Birthday Wishes</h2><p>Leave a respectful message for Rana Sir. Verified users may submit up to 10 wishes, with a 60-second gap between submissions.</p></div>
+    <div class="panel wish-compose"><label for="wishMessage">Your message</label><textarea id="wishMessage" maxlength="1000" placeholder="Write your birthday wish here…"></textarea><div class="panel-actions"><span class="small-muted" id="wishCounter">0 / 1000</span><button class="gold-button" id="submitWishBtn" type="button">Submit wish</button></div><p class="inline-status" id="wishStatus" role="status"></p></div>
+    <div class="content-grid" id="publicWishes"><p class="small-muted">Loading wishes…</p></div>
+  </section>
+  <section class="app-view" id="view-photos" hidden>
+    <div class="view-heading"><p class="eyebrow">MEMORIES</p><h2>Photo Gallery</h2><p>Photos approved for public viewing appear here. Select a photo to open it.</p></div>
+    <div class="panel visitor-upload-panel"><h3>Share a photo or video</h3><p class="small-muted">Signed-in visitors can contribute media. Uploads stay pending until approved by the administrator.</p><label for="visitorMediaType">Media type</label><select id="visitorMediaType"><option value="photos">Photo</option><option value="videos">Video</option></select><label for="visitorMediaFile">Choose file (up to 8 MB)</label><input id="visitorMediaFile" type="file" accept="image/jpeg,image/png,image/webp,image/gif,video/mp4,video/webm,video/quicktime" /><label for="visitorMediaTitle">Title</label><input id="visitorMediaTitle" maxlength="180" placeholder="A memory with Rana Sir" /><label for="visitorMediaShort">Short caption</label><input id="visitorMediaShort" maxlength="300" placeholder="A short caption" /><label for="visitorMediaLong">Message (optional)</label><textarea id="visitorMediaLong" maxlength="3000" placeholder="Add a little context…"></textarea><button class="gold-button" id="visitorMediaUploadBtn" type="button">Upload contribution</button><p class="inline-status" id="visitorMediaStatus" role="status"></p></div>
+    <div class="content-grid media-grid" id="backendPhotos"><p class="small-muted">Loading photos…</p></div>
+  </section>
+  <section class="app-view" id="view-videos" hidden>
+    <div class="view-heading"><p class="eyebrow">MOVING MEMORIES</p><h2>Videos</h2><p>Videos approved for public viewing appear here.</p></div>
+    <div class="content-grid media-grid" id="backendVideos"><p class="small-muted">Loading videos…</p></div>
+  </section>
+  <section class="app-view" id="view-stories" hidden>
+    <div class="view-heading"><p class="eyebrow">PRIVATE & ENCRYPTED</p><h2>Tell Your Personal Secret to Rana Sir</h2><p>Your story is encrypted in this browser before it is sent. Only the same Google account can retrieve its ciphertext through this site.</p></div>
+    <div class="notice-panel"><strong>Important privacy note</strong><p>Choose a strong story passphrase and keep it safe. The backend stores encrypted text and encrypted attachments; it does not store your passphrase. If you lose it, your story cannot be recovered. The current backend does <b>not</b> provide an admin decryption key, so the administrator can manage or delete stories but cannot read their plaintext yet.</p></div>
+    <div class="panel story-compose">
+      <label for="storyTitle">Story title</label><input id="storyTitle" maxlength="180" placeholder="A message for Sir (optional title)" />
+      <label for="storyMessage">Your personal story</label><textarea id="storyMessage" rows="7" maxlength="140000" placeholder="Write your personal message…"></textarea>
+      <label for="storyPassphrase">Encryption passphrase</label><input id="storyPassphrase" type="password" autocomplete="new-password" placeholder="Use at least 12 characters" /><label for="storyPassphraseConfirm">Confirm passphrase</label><input id="storyPassphraseConfirm" type="password" autocomplete="new-password" placeholder="Enter the same passphrase again" />
+      <small class="small-muted">Use a passphrase you can remember. It is never sent to the server.</small>
+      <label for="storyFiles">Optional attachments (each up to 4.9 MB)</label><input id="storyFiles" type="file" multiple accept="image/*,.pdf,.doc,.docx,.txt" />
+      <button class="gold-button" id="submitStoryBtn" type="button">Encrypt & submit privately</button><p class="inline-status" id="storyStatus" role="status"></p>
+    </div>
+    <div class="panel"><div class="panel-title-row"><h3>My private stories</h3><button class="subtle-button" id="refreshStoriesBtn" type="button">Refresh</button></div><div id="myStories"><p class="small-muted">Sign in to view your stories.</p></div></div>
+  </section>
+  <section class="app-view" id="view-admin" hidden>
+    <div class="view-heading"><p class="eyebrow">OWNER / ADMIN ACCESS</p><h2>Admin Dashboard</h2><p>Manage wishes, photos, videos, users, feature flags, activity logs and exports. All actions are checked again by the backend.</p></div>
+    <div class="admin-toolbar"><label for="adminListType">Manage</label><select id="adminListType"><option value="Wishes">Wishes</option><option value="Photos">Photos</option><option value="Videos">Videos</option><option value="Stories">Private stories (encrypted)</option><option value="Users">Users</option><option value="ActivityLog">Activity log</option><option value="Visitors">Visitors</option><option value="Attachments">Attachments</option><option value="Settings">Settings</option></select><button class="gold-button" id="loadAdminListBtn" type="button">Load records</button><button class="subtle-button" id="syncDriveBtn" type="button">Sync Drive</button></div>
+    <p class="inline-status" id="adminStatus" role="status"></p><div class="admin-records" id="adminRecords"><p class="small-muted">Choose a record type and load it.</p></div>
+    <div class="admin-subgrid">
+      <div class="panel"><h3>Upload public media</h3><p class="small-muted">Visitor uploads are marked pending by the backend. Approve them from the Photos/Videos list.</p><label for="adminMediaType">Media type</label><select id="adminMediaType"><option value="photos">Photo</option><option value="videos">Video</option></select><input id="adminMediaFile" type="file" accept="image/jpeg,image/png,image/webp,image/gif,video/mp4,video/webm,video/quicktime" /><input id="adminMediaTitle" placeholder="Title" /><input id="adminMediaShort" placeholder="Short caption" maxlength="300" /><textarea id="adminMediaLong" placeholder="Long description" maxlength="3000"></textarea><button class="gold-button" id="uploadMediaBtn" type="button">Upload media</button></div>
+      <div class="panel"><h3>Feature controls</h3><p class="small-muted">Changes are saved to the Settings sheet.</p><div id="featureFlags" class="flag-list">Loading settings…</div><button class="gold-button" id="saveFlagsBtn" type="button">Save feature settings</button></div>
+      <div class="panel"><h3>Change user role</h3><p class="small-muted">The user must sign in once before their role can be changed.</p><input id="roleEmail" type="email" placeholder="Google account email" /><select id="roleValue"><option value="student">Student</option><option value="developer">Developer</option><option value="admin">Admin</option></select><button class="gold-button" id="saveRoleBtn" type="button">Update role</button></div>
+      <div class="panel"><h3>Export data</h3><p class="small-muted">Exports require a recent Google sign-in. Private story content remains ciphertext in this backend version.</p><select id="exportType"><option>Wishes</option><option>Stories</option><option>Photos</option><option>Videos</option><option>Users</option><option>Visitors</option><option>ActivityLog</option><option>Attachments</option><option>Settings</option></select><label class="confirm-line"><input id="exportConfirm" type="checkbox" /> I confirm this data export.</label><button class="gold-button" id="exportBtn" type="button">Export JSON</button></div>
+    </div>
+  </section>
+  <section class="app-view" id="view-developer" hidden>
+    <div class="view-heading"><p class="eyebrow">TECHNICAL DIAGNOSTICS</p><h2>Developer Console</h2><p>Developer access is limited to technical metadata returned by the backend. It does not expose private story plaintext or admin record lists.</p></div>
+    <div class="panel"><div class="panel-title-row"><h3>Backend diagnostics</h3><button class="gold-button" id="runDiagnosticsBtn" type="button">Run diagnostics</button></div><pre class="diagnostic-output" id="diagnosticsOutput">Diagnostics have not been run.</pre></div>
+  </section>
+  <div class="backend-footer"><span id="backendHealth">Connecting to birthday backend…</span><span>Backend v1.0.1</span></div>
 </main>
-
-<!-- NEW PLATFORM SECTIONS: frontend shells; backend actions will be connected in later phases -->
-<section class="site-page platform-page" id="wishesPage" hidden aria-labelledby="wishesTitle">
-  <p class="platform-eyebrow">A place for gratitude</p>
-  <h1 class="platform-title" id="wishesTitle">Birthday Wishes</h1>
-  <p class="platform-intro">Share your birthday wishes and words of appreciation for Rana Chandra Pratap Singh Sir.</p>
-  <div class="platform-notice"><strong>Google verification will be required.</strong> Each verified Google account will be able to submit up to 10 wishes in total, with at least 60 seconds between submissions. These limits will be enforced by the backend.</div>
-  <div class="platform-card">
-    <h3>Write a wish</h3>
-    <label class="platform-field">Your message<textarea id="wishMessageDraft" maxlength="1000" placeholder="Write your birthday wish here..." disabled></textarea></label>
-    <button class="platform-action" type="button" disabled>Google sign-in and submission will be enabled in the backend phase</button>
-  </div>
-  <div class="platform-empty"><strong>Wishes will appear here</strong><p>The live wishes feed will be connected after Google verification and the Sheets API are configured.</p></div>
-  <button class="platform-action secondary back-home" type="button" data-page="home">← Back to Home</button>
-</section>
-
-<section class="site-page platform-page" id="videosPage" hidden aria-labelledby="videosTitle">
-  <p class="platform-eyebrow">Moments in motion</p>
-  <h1 class="platform-title" id="videosTitle">Videos</h1>
-  <p class="platform-intro">A collection of video memories and tributes.</p>
-  <div class="platform-empty"><strong>Your video gallery is being prepared</strong><p>Videos will load from your Google Drive Videos folder after the backend connection is completed. No public Drive links are being exposed in this frontend shell.</p></div>
-  <button class="platform-action secondary back-home" type="button" data-page="home">← Back to Home</button>
-</section>
-
-<section class="site-page platform-page" id="storiesPage" hidden aria-labelledby="storiesTitle">
-  <p class="platform-eyebrow">Private collection</p>
-  <h1 class="platform-title" id="storiesTitle">Student Stories</h1>
-  <div class="platform-notice"><strong>Admin access required.</strong> Student stories will be available only after the backend confirms an authorized administrator session. This page currently contains no story data and does not provide access to Google Drive.</div>
-  <div class="platform-empty"><strong>Private story archive</strong><p>Admin-managed written stories, PDFs, Word documents and images will be listed here after secure authorization is implemented.</p></div>
-  <button class="platform-action secondary back-home" type="button" data-page="home">← Back to Home</button>
-</section>
-
-<section class="site-page platform-page" id="adminPage" hidden aria-labelledby="adminTitle">
-  <p class="platform-eyebrow">Website management</p>
-  <h1 class="platform-title" id="adminTitle">Admin Dashboard</h1>
-  <div class="platform-notice"><strong>Secure setup pending.</strong> The dashboard controls will not be activated until server-side Google/admin authentication is connected. Do not use a password stored in this HTML file.</div>
-  <div class="platform-grid">
-    <article class="platform-card"><h3>Wishes</h3><p>Review, hide, show and delete submitted wishes.</p></article>
-    <article class="platform-card"><h3>Photos</h3><p>Manage photo captions, uploads and visibility.</p></article>
-    <article class="platform-card"><h3>Videos</h3><p>Manage video uploads and visibility.</p></article>
-    <article class="platform-card"><h3>Student Stories</h3><p>Manage private student folders and story files.</p></article>
-    <article class="platform-card"><h3>Visitor Logs</h3><p>Review available visit and browser activity records.</p></article>
-    <article class="platform-card"><h3>Activity Logs</h3><p>Review administrative and visitor actions.</p></article>
-    <article class="platform-card"><h3>Links &amp; Settings</h3><p>Manage website links and configuration.</p></article>
-    <article class="platform-card"><h3>Security</h3><p>Manage administrator access and recovery settings.</p></article>
-  </div>
-  <button class="platform-action secondary back-home" type="button" data-page="home">← Back to Home</button>
-</section>
 
 <!-- LIGHTBOX -->
 <div class="lightbox" id="lightbox" hidden aria-hidden="true">
@@ -1202,91 +1109,30 @@ With Respect & Gratitude.`,
   }
 
   
-function fetchGithubPhotos() {
-
-  // METHOD 1: Netlify generated photo list
-  function loadFromManifest() {
-    return fetch("photos.json", { cache: "no-store" })
+function fetchBackendPhotos() {
+    var url = 'https://script.google.com/macros/s/AKfycby0Z1i3RB5bFb6Ch70npQRUHo15vmWV3B0m4zzyWsQpIqQ8kL4D8W_Pz3h9GpXjdUAF/exec?action=listPhotos&v=' + Date.now();
+    return fetch(url, { method: 'GET', cache: 'no-store', redirect: 'follow' })
       .then(function (res) {
-        if (!res.ok) throw new Error("Manifest unavailable");
+        if (!res.ok) throw new Error('Photo API returned HTTP ' + res.status);
         return res.json();
       })
-      .then(function (filenames) {
-        if (!Array.isArray(filenames) || !filenames.length) {
-          throw new Error("Empty photo manifest");
+      .then(function (body) {
+        if (!body || body.ok !== true || !Array.isArray(body.data)) {
+          throw new Error((body && body.error && body.error.message) || 'Invalid listPhotos response');
         }
-
-        return filenames.map(function (filename) {
+        return body.data.map(function (item) {
+          var filename = item.fileName || item.title || 'A birthday memory';
           return {
-            src: "photos/" + encodeURIComponent(filename),
-            cap: prettyCaption(filename)
+            src: item.url,
+            cap: item.title || prettyCaption(filename),
+            shortMessage: item.shortMessage || '',
+            longMessage: item.longMessage || '',
+            mimeType: item.mimeType || '',
+            id: item.id || ''
           };
-        });
+        }).filter(function (photo) { return !!photo.src; });
       });
   }
-
-  // METHOD 2: GitHub API (for public repository / GitHub Pages)
-  function loadFromGithub() {
-    var g = CONFIG.github;
-
-    var url = ghApiUrl();
-
-    return fetch(url, {
-      headers: {
-        "Accept": "application/vnd.github+json"
-      }
-    })
-    .then(function (res) {
-      if (!res.ok) {
-        throw new Error("GitHub API error: " + res.status);
-      }
-      return res.json();
-    })
-    .then(function (list) {
-      if (!Array.isArray(list)) {
-        throw new Error("Invalid GitHub response");
-      }
-
-      var images = list
-        .filter(function (item) {
-          return item.type === "file" &&
-                 /\.(jpg|jpeg)$/i.test(item.name);
-        })
-        .sort(function (a, b) {
-          return a.name.localeCompare(
-            b.name, undefined,
-            { numeric: true, sensitivity: "base" }
-          );
-        })
-        .map(function (item) {
-          return {
-            src: item.download_url,
-            cap: prettyCaption(item.name)
-          };
-        })
-        .filter(function (photo) {
-          return !!photo.src;
-        });
-
-      if (!images.length) {
-        throw new Error("No photos found in GitHub folder");
-      }
-
-      return images;
-    });
-  }
-
-  // Try Netlify first, GitHub second
-  return loadFromManifest()
-    .catch(function (error) {
-      console.warn(
-        "[photos] Manifest unavailable; trying GitHub API",
-        error
-      );
-      return loadFromGithub();
-    });
-}
-
 
 
   /* ============================================================
@@ -1735,7 +1581,7 @@ musicBtn.addEventListener('click', function () {
   ============================================================ */
 
 
-fetchGithubPhotos()
+fetchBackendPhotos()
   .then(function (photos) {
     if (!Array.isArray(photos) || photos.length === 0) {
       throw new Error("No photos were loaded.");
@@ -2181,91 +2027,105 @@ fetchGithubPhotos()
   })();
 
 })();
+</script>
 
 
-/* ============================================================
-   PLATFORM NAVIGATION — PHASE 2 FRONTEND SHELL
-   Does not alter the original birthday feature code above.
-============================================================ */
-(function platformNavigation() {
+<script>
+(function birthdayBackendApp(){
   'use strict';
-
-  // Public endpoint only. Keep Drive IDs and all admin credentials in Apps Script.
-  window.BIRTHDAY_PLATFORM_CONFIG = Object.freeze({
+  var APP_CONFIG = {
     apiUrl: 'https://script.google.com/macros/s/AKfycby0Z1i3RB5bFb6Ch70npQRUHo15vmWV3B0m4zzyWsQpIqQ8kL4D8W_Pz3h9GpXjdUAF/exec',
-    visitorVerification: 'google',
-    wishLifetimeLimit: 10,
-    wishCooldownSeconds: 60
-  });
-
-  var toggle = document.getElementById('birthdayMenuToggle');
-  var panel = document.getElementById('birthdayMenuPanel');
-  var backdrop = document.getElementById('birthdayMenuBackdrop');
-  var links = Array.prototype.slice.call(document.querySelectorAll('[data-page]'));
-  var pages = {
-    home: document.getElementById('homePage'),
-    wishes: document.getElementById('wishesPage'),
-    videos: document.getElementById('videosPage'),
-    stories: document.getElementById('storiesPage'),
-    admin: document.getElementById('adminPage')
+    googleClientId: 'PASTE_YOUR_GOOGLE_OAUTH_WEB_CLIENT_ID.apps.googleusercontent.com'
   };
-  var menuOpen = false;
+  var $ = function(id){ return document.getElementById(id); };
+  var state = {idToken:'', user:null, flags:{wishesEnabled:true,storiesEnabled:true,photosEnabled:true,videosEnabled:true,visitorMediaUploadsEnabled:true,animatedWishesEnabled:true,maintenanceMode:false}, currentView:'home', photos:[], videos:[], wishes:[]};
+  var nav = $('navDrawer'), scrim = $('navScrim');
+  function escapeHtml(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+  function setStatus(id,msg,isError){var el=$(id);if(el){el.textContent=msg||'';el.style.color=isError?'#b21f3a':'';}}
+  function apiGet(action){return fetch(APP_CONFIG.apiUrl+'?action='+encodeURIComponent(action)+'&t='+Date.now(),{cache:'no-store',redirect:'follow'}).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json();}).then(function(x){if(!x||x.ok!==true)throw new Error(x&&x.error&&x.error.message||'Backend request failed');return x.data;});}
+  function apiPost(action,payload){if(!state.idToken) return Promise.reject(new Error('Please sign in with Google first.'));return fetch(APP_CONFIG.apiUrl,{method:'POST',mode:'cors',redirect:'follow',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:action,payload:payload||{},idToken:state.idToken})}).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.text();}).then(function(t){var x;try{x=JSON.parse(t);}catch(e){throw new Error('The backend returned a non-JSON response. Check the Apps Script deployment and browser CORS access.');}if(!x||x.ok!==true){var msg=x&&x.error&&x.error.message||'Backend request failed';if(x&&x.error&&['AUTH_REQUIRED','REAUTH_REQUIRED'].indexOf(x.error.code)>=0){state.idToken='';state.user=null;renderAccount();if(x.error.code==='REAUTH_REQUIRED')openAuth();}throw new Error(msg);}return x.data;});}
+  function requireSignIn(){if(state.user&&state.idToken)return true;openAuth();return false;}
+  function openAuth(){ $('authModal').hidden=false; if(window.google&&google.accounts&&google.accounts.id&&APP_CONFIG.googleClientId.indexOf('PASTE_')!==0){google.accounts.id.renderButton($('googleSignInButton'),{theme:'outline',size:'large',shape:'pill',text:'signin_with',width:260});} }
+  function closeAuth(){ $('authModal').hidden=true; }
+  function renderAccount(){var label=state.user?(state.user.name||state.user.email)+' · '+state.user.role:'Sign in';$('accountChip').textContent=label;$('drawerAccount').textContent=state.user?state.user.email+' · '+state.user.role:'You are viewing as a guest.';$('adminNavItem').hidden=!(state.user&&state.user.role==='admin');$('developerNavItem').hidden=!(state.user&&(state.user.role==='developer'||state.user.role==='admin'));}
+  function showView(name){state.currentView=name;$('homeView').hidden=name!=='home';document.querySelectorAll('.app-view').forEach(function(v){v.hidden=v.id!=='view-'+name;});document.querySelectorAll('.drawer-links button[data-view]').forEach(function(b){b.classList.toggle('active',b.getAttribute('data-view')===name);});closeNav();if(name==='wishes')loadWishes();if(name==='photos')loadPhotos();if(name==='videos')loadVideos();if(name==='stories'&&state.user)loadMyStories();if(name==='admin'&&state.user&&state.user.role==='admin'){loadAdminList();renderFlags();}if(name==='developer'&&state.user&&(state.user.role==='developer'||state.user.role==='admin'))runDiagnostics();window.scrollTo({top:0,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});}
+  function openNav(){nav.classList.add('open');nav.setAttribute('aria-hidden','false');scrim.hidden=false;$('navToggle').setAttribute('aria-expanded','true');}
+  function closeNav(){nav.classList.remove('open');nav.setAttribute('aria-hidden','true');scrim.hidden=true;$('navToggle').setAttribute('aria-expanded','false');}
+  $('navToggle').addEventListener('click',openNav);$('navClose').addEventListener('click',closeNav);scrim.addEventListener('click',closeNav);$('authClose').addEventListener('click',closeAuth);$('accountChip').addEventListener('click',function(){if(state.user){if(confirm('Sign out of this birthday website?')){state.idToken='';state.user=null;renderAccount();}}else openAuth();});
+  document.querySelectorAll('.drawer-links button[data-view]').forEach(function(b){b.addEventListener('click',function(){var v=b.getAttribute('data-view');if((v==='admin'&&(!state.user||state.user.role!=='admin'))||(v==='developer'&&(!state.user||['developer','admin'].indexOf(state.user.role)<0))){openAuth();return;}showView(v);});});
+  function handleCredential(response){state.idToken=response.credential;apiPost('authStatus',{}).then(function(user){state.user=user;renderAccount();closeAuth();if(state.currentView==='stories')loadMyStories();}).catch(function(e){state.idToken='';state.user=null;renderAccount();$('authStatusText').textContent=e.message;});}
+  function initGoogle(){if(APP_CONFIG.googleClientId.indexOf('PASTE_')===0){$('authStatusText').textContent='Add your Google OAuth Web Client ID in APP_CONFIG.googleClientId before testing sign-in.';return;}if(window.google&&google.accounts&&google.accounts.id){google.accounts.id.initialize({client_id:APP_CONFIG.googleClientId,callback:handleCredential,auto_select:false,cancel_on_tap_outside:true});if(!$('authModal').hidden){google.accounts.id.renderButton($('googleSignInButton'),{theme:'outline',size:'large',shape:'pill',text:'signin_with',width:260});}}else setTimeout(initGoogle,300);}
+  initGoogle();
 
-  function setMenu(open) {
-    menuOpen = !!open;
-    toggle.setAttribute('aria-expanded', menuOpen ? 'true' : 'false');
-    toggle.setAttribute('aria-label', menuOpen ? 'Close navigation menu' : 'Open navigation menu');
-    panel.classList.toggle('open', menuOpen);
-    panel.setAttribute('aria-hidden', menuOpen ? 'false' : 'true');
-    backdrop.hidden = !menuOpen;
-    backdrop.classList.toggle('open', menuOpen);
-    document.body.style.overflow = menuOpen ? 'hidden' : '';
-  }
+  function loadWishes(){var box=$('publicWishes');box.innerHTML='<p class="small-muted">Loading wishes…</p>';apiGet('listWishes').then(function(data){state.wishes=data||[];box.innerHTML=state.wishes.length?state.wishes.map(function(w){return '<article class="wish-card"><small>'+escapeHtml(w.name||'A well-wisher')+'</small><p>'+escapeHtml(w.message)+'</p><small>'+escapeHtml(w.createdAt||'')+'</small></article>';}).join(''):'<p class="small-muted">No public wishes yet. Be the first to write one.</p>';}).catch(function(e){box.innerHTML='<p class="small-muted">'+escapeHtml(e.message)+'</p>';});}
+  $('wishMessage').addEventListener('input',function(){$('wishCounter').textContent=$('wishMessage').value.length+' / 1000';});
+  $('submitWishBtn').addEventListener('click',function(){if(!requireSignIn())return;var message=$('wishMessage').value.trim();if(!message){setStatus('wishStatus','Please write a wish first.',true);return;}var b=this;b.disabled=true;apiPost('submitWish',{message:message}).then(function(r){$('wishMessage').value='';$('wishCounter').textContent='0 / 1000';setStatus('wishStatus','Your wish has been published. Remaining wishes: '+r.remaining,false);loadWishes();}).catch(function(e){setStatus('wishStatus',e.message,true);}).finally(function(){b.disabled=false;});});
 
-  function activatePage(name) {
-    // Photos deliberately uses the existing Home gallery; its original IDs,
-    // marquee, captions and lightbox remain untouched.
-    if (name === 'photos') {
-      Object.keys(pages).forEach(function (key) {
-        if (pages[key]) pages[key].hidden = key !== 'home';
-      });
-      document.body.classList.add('home-active');
-      setMenu(false);
-      window.setTimeout(function () {
-        var photoSection = document.querySelector('section[aria-label="Photos"]');
-        if (photoSection) photoSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }, 60);
-    } else {
-      if (!pages[name]) return;
-      Object.keys(pages).forEach(function (key) {
-        if (pages[key]) pages[key].hidden = key !== name;
-      });
-      document.body.classList.toggle('home-active', name === 'home');
-      setMenu(false);
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
+  function mediaCard(item,type){var title=item.title||item.fileName||'Birthday memory',msg=item.shortMessage||'',long=item.longMessage||'';var media=type==='video'?'<iframe class="video-frame" loading="lazy" title="'+escapeHtml(title)+'" src="'+escapeHtml(item.url)+'" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>':'<img loading="lazy" src="'+escapeHtml(item.url)+'" alt="'+escapeHtml(title)+'">';return '<article class="media-card">'+media+'<h3>'+escapeHtml(title)+'</h3>'+(msg?'<p>'+escapeHtml(msg)+'</p>':'')+(long?'<p>'+escapeHtml(long)+'</p>':'')+'<small>'+escapeHtml(item.createdAt||'')+'</small></article>';}
+  function loadPhotos(){var box=$('backendPhotos');box.innerHTML='<p class="small-muted">Loading photos…</p>';apiGet('listPhotos').then(function(a){state.photos=a||[];box.innerHTML=state.photos.length?state.photos.map(function(x){return mediaCard(x,'photo');}).join(''):'<p class="small-muted">No approved photos are available.</p>';}).catch(function(e){box.innerHTML='<p class="small-muted">'+escapeHtml(e.message)+'</p>';});}
+  function loadVideos(){var box=$('backendVideos');box.innerHTML='<p class="small-muted">Loading videos…</p>';apiGet('listVideos').then(function(a){state.videos=a||[];box.innerHTML=state.videos.length?state.videos.map(function(x){return mediaCard(x,'video');}).join(''):'<p class="small-muted">No approved videos are available yet.</p>';}).catch(function(e){box.innerHTML='<p class="small-muted">'+escapeHtml(e.message)+'</p>';});}
 
-    links.forEach(function (link) {
-      if (link.tagName === 'BUTTON' && link.hasAttribute('data-page')) {
-        if (link.dataset.page === name) link.setAttribute('aria-current', 'page');
-        else link.removeAttribute('aria-current');
-      }
-    });
-  }
-
-  toggle.addEventListener('click', function () { setMenu(!menuOpen); });
-  backdrop.addEventListener('click', function () { setMenu(false); });
-  links.forEach(function (link) {
-    link.addEventListener('click', function () { activatePage(link.dataset.page); });
-  });
-  document.addEventListener('keydown', function (event) {
-    if (event.key === 'Escape' && menuOpen) setMenu(false);
+  $('visitorMediaType').addEventListener('change',function(){ $('visitorMediaFile').accept=this.value==='photos'?'image/jpeg,image/png,image/webp,image/gif':'video/mp4,video/webm,video/quicktime'; });
+  $('visitorMediaUploadBtn').addEventListener('click',function(){
+    if(!requireSignIn())return;
+    var type=$('visitorMediaType').value, file=$('visitorMediaFile').files[0];
+    if(!state.flags.visitorMediaUploadsEnabled){setStatus('visitorMediaStatus','Visitor uploads are currently disabled.',true);return;}
+    if(type==='photos'&&!state.flags.photosEnabled){setStatus('visitorMediaStatus','Photo submissions are currently closed.',true);return;}
+    if(type==='videos'&&!state.flags.videosEnabled){setStatus('visitorMediaStatus','Video submissions are currently closed.',true);return;}
+    if(!file){setStatus('visitorMediaStatus','Choose a file first.',true);return;}
+    if(file.size>8*1024*1024){setStatus('visitorMediaStatus','The file must be 8 MB or smaller.',true);return;}
+    var valid=type==='photos'?/^image\/(jpeg|png|webp|gif)$/.test(file.type):/^video\/(mp4|webm|quicktime)$/.test(file.type);
+    if(!valid){setStatus('visitorMediaStatus','This file type is not supported.',true);return;}
+    var btn=this;btn.disabled=true;
+    fileAsBase64(file).then(function(base64){return apiPost('uploadPublicMedia',{type:type,fileName:file.name,mimeType:file.type,title:$('visitorMediaTitle').value||file.name,shortMessage:$('visitorMediaShort').value,longMessage:$('visitorMediaLong').value,base64:base64});})
+    .then(function(r){$('visitorMediaFile').value='';$('visitorMediaTitle').value='';$('visitorMediaShort').value='';$('visitorMediaLong').value='';setStatus('visitorMediaStatus','Contribution uploaded. It is pending admin approval and will appear publicly after approval.',false);})
+    .catch(function(e){setStatus('visitorMediaStatus',e.message,true);}).finally(function(){btn.disabled=false;});
   });
 
-  // Start on the original birthday page, preserving its original experience.
-  activatePage('home');
+
+  function b64(bytes){var s='';for(var i=0;i<bytes.length;i++)s+=String.fromCharCode(bytes[i]);return btoa(s);}
+  function unb64(str){var s=atob(str),a=new Uint8Array(s.length);for(var i=0;i<s.length;i++)a[i]=s.charCodeAt(i);return a;}
+  function randomBytes(n){var a=new Uint8Array(n);crypto.getRandomValues(a);return a;}
+  function deriveKey(pass,salt){return crypto.subtle.importKey('raw',new TextEncoder().encode(pass),'PBKDF2',false,['deriveKey']).then(function(k){return crypto.subtle.deriveKey({name:'PBKDF2',salt:salt,iterations:310000,hash:'SHA-256'},k,{name:'AES-GCM',length:256},false,['encrypt','decrypt']);});}
+  function encryptBytes(key,bytes){var iv=randomBytes(12);return crypto.subtle.encrypt({name:'AES-GCM',iv:iv},key,bytes).then(function(cipher){return {iv:iv,cipher:new Uint8Array(cipher)};});}
+  function decryptBytes(key,iv,cipher){return crypto.subtle.decrypt({name:'AES-GCM',iv:iv},key,cipher);}
+  function loadMyStories(){if(!state.user)return;var box=$('myStories');box.innerHTML='<p class="small-muted">Loading your private stories…</p>';apiPost('listMyStories',{}).then(function(rows){box.innerHTML=rows.length?rows.map(function(r){return '<div class="story-row" data-story="'+escapeHtml(r.id)+'"><h4>Encrypted private story</h4><p>Saved '+escapeHtml(r.createdAt||'')+' · '+escapeHtml(r.status||'')+'</p><div class="story-actions"><button type="button" data-open-story="'+escapeHtml(r.id)+'">Unlock & read</button><button type="button" data-attachments="'+escapeHtml(r.id)+'">Attachments</button><button type="button" data-delete-story="'+escapeHtml(r.id)+'">Delete story</button></div><div class="story-content" id="story-content-'+escapeHtml(r.id)+'"></div></div>';}).join(''):'<p class="small-muted">You have not submitted any stories yet.</p>';box.querySelectorAll('[data-open-story]').forEach(function(b){b.addEventListener('click',function(){unlockStory(rows.find(function(x){return x.id===b.getAttribute('data-open-story');}));});});box.querySelectorAll('[data-delete-story]').forEach(function(b){b.addEventListener('click',function(){var id=b.getAttribute('data-delete-story');if(!confirm('Delete this story and its encrypted attachments?'))return;apiPost('deleteMyStory',{storyId:id}).then(loadMyStories).catch(function(e){alert(e.message);});});});box.querySelectorAll('[data-attachments]').forEach(function(b){b.addEventListener('click',function(){showAttachments(b.getAttribute('data-attachments'));});});}).catch(function(e){box.innerHTML='<p class="small-muted">'+escapeHtml(e.message)+'</p>';});}
+  function unlockStory(r){if(!r)return;var pass=prompt('Enter the passphrase you used when submitting this story:');if(pass===null)return;if(!pass){alert('Passphrase is required.');return;}var salt=unb64(r.salt);deriveKey(pass,salt).then(function(key){var ivs=JSON.parse(r.iv),t=decryptBytes(key,unb64(ivs.title),unb64(r.titleCiphertext)),m=decryptBytes(key,unb64(ivs.message),unb64(r.messageCiphertext));return Promise.all([t,m]);}).then(function(v){var title=new TextDecoder().decode(v[0]),message=new TextDecoder().decode(v[1]);var target=$('story-content-'+r.id);target.textContent='';var h=document.createElement('h4');h.textContent=title||'My message';var p=document.createElement('p');p.style.whiteSpace='pre-wrap';p.textContent=message;target.appendChild(h);target.appendChild(p);}).catch(function(){alert('Unable to decrypt this story. Check the passphrase.');});}
+  $('refreshStoriesBtn').addEventListener('click',function(){if(requireSignIn())loadMyStories();});
+  $('submitStoryBtn').addEventListener('click',function(){if(!requireSignIn())return;if(!window.crypto||!crypto.subtle){setStatus('storyStatus','Secure browser encryption is unavailable. Use HTTPS on GitHub Pages.',true);return;}var title=$('storyTitle').value.trim(),message=$('storyMessage').value.trim(),pass=$('storyPassphrase').value,passConfirm=$('storyPassphraseConfirm').value,files=Array.prototype.slice.call($('storyFiles').files||[]);if(!message){setStatus('storyStatus','Please write your story.',true);return;}if(pass.length<12){setStatus('storyStatus','Use an encryption passphrase of at least 12 characters.',true);return;}if(pass!==passConfirm){setStatus('storyStatus','The passphrases do not match.',true);return;}if(files.some(function(f){return f.size>4.9*1024*1024;})){setStatus('storyStatus','Each attachment must be 4.9 MB or smaller.',true);return;}var btn=this;btn.disabled=true;var salt=randomBytes(16);deriveKey(pass,salt).then(function(key){return Promise.all([encryptBytes(key,new TextEncoder().encode(title)),encryptBytes(key,new TextEncoder().encode(message))]).then(function(enc){return {key:key,salt:salt,title:enc[0],message:enc[1]};});}).then(function(e){var payload={titleCiphertext:b64(e.title.cipher),messageCiphertext:b64(e.message.cipher),iv:JSON.stringify({title:b64(e.title.iv),message:b64(e.message.iv)}),salt:b64(e.salt),cryptoVersion:'AES-GCM-PBKDF2-310000-v1'};return apiPost('createStory',payload).then(function(result){return uploadStoryFiles(result.id,files,e.key).then(function(){return result;});});}).then(function(){ $('storyTitle').value='';$('storyMessage').value='';$('storyPassphrase').value='';$('storyPassphraseConfirm').value='';$('storyFiles').value='';setStatus('storyStatus','Your encrypted story was submitted successfully.',false);loadMyStories();}).catch(function(e){setStatus('storyStatus',e.message,true);}).finally(function(){btn.disabled=false;});});
+  function fileToBytes(file){return file.arrayBuffer().then(function(b){return new Uint8Array(b);});}
+  function uploadStoryFiles(storyId,files,key){return files.reduce(function(chain,file){return chain.then(function(){return fileToBytes(file).then(function(bytes){return encryptBytes(key,bytes);}).then(function(enc){var packed=new Uint8Array(enc.iv.length+enc.cipher.length);packed.set(enc.iv,0);packed.set(enc.cipher,enc.iv.length);return apiPost('uploadEncryptedAttachment',{storyId:storyId,fileName:file.name,originalMimeType:file.type||'application/octet-stream',encryptedBase64:b64(packed)});});});},Promise.resolve());}
+  function showAttachments(storyId){var pass=prompt('Enter this story’s encryption passphrase to unlock its attachments:');if(pass===null||!pass)return;apiPost('listMyStories',{}).then(function(rows){var r=rows.find(function(x){return x.id===storyId;});if(!r)throw new Error('Story not found.');return deriveKey(pass,unb64(r.salt)).then(function(key){return apiPost('listMyAttachments',{storyId:storyId}).then(function(list){if(!list.length){alert('No attachments for this story.');return;}var names=list.map(function(x,i){return (i+1)+'. '+x.fileName;}).join('\n');var pick=prompt('Enter attachment number to download:\n'+names,'1');var item=list[Number(pick)-1];if(!item)return;return apiPost('downloadMyEncryptedAttachment',{attachmentId:item.id}).then(function(file){var packed=unb64(file.encryptedBase64),iv=packed.slice(0,12),cipher=packed.slice(12);return decryptBytes(key,iv,cipher).then(function(raw){var blob=new Blob([raw],{type:item.mimeType||'application/octet-stream'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=item.fileName;a.click();setTimeout(function(){URL.revokeObjectURL(url);},30000);});});});});}).catch(function(e){alert(e.message||'Unable to open attachment.');});}
+
+  function renderAdminRows(rows,type){var box=$('adminRecords');if(!rows||!rows.length){box.innerHTML='<p class="small-muted">No records found.</p>';return;}box.innerHTML=rows.map(function(r){var id=r.id||r.googleSub||r.key||'';var label=r.title||r.displayName||r.email||r.fileName||r.action||r.key||id;var summary={};Object.keys(r).forEach(function(k){if(k!=='_row'&&k!=='messageCiphertext'&&k!=='titleCiphertext'&&k!=='iv'&&k!=='salt')summary[k]=r[k];});var actions='';if(['Wishes','Photos','Videos','Stories'].indexOf(type)>=0&&id){actions+='<button data-status="visible" data-id="'+escapeHtml(id)+'">Show</button><button data-status="hidden" data-id="'+escapeHtml(id)+'">Hide</button>';}if(type==='Photos'||type==='Videos'){actions+='<button data-edit="'+escapeHtml(id)+'">Edit caption</button><button class="danger" data-delete-media="'+escapeHtml(id)+'">Delete</button>';}if(type==='Stories'){actions+='<button class="danger" data-admin-delete-story="'+escapeHtml(id)+'">Delete story</button>';}
+    var ciphertext=type==='Stories'?'<p class="small-muted">Encrypted story content is intentionally not displayed. This backend version has no admin decryption-key workflow.</p>':'';
+    return '<article class="record-row"><strong>'+escapeHtml(label)+'</strong><small> · '+escapeHtml(r.status||r.role||r.eventType||'')+'</small>'+ciphertext+'<pre>'+escapeHtml(JSON.stringify(summary,null,2))+'</pre><div class="record-actions">'+actions+'</div></article>';}).join('');
+    box.querySelectorAll('[data-status]').forEach(function(b){b.addEventListener('click',function(){apiPost('setStatus',{type:type.toLowerCase(),id:b.getAttribute('data-id'),status:b.getAttribute('data-status')}).then(function(){loadAdminList();}).catch(adminError);});});
+    box.querySelectorAll('[data-edit]').forEach(function(b){b.addEventListener('click',function(){var id=b.getAttribute('data-edit'),r=rows.find(function(x){return x.id===id;});var title=prompt('Title',r.title||'');if(title===null)return;var short=prompt('Short caption',r.shortMessage||'');if(short===null)return;var long=prompt('Long description',r.longMessage||'');if(long===null)return;apiPost('editMedia',{type:type.toLowerCase(),id:id,title:title,shortMessage:short,longMessage:long}).then(loadAdminList).catch(adminError);});});
+    box.querySelectorAll('[data-delete-media]').forEach(function(b){b.addEventListener('click',function(){if(!confirm('Delete this media record and move its Drive file to trash?'))return;apiPost('deleteMedia',{type:type.toLowerCase(),id:b.getAttribute('data-delete-media'),trashDriveFile:true}).then(loadAdminList).catch(adminError);});});
+    box.querySelectorAll('[data-admin-delete-story]').forEach(function(b){b.addEventListener('click',function(){if(!confirm('Delete this private story and its encrypted attachments?'))return;apiPost('adminDeleteStory',{storyId:b.getAttribute('data-admin-delete-story')}).then(loadAdminList).catch(adminError);});});
+  }
+  function adminError(e){setStatus('adminStatus',e.message,true);}
+  function loadAdminList(){if(!state.user||state.user.role!=='admin')return;var type=$('adminListType').value;$('adminRecords').innerHTML='<p class="small-muted">Loading…</p>';apiPost('adminList',{type:type}).then(function(rows){renderAdminRows(rows,type);setStatus('adminStatus','Loaded '+rows.length+' '+type+' records.',false);}).catch(adminError);}
+  $('loadAdminListBtn').addEventListener('click',loadAdminList);$('adminListType').addEventListener('change',loadAdminList);
+  function renderFlags(){var defaults=state.flags;var names=['wishesEnabled','storiesEnabled','photosEnabled','videosEnabled','visitorMediaUploadsEnabled','animatedWishesEnabled','maintenanceMode'];$('featureFlags').innerHTML=names.map(function(k){return '<label><input type="checkbox" data-flag="'+k+'" '+(defaults[k]?'checked':'')+'> '+k+'</label>';}).join('');}
+  apiGet('getPublicConfig').then(function(c){state.flags=c.flags||{};renderFlags();}).catch(function(){});
+  $('saveFlagsBtn').addEventListener('click',function(){if(!requireSignIn()||state.user.role!=='admin')return;var p={};$('featureFlags').querySelectorAll('[data-flag]').forEach(function(x){p[x.getAttribute('data-flag')]=x.checked;});apiPost('setFeatureFlags',p).then(function(r){state.flags=r.flags||p;setStatus('adminStatus','Feature settings saved.',false);}).catch(adminError);});
+  $('syncDriveBtn').addEventListener('click',function(){if(!requireSignIn())return;apiPost('syncDrive',{}).then(function(r){setStatus('adminStatus','Drive sync complete. Photos added: '+r.photos.added+', videos added: '+r.videos.added+'.',false);loadAdminList();}).catch(adminError);});
+  $('saveRoleBtn').addEventListener('click',function(){if(!requireSignIn())return;apiPost('setUserRole',{email:$('roleEmail').value.trim(),role:$('roleValue').value}).then(function(){setStatus('adminStatus','User role updated.',false);}).catch(adminError);});
+  function fileAsBase64(file){return file.arrayBuffer().then(function(buf){return b64(new Uint8Array(buf));});}
+  $('uploadMediaBtn').addEventListener('click',function(){if(!requireSignIn())return;var f=$('adminMediaFile').files[0];if(!f){setStatus('adminStatus','Choose a file first.',true);return;}if(f.size>8*1024*1024){setStatus('adminStatus','Media file must be 8 MB or smaller.',true);return;}var type=$('adminMediaType').value;if(type==='photos'&& !/^image\/(jpeg|png|webp|gif)$/.test(f.type)){setStatus('adminStatus','Unsupported photo type.',true);return;}if(type==='videos'&& !/^video\/(mp4|webm|quicktime)$/.test(f.type)){setStatus('adminStatus','Unsupported video type.',true);return;}var b=this;b.disabled=true;fileAsBase64(f).then(function(base64){return apiPost('uploadPublicMedia',{type:type,fileName:f.name,mimeType:f.type,title:$('adminMediaTitle').value||f.name,shortMessage:$('adminMediaShort').value,longMessage:$('adminMediaLong').value,base64:base64});}).then(function(r){setStatus('adminStatus','Uploaded. Status: '+r.status+'. Approve it in the '+(type==='photos'?'Photos':'Videos')+' list.',false);$('adminMediaFile').value='';}).catch(adminError).finally(function(){b.disabled=false;});});
+  $('exportBtn').addEventListener('click',function(){if(!requireSignIn())return;if(!$('exportConfirm').checked){setStatus('adminStatus','Confirm the export checkbox first.',true);return;}var b=this;b.disabled=true;apiPost('exportData',{type:$('exportType').value,confirm:true}).then(function(data){var blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='birthday-'+data.type.toLowerCase()+'-'+new Date().toISOString().slice(0,10)+'.json';a.click();setTimeout(function(){URL.revokeObjectURL(url);},30000);setStatus('adminStatus','Export prepared and downloaded.',false);}).catch(adminError).finally(function(){b.disabled=false;});});
+  function runDiagnostics(){if(!state.user)return;apiPost('developerDiagnostics',{}).then(function(d){$('diagnosticsOutput').textContent=JSON.stringify(d,null,2);}).catch(function(e){$('diagnosticsOutput').textContent=e.message;});}
+  $('runDiagnosticsBtn').addEventListener('click',runDiagnostics);
+
+  // API health is a read-only check; failure never blocks the original birthday page.
+  apiGet('health').then(function(h){$('backendHealth').textContent='Backend online · v'+h.version;$('backendHealth').className='good';}).catch(function(e){$('backendHealth').textContent='Backend connection issue: '+e.message;$('backendHealth').className='bad';});
+  // Public photo gallery refreshes using Apps Script data; original scratch/cake/music effects remain untouched.
+  $('accountChip').title='Sign in with Google';
+  renderAccount();
+  if(!window.crypto||!crypto.subtle){$('storyPassphrase').disabled=true;$('submitStoryBtn').disabled=true;}
 })();
-
 </script>
 
 </body>
