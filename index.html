@@ -10,1251 +10,2263 @@
 <link href="https://fonts.googleapis.com/css2?family=Caveat+Brush&family=Reenie+Beanie&family=Special+Elite&display=swap" rel="stylesheet">
 
 <style>
-:root{
-  --paper:#b0102a; --sheet:#fffaf7; --ink:#1d0c10; --gold:#f2c46d;
-  --crimson:#c8102e; --wine:#7a0f26; --tape:rgba(242,196,109,.85);
-  --marker:"Caveat Brush",cursive; --hand:"Reenie Beanie",cursive;
-  --type:"Special Elite",monospace; --gutter:max(18px,5vw);
+:root {
+  --paper: #b0102a;
+  --sheet: #fffaf7;
+  --ink: #1d0c10;
+  --gold: #f2c46d;
+  --crimson: #c8102e;
+  --wine: #7a0f26;
+  --tape: rgba(242,196,109,.85);
+  --marker: "Caveat Brush", cursive;
+  --hand: "Reenie Beanie", cursive;
+  --type: "Special Elite", monospace;
+  --gutter: max(18px, 5vw);
 }
-*{box-sizing:border-box}
-[hidden]{display:none!important}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--paper);color:var(--sheet);font-family:var(--type);font-size:17px;line-height:1.65;overflow-x:hidden}
-button{font:inherit}
-a{color:inherit}
-.wrap{max-width:980px;margin-inline:auto;padding-inline:var(--gutter);padding-block:0 90px;position:relative}
-:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 
-/* ---------- TOP BAR + DRAWER ---------- */
-.topbar{position:sticky;top:0;z-index:60;display:flex;align-items:center;gap:10px;
-  padding:8px var(--gutter);background:rgba(140,10,32,.94);backdrop-filter:blur(10px);
-  border-bottom:1px solid rgba(242,196,109,.3)}
-.icon-btn{background:none;border:0;color:var(--gold);font-size:26px;line-height:1;
-  cursor:pointer;padding:6px 10px;border-radius:10px;transition:background .2s}
-.icon-btn:hover{background:rgba(242,196,109,.18)}
-.brand{font-family:var(--hand);font-size:clamp(1rem,3.6vw,1.25rem);color:var(--gold);
-  text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.topbar .spacer{flex:1}
-.topbar .mini{font-family:var(--type);font-size:11px;color:var(--gold);opacity:.7}
+* { box-sizing: border-box; }
 
-.scrim{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:70;animation:fade .25s ease}
-@keyframes fade{from{opacity:0}to{opacity:1}}
-.drawer{position:fixed;top:0;left:0;bottom:0;width:min(310px,84vw);z-index:80;
-  background:linear-gradient(160deg,#3b0913,#20040a);padding:20px 22px 30px;
-  transform:translateX(-103%);transition:transform .34s cubic-bezier(.3,.9,.3,1);
-  border-right:2px solid var(--gold);display:flex;flex-direction:column;gap:2px;overflow-y:auto}
-.drawer.open{transform:none}
-.drawer-close{align-self:flex-end;background:none;border:0;color:var(--gold);font-size:30px;
-  line-height:1;cursor:pointer;padding:0 4px;margin-bottom:8px}
-.drawer a{color:var(--sheet);text-decoration:none;font-family:var(--marker);font-size:1.55rem;
-  padding:11px 4px;border-bottom:1px dashed rgba(242,196,109,.28);transition:color .18s,padding-left .18s}
-.drawer a:hover{color:var(--gold);padding-left:10px}
-.drawer .dnote{margin-top:auto;font-family:var(--hand);font-size:1.15rem;color:var(--gold);opacity:.75}
+html { scroll-behavior: smooth; }
 
-/* ---------- PAPER / SCRAPBOOK ---------- */
-.paper{position:relative;isolation:isolate}
-.paper::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--sheet);
-  box-shadow:2px 4px 0 rgba(29,12,16,.12),0 14px 28px rgba(29,12,16,.12)}
-.tape{position:absolute;width:96px;height:28px;background:var(--tape);top:-14px;left:50%;
-  margin-left:-48px;transform:rotate(-4deg);box-shadow:0 1px 3px rgba(0,0,0,.15);
-  clip-path:polygon(0 8%,4% 0,8% 10%,100% 0,96% 50%,100% 100%,6% 92%,0 100%,3% 50%);
-  z-index:3;pointer-events:none}
-.tape.r{transform:rotate(5deg)}
-.hl{background:linear-gradient(176deg,transparent 8%,var(--gold) 10% 90%,transparent 92%);
-  padding:0 .14em;color:var(--ink)}
-.paper,.note{color:var(--ink)}
-
-/* ---------- HERO ---------- */
-.hero2{min-height:calc(100svh - 60px);display:flex;flex-direction:column;align-items:center;
-  justify-content:center;justify-content:safe center;gap:12px;padding-block:32px 22px;text-align:center}
-.for{font-family:var(--hand);font-size:clamp(1.7rem,5vw,2.4rem);line-height:1.05;
-  color:var(--gold);margin:0;transform:rotate(-2.5deg);max-width:24ch}
-h1{font-family:var(--marker);font-weight:400;margin:0;line-height:1;font-size:clamp(2.2rem,9.5vw,4.8rem);text-wrap:balance}
-h1 .hk{display:inline-block;transform:rotate(-1.5deg)}
-h1.pop{animation:pop .7s cubic-bezier(.3,1.5,.5,1)}
-@keyframes pop{0%{transform:scale(.82) rotate(-3deg)}100%{transform:scale(1) rotate(0)}}
-
-.scratch{width:min(100%,760px);transform:rotate(-1.2deg);padding:22px clamp(14px,3vw,30px);margin-top:6px}
-.card-area{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);
-  gap:clamp(14px,3vw,28px);align-items:center;min-height:210px}
-.rpic{display:block;width:100%;height:auto;border:8px solid var(--sheet);
-  outline:1px solid rgba(29,12,16,.18);background:#d9d7d0}
-.wish{margin:0;padding:0;font-family:var(--marker);font-size:clamp(1rem,3.3vw,1.75rem);
-  line-height:1.14;text-align:left;overflow-wrap:anywhere;white-space:pre-line}
-#foil{position:absolute;inset:0;width:100%;height:100%;cursor:crosshair;
-  touch-action:none;transition:opacity .8s ease;border-radius:2px}
-#foil.gone{opacity:0;pointer-events:none}
-.skip{background:none;border:0;padding:0;margin-top:4px;cursor:pointer;font-family:var(--type);
-  font-size:13px;color:var(--sheet);text-decoration:underline wavy var(--gold) 1.5px;text-underline-offset:4px}
-.cue{background:none;border:0;cursor:pointer;font-family:var(--hand);font-size:2rem;color:var(--gold);padding:4px 8px}
-.cue::after{content:" ↓";display:inline-block;animation:nudge 1.2s ease-in-out infinite}
-@keyframes nudge{50%{transform:translateY(6px)}}
-
-/* ---------- LETTER ---------- */
-.letter{max-width:700px;margin:60px auto 0;padding:40px clamp(20px,5vw,48px) 36px;
-  transform:rotate(.8deg);color:var(--ink)}
-.letter.paper::before{background:repeating-linear-gradient(transparent 0 33px,rgba(200,16,46,.18) 33px 34px) 0 40px/100% 100%,var(--sheet)}
-.letter p{margin:0 0 1.1em;line-height:34px;overflow-wrap:anywhere}
-.letter .sign{font-family:var(--marker);font-size:2.2rem;line-height:1.1;margin:8px 0 0;
-  color:var(--crimson);transform:rotate(-3deg);display:inline-block}
-
-/* ---------- CAKE ---------- */
-.cake-section{margin-top:64px;text-align:center}
-.cake-title{font-family:var(--marker);font-weight:400;font-size:clamp(1.9rem,6vw,2.8rem);
-  color:var(--sheet);margin:0 0 6px;transform:rotate(-1deg)}
-.cake-hint{font-family:var(--hand);font-size:1.45rem;color:var(--gold);margin:0 0 10px}
-.cake{position:relative;width:320px;height:250px;margin:26px auto 0;user-select:none}
-.cake-plate{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:300px;height:20px;
-  background:radial-gradient(ellipse at 50% 40%,#fff 0%,#e8e0d6 60%,#b8a89a 100%);
-  border-radius:50%;box-shadow:0 6px 14px rgba(29,12,16,.25)}
-.cake-tier{position:absolute;left:50%;transform:translateX(-50%);
-  background:linear-gradient(to bottom,#fff5e0 0%,#f5d5a0 72%,#d4a960 100%);
-  border-radius:6px;box-shadow:inset 0 -8px 0 rgba(122,15,38,.1),0 2px 8px rgba(29,12,16,.2)}
-.cake-tier::before{content:"";position:absolute;top:0;left:0;right:0;height:22px;
-  background:radial-gradient(ellipse at 50% 100%,var(--crimson) 0%,var(--wine) 100%);
-  border-radius:6px 6px 50% 50%/6px 6px 24px 24px}
-.cake-tier-1{bottom:16px;width:260px;height:80px}
-.cake-tier-2{bottom:94px;width:180px;height:70px}
-.candles{position:absolute;bottom:162px;left:50%;transform:translateX(-50%);display:flex;gap:22px;z-index:5}
-.candle{position:relative;width:16px;height:64px;background:none;border:0;padding:0;cursor:pointer}
-.candle-stick{position:absolute;bottom:0;left:0;width:100%;height:44px;
-  background:repeating-linear-gradient(45deg,var(--gold) 0 5px,var(--crimson) 5px 10px);
-  border-radius:3px 3px 1px 1px}
-.candle::after{content:"";position:absolute;bottom:44px;left:50%;width:2px;height:6px;
-  margin-left:-1px;background:#2a2a2a;border-radius:1px}
-.flame{position:absolute;bottom:48px;left:50%;width:16px;height:26px;margin-left:-8px;
-  background:radial-gradient(ellipse at 50% 95%,#fff 0%,#ffeeb0 20%,var(--gold) 45%,#ff7b1c 75%,var(--crimson) 100%);
-  border-radius:50% 50% 30% 30%/60% 60% 40% 40%;
-  box-shadow:0 0 18px rgba(255,180,80,.9),0 0 36px rgba(255,107,0,.45),0 0 60px rgba(242,196,109,.3);
-  animation:flicker .4s ease-in-out infinite alternate;transform-origin:50% 100%;
-  transition:opacity .35s,transform .35s,box-shadow .35s}
-@keyframes flicker{0%{transform:rotate(-4deg) scale(1,1)}50%{transform:rotate(3deg) scale(.96,1.05)}100%{transform:rotate(-2deg) scale(1.04,.97)}}
-.candle.blown .flame{opacity:0;transform:scale(.2);animation:none;box-shadow:none}
-.candle.blown::before{content:"";position:absolute;bottom:58px;left:50%;width:10px;height:20px;
-  margin-left:-5px;background:rgba(200,200,200,.6);border-radius:50%;
-  animation:smoke 1.8s ease-out forwards;pointer-events:none}
-@keyframes smoke{0%{opacity:.8;transform:translateY(0) scale(.6)}100%{opacity:0;transform:translate(15px,-40px) scale(1.6)}}
-.cake-wish{font-family:var(--marker);font-size:clamp(1.5rem,5vw,2.2rem);color:var(--gold);
-  text-align:center;margin:26px auto 0;transform:rotate(-2deg);
-  animation:wishPop .8s cubic-bezier(.2,1.4,.4,1) both}
-@keyframes wishPop{0%{opacity:0;transform:scale(.5) rotate(-10deg)}100%{opacity:1;transform:scale(1) rotate(-2deg)}}
-
-/* ---------- VIEW HEADERS ---------- */
-.page-head{text-align:center;padding-top:34px}
-.page-title{font-family:var(--marker);font-weight:400;font-size:clamp(2rem,7vw,3.2rem);
-  margin:0;line-height:1;transform:rotate(-1deg)}
-.page-sub{font-family:var(--hand);font-size:1.4rem;color:var(--gold);margin:6px 0 26px}
-
-/* ---------- FORMS ---------- */
-.field{display:block;margin-bottom:14px}
-.field span{display:block;font-family:var(--type);font-size:12px;letter-spacing:.06em;
-  text-transform:uppercase;color:var(--gold);margin-bottom:5px}
-.field input,.field textarea,.field select{width:100%;padding:11px 13px;border-radius:10px;
-  border:1px solid rgba(242,196,109,.45);background:rgba(255,250,247,.97);color:var(--ink);
-  font-family:var(--type);font-size:15px;line-height:1.5}
-.field textarea{min-height:120px;resize:vertical}
-.field input:focus,.field textarea:focus{outline:2px solid var(--gold);outline-offset:1px}
-.btn{border:0;cursor:pointer;font-family:var(--marker);font-size:1.35rem;padding:10px 24px 8px;
-  background:var(--gold);color:var(--ink);border-radius:4px;box-shadow:4px 5px 0 rgba(29,12,16,.55);
-  transition:transform .15s,box-shadow .15s}
-.btn:active{transform:translate(2px,3px);box-shadow:2px 2px 0 rgba(29,12,16,.55)}
-.btn.ghost{background:transparent;color:var(--gold);border:1px solid var(--gold);box-shadow:none}
-.btn.small{font-size:1rem;padding:6px 14px 4px;box-shadow:2px 3px 0 rgba(29,12,16,.45)}
-.btn.danger{background:var(--crimson);color:#fff}
-.status{font-family:var(--type);font-size:13px;margin-top:10px;color:var(--gold);min-height:20px}
-.status.err{color:#ffd0d8}
-
-/* ---------- CARDS / GRIDS ---------- */
-.panel{background:rgba(255,250,247,.97);color:var(--ink);border-radius:14px;
-  padding:22px clamp(16px,3vw,26px);box-shadow:0 14px 30px rgba(0,0,0,.28)}
-.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(190px,1fr))}
-.ph{background:var(--sheet);padding:10px 10px 12px;margin:0;color:var(--ink);
-  box-shadow:0 10px 22px rgba(29,12,16,.28);border-radius:3px;transform:rotate(-.6deg)}
-.ph:nth-child(3n){transform:rotate(.7deg)}
-.ph img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;background:#d9d7d0;cursor:zoom-in}
-.ph figcaption{font-family:var(--hand);font-size:1.2rem;line-height:1.1;margin-top:8px;text-align:center;overflow-wrap:anywhere}
-.vcard{background:#160409;border:1px solid rgba(242,196,109,.35);border-radius:12px;overflow:hidden}
-.vcard iframe{display:block;width:100%;aspect-ratio:16/9;border:0;background:#000}
-.vcard p{margin:0;padding:9px 12px;font-family:var(--hand);font-size:1.15rem;color:var(--gold);overflow-wrap:anywhere}
-.muted{color:#6b5a5e;font-family:var(--type);font-size:14px;text-align:center;padding:26px 0}
-
-.wish-card{background:var(--sheet);color:var(--ink);border-radius:12px;padding:18px 18px 16px;
-  box-shadow:0 10px 24px rgba(29,12,16,.28);position:relative;border-left:6px solid var(--gold)}
-.wish-card .who{font-family:var(--marker);font-size:1.35rem;color:var(--crimson);margin:0 0 6px}
-.wish-card .txt{font-family:var(--hand);font-size:1.35rem;line-height:1.2;margin:0;white-space:pre-line;overflow-wrap:anywhere}
-.wish-card .when{font-family:var(--type);font-size:11px;color:#8b7a7e;margin-top:10px}
-
-/* ---------- ADMIN ---------- */
-.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
-.tab{border:1px solid var(--gold);background:transparent;color:var(--gold);border-radius:30px;
-  padding:7px 16px;cursor:pointer;font-family:var(--type);font-size:13px;transition:background .18s,color .18s}
-.tab.active{background:var(--gold);color:var(--ink)}
-.arow{display:flex;gap:12px;align-items:flex-start;padding:12px;border-radius:10px;
-  background:#fff;border:1px solid #ecdfe2;margin-bottom:10px}
-.arow img.thumb{width:70px;height:70px;object-fit:cover;border-radius:8px;flex:0 0 auto;background:#ddd}
-.arow .body{flex:1;min-width:0}
-.arow .body strong{font-family:var(--marker);font-size:1.15rem;color:var(--crimson);display:block}
-.arow .body p{margin:2px 0 0;font-family:var(--type);font-size:13.5px;line-height:1.45;
-  overflow-wrap:anywhere;white-space:pre-line;max-height:110px;overflow:auto}
-.arow .actions{display:flex;flex-direction:column;gap:6px;flex:0 0 auto}
-.pill{display:inline-block;font-family:var(--type);font-size:10px;letter-spacing:.06em;
-  text-transform:uppercase;padding:2px 8px;border-radius:20px;background:#eee;color:#555}
-.pill.visible{background:#d9f0d9;color:#1e6b1e}
-.pill.hidden{background:#f3d6db;color:#8a1c2f}
-.arow input[type=checkbox]{width:20px;height:20px;accent-color:var(--crimson);margin-top:4px}
-.bulkbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px;
-  padding:10px 12px;background:#fff6e2;border-radius:10px;border:1px dashed var(--gold)}
-.bulkbar span{font-family:var(--type);font-size:12px;color:#7a5c1e}
-.vtable{width:100%;border-collapse:collapse;font-family:var(--type);font-size:12px}
-.vtable th,.vtable td{text-align:left;padding:6px 8px;border-bottom:1px solid #eee;overflow-wrap:anywhere}
-.vtable th{background:#fff3d6;font-size:11px;text-transform:uppercase;letter-spacing:.05em}
-
-/* ---------- MODAL ---------- */
-.modal{position:fixed;inset:0;background:rgba(10,4,6,.94);z-index:100;display:flex;
-  align-items:center;justify-content:center;padding:20px}
-.modal img{max-width:min(92vw,900px);max-height:84vh;border:6px solid var(--sheet);
-  box-shadow:0 20px 60px rgba(0,0,0,.6)}
-.modal .close{position:absolute;top:16px;right:18px;width:44px;height:44px;border-radius:50%;
-  background:rgba(242,196,109,.15);border:1px solid var(--gold);color:var(--gold);
-  font-size:24px;cursor:pointer}
-
-@media(max-width:560px){
-  body{font-size:16px}
-  .hero2{gap:10px;padding-block:26px 20px}
-  .scratch{padding:18px 14px}
-  .card-area{grid-template-columns:1fr}
-  .cake{transform:scale(.88);transform-origin:center top;margin-bottom:-26px}
+body {
+  margin: 0;
+  background-color: var(--paper);
+  color: var(--sheet);
+  font-family: var(--type);
+  font-size: 17px;
+  line-height: 1.65;
+  overflow-x: hidden;
 }
-@media(prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  *{animation-duration:.001ms!important;transition-duration:.001ms!important}
+
+button { font: inherit; }
+
+.wrap {
+  max-width: 980px;
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+  padding-block: 0 90px;
+  overflow-x: clip;
+  position: relative;
 }
+
+:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+}
+
+.paper { position: relative; isolation: isolate; }
+.paper::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--sheet);
+  filter: url(#rough);
+  box-shadow: 2px 4px 0 rgba(29,12,16,.12), 0 14px 28px rgba(29,12,16,.12);
+}
+
+.tape {
+  position: absolute;
+  width: 96px; height: 28px;
+  background: var(--tape);
+  top: -14px; left: 50%;
+  margin-left: -48px;
+  transform: rotate(-4deg);
+  box-shadow: 0 1px 3px rgba(0,0,0,.15);
+  clip-path: polygon(0 8%,4% 0,8% 10%,100% 0,96% 50%,100% 100%,6% 92%,0 100%,3% 50%);
+  z-index: 3;
+  pointer-events: none;
+}
+.tape.r { transform: rotate(5deg); }
+
+.hl {
+  background: linear-gradient(176deg,transparent 8%,var(--gold) 10% 90%,transparent 92%);
+  padding: 0 .14em;
+  color: var(--ink);
+}
+
+.paper, .note { color: var(--ink); }
+
+/* HERO */
+.hero2 {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  justify-content: safe center;
+  gap: 12px;
+  padding-block: 32px 22px;
+  text-align: center;
+}
+.for {
+  font-family: var(--hand);
+  font-size: clamp(1.9rem,5.4vw,2.6rem);
+  line-height: 1.05;
+  color: var(--gold);
+  margin: 0;
+  transform: rotate(-2.5deg);
+  max-width: 22ch;
+}
+h1 {
+  font-family: var(--marker);
+  font-weight: 400;
+  margin: 0;
+  line-height: 1;
+  font-size: clamp(2.4rem,10.5vw,5.4rem);
+  text-wrap: balance;
+}
+h1 .hk { display: inline-block; transform: rotate(-1.5deg); }
+h1.pop { animation: pop .7s cubic-bezier(.3,1.5,.5,1); }
+@keyframes pop {
+  0% { transform: scale(.82) rotate(-3deg); }
+  100% { transform: scale(1) rotate(0); }
+}
+
+/* SCRATCH CARD */
+.scratch {
+  width: min(100%,760px);
+  transform: rotate(-1.2deg);
+  padding: 22px clamp(14px,3vw,30px);
+  margin-top: 6px;
+}
+.card-area {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0,1fr) minmax(0,1fr);
+  gap: clamp(14px,3vw,28px);
+  align-items: center;
+  min-height: 220px;
+}
+.rpic {
+  display: block;
+  width: 100%; height: auto;
+  border: 8px solid var(--sheet);
+  outline: 1px solid rgba(29,12,16,.18);
+  background: #d9d7d0;
+}
+.wish {
+  margin: 0; padding: 0;
+  font-family: var(--marker);
+  font-size: clamp(1.05rem,3.6vw,1.9rem);
+  line-height: 1.12;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+#foil {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  cursor: crosshair;
+  touch-action: none;
+  transition: opacity .8s ease;
+  border-radius: 2px;
+}
+#foil.gone { opacity: 0; pointer-events: none; }
+
+.skip {
+  background: none; border: 0; padding: 0;
+  margin-top: 4px; cursor: pointer;
+  font-family: var(--type); font-size: 13px;
+  color: var(--sheet);
+  text-decoration: underline wavy var(--gold) 1.5px;
+  text-underline-offset: 4px;
+}
+.skip[hidden], .cue[hidden] { display: none; }
+.cue {
+  background: none; border: 0; cursor: pointer;
+  font-family: var(--hand); font-size: 2rem;
+  color: var(--gold); padding: 4px 8px;
+}
+.cue::after {
+  content: " ↓"; display: inline-block;
+  animation: nudge 1.2s ease-in-out infinite;
+}
+@keyframes nudge { 50% { transform: translateY(6px); } }
+
+/* PHOTO MARQUEE */
+.wall-title {
+  font-family: var(--marker);
+  font-weight: 400;
+  font-size: clamp(2.2rem,7vw,3.6rem);
+  margin: 56px 0 4px;
+  transform: rotate(1deg);
+  line-height: 1;
+}
+.wall-hint {
+  font-family: var(--hand);
+  font-size: 1.7rem;
+  color: var(--gold);
+  margin: 0 0 4px;
+}
+.photo-count {
+  font-family: var(--type);
+  font-size: 13px;
+  color: var(--gold);
+  opacity: .78;
+  margin: 0 0 22px;
+  letter-spacing: .04em;
+}
+
+.marquee {
+  position: relative;
+  overflow: hidden;
+  padding-block: 24px;
+  mask-image: linear-gradient(to right, transparent 0, #000 7%, #000 93%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 7%, #000 93%, transparent 100%);
+}
+.marquee + .marquee { margin-top: 4px; }
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: scroll-left 70s linear infinite;
+  will-change: transform;
+}
+.marquee-track.reverse {
+  animation-direction: reverse;
+  animation-duration: 82s;
+}
+@keyframes scroll-left {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+@media (hover: hover) {
+  .marquee:hover .marquee-track { animation-play-state: paused; }
+}
+
+.marquee-item {
+  flex: 0 0 auto;
+  width: clamp(140px,22vw,200px);
+  margin-right: 22px;
+  background: var(--sheet);
+  padding: 10px 10px 12px;
+  box-shadow: 2px 4px 0 rgba(29,12,16,.1),
+              0 12px 26px rgba(29,12,16,.2);
+  cursor: pointer;
+  transform: rotate(var(--rot, 0deg));
+  transition: transform .35s cubic-bezier(.2,.9,.3,1), box-shadow .35s ease;
+  transform-origin: center bottom;
+  user-select: none;
+  -webkit-user-select: none;
+  color: var(--ink);
+}
+.marquee-item:hover,
+.marquee-item:focus-visible {
+  transform: rotate(0deg) scale(1.06) translateY(-4px);
+  box-shadow: 4px 8px 0 rgba(29,12,16,.1),
+              0 22px 38px rgba(29,12,16,.3);
+  z-index: 5;
+  position: relative;
+  outline: none;
+}
+.marquee-item img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4/5;
+  object-fit: cover;
+  background: #d9d7d0;
+}
+.marquee-item figcaption {
+  font-family: var(--hand);
+  font-size: clamp(1.1rem,2.4vw,1.35rem);
+  line-height: 1;
+  margin-top: 9px;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+/* STICKY NOTES */
+.notes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(210px,1fr));
+  gap: 30px 26px;
+  margin-top: 48px;
+}
+.note {
+  padding: 26px 20px 22px;
+  font-family: var(--hand);
+  font-size: clamp(1.5rem,3.6vw,2rem);
+  line-height: 1.05;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  box-shadow: 2px 5px 0 rgba(29,12,16,.1),
+              0 14px 22px rgba(29,12,16,.14);
+  position: relative;
+}
+.note:nth-child(1) { background: var(--gold);  transform: rotate(-2.4deg); }
+.note:nth-child(2) { background: #f5b5bf; transform: rotate(1.8deg) translateY(10px); }
+.note:nth-child(3) { background: #f0d9cf; transform: rotate(-1deg) translateY(-4px); }
+.note .tape {
+  width: 70px; height: 22px;
+  margin-left: -35px; top: -12px;
+  background: rgba(255,255,255,.55);
+}
+
+/* LETTER */
+.letter {
+  max-width: 700px;
+  margin: 72px auto 0;
+  padding: 40px clamp(20px,5vw,48px) 36px;
+  transform: rotate(.8deg);
+  color: var(--ink);
+}
+.letter.paper::before {
+  background:
+    repeating-linear-gradient(
+      transparent 0 33px,
+      rgba(200,16,46,.2) 33px 34px
+    ) 0 40px / 100% 100%,
+    var(--sheet);
+}
+.letter p {
+  margin: 0 0 1.1em;
+  line-height: 34px;
+  overflow-wrap: anywhere;
+}
+.letter .sign {
+  font-family: var(--marker);
+  font-size: 2.3rem;
+  line-height: 1.1;
+  margin: 8px 0 0;
+  color: var(--crimson);
+  transform: rotate(-3deg);
+  display: inline-block;
+}
+
+.again {
+  margin: 56px auto 0;
+  display: block;
+  background: var(--gold); color: var(--ink);
+  border: 0; cursor: pointer;
+  font-family: var(--marker);
+  font-size: 1.6rem;
+  padding: 12px 26px 10px;
+  transform: rotate(-1.5deg);
+  box-shadow: 4px 5px 0 var(--ink);
+}
+
+/* MUSIC */
+.music-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 8px 0;
+}
+.music-btn {
+  border: 1px solid var(--gold);
+  border-radius: 30px;
+  padding: 9px 18px;
+  background: var(--gold);
+  color: var(--ink);
+  cursor: pointer;
+  font-family: var(--type);
+  font-size: 13px;
+  transition: background .2s ease, transform .15s ease;
+}
+.music-btn:hover { background: #ffe0a0; }
+.music-btn:active { transform: scale(.97); }
+.music-status {
+  font-size: 12px;
+  color: var(--gold);
+  margin: 0;
+}
+
+/* SCRATCH HINT */
+.scratch-hint {
+  font-family: var(--hand);
+  font-size: 1.35rem;
+  color: var(--gold);
+  opacity: .82;
+  margin: 4px 0 0;
+  transform: rotate(-1deg);
+  animation: hintIn .9s ease both;
+}
+.scratch-hint[hidden] { display: none; }
+@keyframes hintIn {
+  from { opacity: 0; transform: translateY(6px) rotate(-1deg); }
+  to   { opacity: .82; transform: translateY(0) rotate(-1deg); }
+}
+
+/* SCRATCH MESSAGES */
+#floatLayer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 40;
+}
+.scratch-msg {
+  position: fixed;
+  z-index: 41;
+  pointer-events: none;
+  max-width: 280px;
+  padding: 12px 16px 13px;
+  background: var(--gold);
+  color: var(--ink);
+  font-family: var(--marker);
+  font-size: 1.22rem;
+  line-height: 1.12;
+  border-radius: 16px 16px 16px 4px;
+  box-shadow: 2px 6px 0 rgba(29,12,16,.22),
+              0 14px 26px rgba(29,12,16,.32);
+  transform-origin: 0 100%;
+  overflow-wrap: anywhere;
+  animation: msgPop 3.4s cubic-bezier(.2,.9,.3,1) forwards;
+}
+.scratch-msg::after {
+  content: "";
+  position: absolute;
+  left: 14px; bottom: -7px;
+  width: 16px; height: 16px;
+  background: var(--gold);
+  clip-path: polygon(0 0, 100% 0, 0 100%);
+}
+@keyframes msgPop {
+  0%   { opacity: 0; transform: translate(-4px, 12px) scale(.55) rotate(-5deg); }
+  12%  { opacity: 1; transform: translate(0, 0) scale(1.06) rotate(2deg); }
+  22%  { transform: translate(0, -3px) scale(1) rotate(-1deg); }
+  72%  { opacity: 1; transform: translate(0, -16px) scale(1) rotate(1deg); }
+  100% { opacity: 0; transform: translate(0, -44px) scale(.94) rotate(-2deg); }
+}
+
+/* BIRTHDAY CAKE */
+.cake-section {
+  margin-top: 72px;
+  text-align: center;
+  position: relative;
+}
+.cake-title {
+  font-family: var(--marker);
+  font-weight: 400;
+  font-size: clamp(2rem,6vw,3rem);
+  color: var(--sheet);
+  margin: 0 0 6px;
+  transform: rotate(-1deg);
+}
+.cake-hint {
+  font-family: var(--hand);
+  font-size: 1.5rem;
+  color: var(--gold);
+  margin: 0 0 10px;
+}
+.cake {
+  position: relative;
+  width: 320px;
+  height: 250px;
+  margin: 30px auto 0;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.cake-plate {
+  position: absolute;
+  bottom: 0; left: 50%;
+  transform: translateX(-50%);
+  width: 300px; height: 20px;
+  background: radial-gradient(ellipse at 50% 40%, #fff 0%, #e8e0d6 60%, #b8a89a 100%);
+  border-radius: 50%;
+  box-shadow: 0 6px 14px rgba(29,12,16,.25);
+}
+.cake-tier {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  background: linear-gradient(to bottom, #fff5e0 0%, #f5d5a0 72%, #d4a960 100%);
+  border-radius: 6px;
+  box-shadow: inset 0 -8px 0 rgba(122,15,38,.1),
+              0 2px 8px rgba(29,12,16,.2);
+}
+.cake-tier::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 22px;
+  background: radial-gradient(ellipse at 50% 100%, var(--crimson) 0%, var(--wine) 100%);
+  border-radius: 6px 6px 50% 50% / 6px 6px 24px 24px;
+  box-shadow: inset 0 -4px 0 rgba(0,0,0,.1);
+}
+.cake-tier::after {
+  content: "";
+  position: absolute;
+  top: 14px; left: 6%; right: 6%;
+  height: 22px;
+  background: var(--crimson);
+  clip-path: polygon(
+    0 0, 100% 0, 100% 45%,
+    93% 100%, 86% 45%, 79% 100%, 72% 45%, 65% 100%,
+    58% 45%, 51% 100%, 44% 45%, 37% 100%, 30% 45%,
+    23% 100%, 16% 45%, 9% 100%, 2% 45%, 0 45%
+  );
+}
+.cake-tier-1 {
+  bottom: 16px;
+  width: 260px;
+  height: 80px;
+}
+.cake-tier-2 {
+  bottom: 94px;
+  width: 180px;
+  height: 70px;
+}
+.candles {
+  position: absolute;
+  bottom: 162px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 22px;
+  z-index: 5;
+}
+.candle {
+  position: relative;
+  width: 16px;
+  height: 64px;
+  background: none; border: 0; padding: 0;
+  cursor: pointer;
+  outline: none;
+}
+.candle-stick {
+  position: absolute;
+  bottom: 0; left: 0;
+  width: 100%;
+  height: 44px;
+  background: repeating-linear-gradient(
+    45deg,
+    var(--gold) 0 5px,
+    var(--crimson) 5px 10px
+  );
+  border-radius: 3px 3px 1px 1px;
+  box-shadow: inset -2px 0 0 rgba(0,0,0,.15),
+              inset 2px 0 0 rgba(255,255,255,.15);
+}
+.candle::after {
+  content: "";
+  position: absolute;
+  bottom: 44px; left: 50%;
+  width: 2px; height: 6px;
+  margin-left: -1px;
+  background: #2a2a2a;
+  border-radius: 1px;
+}
+.flame {
+  position: absolute;
+  bottom: 48px;
+  left: 50%;
+  width: 16px; height: 26px;
+  margin-left: -8px;
+  background: radial-gradient(ellipse at 50% 95%,
+    #fff 0%, #ffeeb0 20%, var(--gold) 45%, #ff7b1c 75%, var(--crimson) 100%);
+  border-radius: 50% 50% 30% 30% / 60% 60% 40% 40%;
+  box-shadow: 0 0 18px rgba(255,180,80,.9),
+              0 0 36px rgba(255,107,0,.45),
+              0 0 60px rgba(242,196,109,.3);
+  animation: flicker .4s ease-in-out infinite alternate;
+  transform-origin: 50% 100%;
+  transition: opacity .35s ease, transform .35s ease, box-shadow .35s ease;
+}
+@keyframes flicker {
+  0%   { transform: rotate(-4deg) scale(1, 1); }
+  50%  { transform: rotate(3deg) scale(.96, 1.05); }
+  100% { transform: rotate(-2deg) scale(1.04, .97); }
+}
+.candle.blown .flame {
+  opacity: 0;
+  transform: scale(.2);
+  animation: none;
+  box-shadow: none;
+}
+.candle.blown::before {
+  content: "";
+  position: absolute;
+  bottom: 58px; left: 50%;
+  width: 10px; height: 20px;
+  margin-left: -5px;
+  background: rgba(200,200,200,.6);
+  border-radius: 50%;
+  animation: smoke 1.8s ease-out forwards;
+  pointer-events: none;
+}
+@keyframes smoke {
+  0%   { opacity: .8; transform: translateY(0) scale(.6); }
+  100% { opacity: 0;  transform: translate(15px, -40px) scale(1.6); }
+}
+.candle:focus-visible .flame {
+  box-shadow: 0 0 0 3px var(--gold),
+              0 0 18px rgba(255,180,80,.9),
+              0 0 36px rgba(255,107,0,.45);
+}
+.cake-wish {
+  font-family: var(--marker);
+  font-size: clamp(1.6rem,5vw,2.4rem);
+  color: var(--gold);
+  text-align: center;
+  margin: 26px auto 0;
+  transform: rotate(-2deg);
+  animation: wishPop .8s cubic-bezier(.2,1.4,.4,1) both;
+}
+.cake-wish[hidden] { display: none; }
+@keyframes wishPop {
+  0%   { opacity: 0; transform: scale(.5) rotate(-10deg); }
+  100% { opacity: 1; transform: scale(1) rotate(-2deg); }
+}
+
+/* LIGHTBOX */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 4, 6, 0.94);
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  animation: lbFade .28s ease;
+}
+.lightbox[hidden] { display: none; }
+@keyframes lbFade {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+.lb-figure {
+  max-width: min(92vw, 900px);
+  max-height: 88vh;
+  margin: 0;
+  text-align: center;
+  animation: lbZoom .35s cubic-bezier(.2,.9,.3,1);
+}
+@keyframes lbZoom {
+  from { transform: scale(.85); opacity: 0; }
+  to   { transform: scale(1); opacity: 1; }
+}
+.lb-figure img {
+  max-width: 100%;
+  max-height: 74vh;
+  border: 6px solid var(--sheet);
+  box-shadow: 0 20px 60px rgba(0,0,0,.6);
+  border-radius: 2px;
+  display: block;
+  margin: 0 auto;
+}
+.lb-figure figcaption {
+  color: var(--gold);
+  font-family: var(--hand);
+  font-size: 1.5rem;
+  margin-top: 14px;
+}
+.lb-close, .lb-prev, .lb-next {
+  position: absolute;
+  background: rgba(242,196,109,.14);
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  cursor: pointer;
+  border-radius: 50%;
+  width: 46px; height: 46px;
+  font-size: 24px;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background .2s ease, transform .15s ease;
+  z-index: 2;
+}
+.lb-close:hover, .lb-prev:hover, .lb-next:hover {
+  background: var(--gold);
+  color: var(--ink);
+}
+.lb-close:active, .lb-prev:active, .lb-next:active { transform: scale(.92); }
+.lb-close { top: 18px; right: 18px; }
+.lb-prev  { left: 18px; top: 50%; margin-top: -23px; }
+.lb-next  { right: 18px; top: 50%; margin-top: -23px; }
+
+#bits {
+  position: fixed;
+  inset: 0;
+  width: 100%; height: 100%;
+  pointer-events: none;
+  z-index: 30;
+}
+
+/* SCROLL REVEAL */
+.reveal {
+  opacity: 0;
+  translate: 0 18px;
+  transition: opacity .7s ease, translate .7s cubic-bezier(.2,.7,.3,1);
+}
+.reveal.is-in { opacity: 1; translate: 0 0; }
+
+@media (max-width:560px) {
+  body { font-size: 16px; }
+  .letter { margin-top: 55px; }
+  .hero2 { gap: 10px; padding-block: 26px 20px; }
+  .scratch { padding: 18px 14px; }
+  .scratch-msg { font-size: 1.1rem; max-width: 220px; }
+  .lb-prev, .lb-next { width: 40px; height: 40px; font-size: 20px; }
+  .lb-close { width: 40px; height: 40px; font-size: 20px; }
+}
+
+@media (max-width: 380px) {
+  .cake { transform: scale(.85); transform-origin: center top; margin-bottom: -30px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  #foil { transition: none; }
+  h1.pop, .cue::after, .scratch-hint,
+  .flame, .candle.blown::before, .cake-wish,
+  .lb-figure, .lightbox { animation: none; }
+  .reveal { opacity: 1; translate: none; transition: none; }
+  .music-btn { transition: none; }
+  .scratch-msg { animation-duration: 4.5s; }
+  .marquee-track { animation-duration: 200s; }
+}
+
+
+/* ============================================================
+   PLATFORM NAVIGATION + NEW SECTION SHELLS
+   Added without changing the existing birthday feature styles.
+============================================================ */
+body { padding-top: 0; }
+
+.birthday-menu-toggle {
+  position: fixed; top: 16px; left: 16px; z-index: 120;
+  width: 48px; height: 48px; border: 1px solid rgba(242,196,109,.75);
+  border-radius: 14px; color: var(--gold); background: rgba(29,12,16,.94);
+  box-shadow: 0 8px 24px rgba(0,0,0,.24); cursor: pointer;
+  display: grid; place-items: center; padding: 10px;
+}
+.birthday-menu-toggle:hover { background: #35101a; }
+.birthday-menu-toggle span,
+.birthday-menu-toggle::before,
+.birthday-menu-toggle::after {
+  content: ""; display: block; width: 22px; height: 2px;
+  border-radius: 2px; background: currentColor; transition: transform .2s ease, opacity .2s ease;
+}
+.birthday-menu-toggle span { margin: 4px 0; }
+.birthday-menu-toggle[aria-expanded="true"] span { opacity: 0; }
+.birthday-menu-toggle[aria-expanded="true"]::before { transform: translateY(6px) rotate(45deg); }
+.birthday-menu-toggle[aria-expanded="true"]::after { transform: translateY(-6px) rotate(-45deg); }
+
+.birthday-menu-backdrop {
+  position: fixed; inset: 0; z-index: 121; background: rgba(12,5,8,.62);
+  opacity: 0; visibility: hidden; transition: opacity .22s ease, visibility .22s ease;
+}
+.birthday-menu-backdrop.open { opacity: 1; visibility: visible; }
+.birthday-menu-panel {
+  position: fixed; z-index: 122; inset: 0 auto 0 0; width: min(330px, 88vw);
+  padding: 86px 22px 28px; overflow-y: auto; color: var(--ink);
+  background: var(--sheet); box-shadow: 18px 0 50px rgba(0,0,0,.28);
+  transform: translateX(-105%); transition: transform .24s ease;
+}
+.birthday-menu-panel.open { transform: translateX(0); }
+.birthday-menu-brand { margin: 0 0 22px; font-family: var(--marker); font-size: 1.65rem; line-height: 1.15; }
+.birthday-menu-brand small { display: block; margin-top: 5px; font-family: var(--type); font-size: .68rem; opacity: .7; }
+.birthday-menu-links { display: grid; gap: 8px; }
+.birthday-menu-link {
+  display: flex; align-items: center; gap: 12px; width: 100%; padding: 12px 13px;
+  border: 1px solid rgba(122,15,38,.14); border-radius: 12px; background: transparent;
+  color: var(--ink); text-align: left; cursor: pointer; font: inherit; font-size: .92rem;
+}
+.birthday-menu-link:hover, .birthday-menu-link[aria-current="page"] { background: #f7e8d9; border-color: rgba(122,15,38,.3); }
+.birthday-menu-link .menu-symbol { width: 25px; text-align: center; font-size: 1.1rem; }
+.birthday-menu-link small { margin-left: auto; color: #7a0f26; font-size: .65rem; }
+.birthday-menu-foot { margin-top: 24px; padding-top: 14px; border-top: 1px solid rgba(29,12,16,.12); font-size: .72rem; opacity: .72; }
+
+.site-page[hidden] { display: none !important; }
+.platform-page {
+  width: min(980px, calc(100% - 36px)); min-height: 65vh; margin: 88px auto 70px;
+  padding: clamp(22px, 5vw, 46px); border-radius: 5px; color: var(--ink);
+  background: var(--sheet); box-shadow: 2px 4px 0 rgba(29,12,16,.12), 0 14px 28px rgba(29,12,16,.12);
+  position: relative; isolation: isolate;
+}
+.platform-page::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; opacity: .15;
+  background-image: radial-gradient(#7a0f26 .55px, transparent .55px); background-size: 7px 7px;
+  pointer-events: none;
+}
+.platform-eyebrow { margin: 0 0 8px; color: #8d1730; font: .72rem var(--type); letter-spacing: .12em; text-transform: uppercase; }
+.platform-title { margin: 0; color: var(--ink); font: clamp(2rem, 6vw, 3.2rem)/1.08 var(--marker); }
+.platform-intro { max-width: 680px; margin: 14px 0 26px; font-size: .92rem; }
+.platform-notice {
+  margin: 22px 0; padding: 16px 18px; border-left: 4px solid var(--gold);
+  border-radius: 8px; background: #fff1d7; font-size: .84rem;
+}
+.platform-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; margin-top: 22px; }
+.platform-card { padding: 18px; border: 1px solid rgba(122,15,38,.18); border-radius: 12px; background: rgba(255,255,255,.72); }
+.platform-card h3 { margin: 0 0 7px; font: 1.35rem var(--marker); }
+.platform-card p { margin: 0; font-size: .78rem; opacity: .78; }
+.platform-action {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 42px;
+  margin-top: 14px; padding: 9px 16px; border: 1px solid #7a0f26; border-radius: 9px;
+  color: #fffaf7; background: #7a0f26; font: inherit; font-size: .82rem; text-decoration: none; cursor: pointer;
+}
+.platform-action:disabled { opacity: .5; cursor: not-allowed; }
+.platform-action.secondary { color: #7a0f26; background: transparent; }
+.platform-empty { margin-top: 22px; padding: 28px 18px; border: 1px dashed rgba(122,15,38,.32); border-radius: 12px; text-align: center; }
+.platform-empty strong { display: block; font: 1.5rem var(--marker); }
+.platform-empty p { margin: 6px 0 0; font-size: .8rem; opacity: .75; }
+.platform-field { display: grid; gap: 6px; margin: 14px 0; font-size: .8rem; }
+.platform-field input, .platform-field textarea {
+  width: 100%; padding: 11px 12px; border: 1px solid rgba(122,15,38,.28); border-radius: 8px;
+  color: var(--ink); background: #fff; font: inherit; font-size: .9rem;
+}
+.platform-field textarea { min-height: 120px; resize: vertical; }
+.platform-page .back-home { margin-top: 28px; }
+
+body:not(.home-active) #bits,
+body:not(.home-active) #floatLayer { display: none; }
+
+@media (max-width: 560px) {
+  .birthday-menu-toggle { top: 10px; left: 10px; width: 44px; height: 44px; }
+  .platform-page { width: calc(100% - 22px); margin-top: 68px; padding: 24px 18px; }
+  .platform-title { font-size: 2.25rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .birthday-menu-panel, .birthday-menu-backdrop,
+  .birthday-menu-toggle span, .birthday-menu-toggle::before,
+  .birthday-menu-toggle::after { transition: none; }
+}
+
 </style>
 </head>
 
 <body>
 
-<canvas id="bits" aria-hidden="true" style="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:30"></canvas>
-<div id="floatLayer" aria-hidden="true" style="position:fixed;inset:0;pointer-events:none;z-index:40"></div>
 
-<!-- ================= TOP BAR ================= -->
-<header class="topbar">
-  <button id="menuBtn" class="icon-btn" aria-label="Open menu" aria-expanded="false" aria-controls="drawer">☰</button>
-  <a class="brand" href="#home">Rana Chandra Pratap Singh Sir</a>
-  <span class="spacer"></span>
-  <span class="mini" id="topStatus"></span>
-</header>
-
-<!-- ================= DRAWER ================= -->
-<div id="scrim" class="scrim" hidden></div>
-<nav id="drawer" class="drawer" aria-label="Main menu">
-  <button class="drawer-close" id="drawerClose" aria-label="Close menu">×</button>
-  <a href="#home">Home</a>
-  <a href="#wishes">Wishes</a>
-  <a href="#photos">Photos</a>
-  <a href="#videos">Videos</a>
-  <a href="#stories">Student Stories</a>
-  <a href="#admin">Admin</a>
-  <p class="dnote">Made with respect &amp; gratitude.</p>
+<!-- PLATFORM NAVIGATION: the existing birthday page remains Home -->
+<button class="birthday-menu-toggle" id="birthdayMenuToggle" type="button"
+        aria-label="Open navigation menu" aria-controls="birthdayMenuPanel" aria-expanded="false">
+  <span></span>
+</button>
+<div class="birthday-menu-backdrop" id="birthdayMenuBackdrop" hidden></div>
+<nav class="birthday-menu-panel" id="birthdayMenuPanel" aria-label="Main navigation" aria-hidden="true">
+  <p class="birthday-menu-brand">A Birthday Tribute<small>For Rana Chandra Pratap Singh Sir</small></p>
+  <div class="birthday-menu-links">
+    <button class="birthday-menu-link" type="button" data-page="home" aria-current="page"><span class="menu-symbol">⌂</span> Home</button>
+    <button class="birthday-menu-link" type="button" data-page="wishes"><span class="menu-symbol">♡</span> Wishes</button>
+    <button class="birthday-menu-link" type="button" data-page="photos"><span class="menu-symbol">▧</span> Photos</button>
+    <button class="birthday-menu-link" type="button" data-page="videos"><span class="menu-symbol">▷</span> Videos</button>
+    <button class="birthday-menu-link" type="button" data-page="stories"><span class="menu-symbol">▤</span> Student Stories <small>ADMIN</small></button>
+    <button class="birthday-menu-link" type="button" data-page="admin"><span class="menu-symbol">⚙</span> Admin Dashboard</button>
+  </div>
+  <p class="birthday-menu-foot">A tribute made with respect, gratitude and memories.</p>
 </nav>
 
-<main class="wrap">
 
-  <!-- ================= HOME ================= -->
-  <section id="view-home" class="view">
-    <header class="hero2">
-      <p class="for" id="forLine">For Rana Chandra Pratap Singh Sir</p>
-      <h1 id="hook"><span class="hk">Scratch to open</span> <span class="hl">your gift</span></h1>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="rough" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7" result="t"/>
+    <feDisplacementMap in="SourceGraphic" in2="t" scale="6"/>
+  </filter>
+</svg>
 
-      <div class="scratch paper">
-        <div class="tape"></div>
-        <div class="card-area" id="cardArea">
-          <img class="rpic" id="revealPic" alt="Rana Chandra Pratap Singh Sir" decoding="async">
-          <p class="wish" id="wishOut"></p>
-          <canvas id="foil" tabindex="0" role="button"
-                  aria-label="Scratch surface. Scratch with your mouse or finger, or press Enter to reveal the gift."></canvas>
-        </div>
+<canvas id="bits" aria-hidden="true"></canvas>
+<div id="floatLayer" aria-hidden="true"></div>
+
+<main class="site-page" id="homePage">
+<div class="wrap">
+
+<header class="hero2" id="top">
+
+  <p class="for" id="forLine">For Rana Chandra Pratap Singh Sir</p>
+
+  <h1 id="hook">
+    <span class="hk">Scratch to open</span>
+    <span class="hl">your gift</span>
+  </h1>
+
+  <div class="scratch paper">
+    <div class="tape"></div>
+    <div class="card-area" id="cardArea">
+      <img class="rpic" id="revealPic" alt="Rana Chandra Pratap Singh Sir" decoding="async">
+      <p class="wish" id="wishOut"></p>
+      <canvas id="foil" tabindex="0" role="button"
+              aria-label="Scratch surface. Scratch with your mouse or finger, or press Enter to reveal the gift."></canvas>
+    </div>
+  </div>
+
+  <button class="skip" id="skip" type="button">or just show me</button>
+  <button class="cue" id="cue" type="button" hidden>keep going</button>
+
+  <div class="music-box">
+    <button class="music-btn" id="musicBtn" type="button" aria-pressed="false">❚❚ Pause music</button>
+    <p class="music-status" id="musicStatus" role="status">Starting your birthday song…</p>
+  </div>
+
+  <p class="scratch-hint" id="scratchHint" hidden>
+    psst — scratch any empty space for a little note
+  </p>
+
+  <audio id="birthdayAudio" loop preload="auto" playsinline></audio>
+
+</header>
+
+<div id="more">
+
+  <!-- PHOTO MARQUEE -->
+  <section aria-label="Photos">
+    <h2 class="wall-title reveal">The inspiration</h2>
+    <p class="wall-hint reveal">A few moments, a lifetime of respect</p>
+    <p class="photo-count reveal" id="photoCount"></p>
+
+    <div class="marquee" id="marqueeTop">
+      <div class="marquee-track" id="trackTop"></div>
+    </div>
+    <div class="marquee" id="marqueeBottom">
+      <div class="marquee-track reverse" id="trackBottom"></div>
+    </div>
+  </section>
+
+  <!-- STICKY NOTES -->
+  <section class="notes" aria-label="Notes">
+    <div class="note reveal"><div class="tape"></div><span id="n1"></span></div>
+    <div class="note reveal"><div class="tape"></div><span id="n2"></span></div>
+    <div class="note reveal"><div class="tape"></div><span id="n3"></span></div>
+  </section>
+
+  <!-- LETTER -->
+  <section class="letter paper reveal" aria-label="Birthday letter">
+    <div class="tape r"></div>
+    <div id="letterOut"></div>
+    <div class="sign" id="signOut">With Respect &amp; Gratitude</div>
+  </section>
+
+  <!-- CAKE -->
+  <section class="cake-section reveal" aria-label="Birthday cake">
+    <h2 class="cake-title">Make a wish, Sir</h2>
+    <p class="cake-hint">tap each flame to blow out the candles</p>
+
+    <div class="cake" id="cake">
+      <div class="candles" id="candles">
+        <button class="candle" aria-label="Blow out candle">
+          <span class="candle-stick"></span><span class="flame"></span>
+        </button>
+        <button class="candle" aria-label="Blow out candle">
+          <span class="candle-stick"></span><span class="flame"></span>
+        </button>
+        <button class="candle" aria-label="Blow out candle">
+          <span class="candle-stick"></span><span class="flame"></span>
+        </button>
       </div>
+      <div class="cake-tier cake-tier-1"></div>
+      <div class="cake-tier cake-tier-2"></div>
+      <div class="cake-plate"></div>
+    </div>
 
-      <button class="skip" id="skip" type="button">or just show me</button>
-      <button class="cue" id="cue" type="button" hidden>keep going</button>
-    </header>
-
-    <section class="letter paper" aria-label="Birthday letter">
-      <div class="tape r"></div>
-      <div id="letterOut"></div>
-      <div class="sign" id="signOut">With Respect &amp; Gratitude</div>
-    </section>
-
-    <section class="cake-section" aria-label="Birthday cake">
-      <h2 class="cake-title">Make a wish, Sir</h2>
-      <p class="cake-hint">tap each flame to blow out the candles</p>
-      <div class="cake" id="cake">
-        <div class="candles" id="candles">
-          <button class="candle" aria-label="Blow out candle"><span class="candle-stick"></span><span class="flame"></span></button>
-          <button class="candle" aria-label="Blow out candle"><span class="candle-stick"></span><span class="flame"></span></button>
-          <button class="candle" aria-label="Blow out candle"><span class="candle-stick"></span><span class="flame"></span></button>
-        </div>
-        <div class="cake-tier cake-tier-1"></div>
-        <div class="cake-tier cake-tier-2"></div>
-        <div class="cake-plate"></div>
-      </div>
-      <p class="cake-wish" id="cakeWish" hidden>✨ Your wish is on its way, Sir ✨</p>
-    </section>
+    <p class="cake-wish" id="cakeWish" hidden>✨ Your wish is on its way, Sir ✨</p>
   </section>
 
-  <!-- ================= WISHES ================= -->
-  <section id="view-wishes" class="view" hidden>
-    <div class="page-head">
-      <h2 class="page-title">Wishes for Sir</h2>
-      <p class="page-sub">Leave a message — it will appear on the wall</p>
-    </div>
+  <button class="again reveal" id="again" type="button">
+    Do the scratch again
+  </button>
 
-    <div class="panel" style="margin-bottom:26px">
-      <form id="wishForm" autocomplete="off">
-        <label class="field"><span>Your name</span>
-          <input id="wishName" type="text" maxlength="60" required placeholder="e.g. Cadet Arjun"></label>
-        <label class="field"><span>Your wish</span>
-          <textarea id="wishMsg" maxlength="600" required placeholder="Write your birthday message for Sir…"></textarea></label>
-        <button class="btn" type="submit">Send wish</button>
-        <p class="status" id="wishStatus" role="status"></p>
-      </form>
-    </div>
-
-    <div id="wishList" class="grid" style="grid-template-columns:1fr"></div>
-    <p class="muted" id="wishEmpty">No wishes yet — be the first.</p>
-  </section>
-
-  <!-- ================= PHOTOS ================= -->
-  <section id="view-photos" class="view" hidden>
-    <div class="page-head">
-      <h2 class="page-title">The inspiration</h2>
-      <p class="page-sub">A few moments, a lifetime of respect</p>
-    </div>
-    <div id="photoGrid" class="grid"></div>
-    <p class="muted" id="photoEmpty">Photos are on their way…</p>
-  </section>
-
-  <!-- ================= VIDEOS ================= -->
-  <section id="view-videos" class="view" hidden>
-    <div class="page-head">
-      <h2 class="page-title">Moments in motion</h2>
-      <p class="page-sub">Video memories of Sir</p>
-    </div>
-    <div id="videoGrid" class="grid" style="grid-template-columns:repeat(auto-fill,minmax(280px,1fr))"></div>
-    <p class="muted" id="videoEmpty">Videos are on their way…</p>
-  </section>
-
-  <!-- ================= STUDENT STORIES ================= -->
-  <section id="view-stories" class="view" hidden>
-    <div class="page-head">
-      <h2 class="page-title">Student Stories</h2>
-      <p class="page-sub">Private — password required</p>
-    </div>
-
-    <div class="panel" id="storiesGate">
-      <form id="storiesUnlock" autocomplete="off">
-        <label class="field"><span>Access password</span>
-          <input id="storiesPass" type="password" required placeholder="Enter access password"></label>
-        <button class="btn" type="submit">Unlock</button>
-        <p class="status" id="storiesStatus" role="status"></p>
-      </form>
-    </div>
-
-    <div id="storiesBody" hidden>
-      <div class="panel" style="margin-bottom:26px">
-        <form id="storyForm" autocomplete="off">
-          <label class="field"><span>Student name</span>
-            <input id="storyStudent" type="text" maxlength="70" required placeholder="Full name"></label>
-          <label class="field"><span>Title (optional)</span>
-            <input id="storyTitle" type="text" maxlength="90" placeholder="e.g. What Sir taught me"></label>
-          <label class="field"><span>Message</span>
-            <textarea id="storyMsg" maxlength="4000" placeholder="Write your full message here…"></textarea></label>
-          <label class="field"><span>Attach a file (PDF / DOC / image, max 8 MB)</span>
-            <input id="storyFile" type="file" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png,.webp,.txt"></label>
-          <button class="btn" type="submit">Submit story</button>
-          <p class="status" id="storyStatus" role="status"></p>
-        </form>
-      </div>
-      <div id="storyList"></div>
-    </div>
-  </section>
-
-  <!-- ================= ADMIN ================= -->
-  <section id="view-admin" class="view" hidden>
-    <div class="page-head">
-      <h2 class="page-title">Admin</h2>
-      <p class="page-sub">Manage everything without touching the backend</p>
-    </div>
-
-    <div class="panel" id="adminLogin">
-      <form id="adminForm" autocomplete="off">
-        <label class="field"><span>Admin password</span>
-          <input id="adminPass" type="password" required></label>
-        <button class="btn" type="submit">Log in</button>
-        <p class="status" id="adminMsg" role="status"></p>
-      </form>
-      <hr style="border:0;border-top:1px dashed #d9c6c9;margin:22px 0">
-      <button class="btn ghost small" id="forgotBtn" type="button" style="color:var(--wine);border-color:var(--wine)">Forgot password?</button>
-      <div id="forgotBox" hidden style="margin-top:16px">
-        <label class="field"><span id="secQText">Security question</span>
-          <input id="secA" type="text" placeholder="Your answer"></label>
-        <label class="field"><span>New password</span>
-          <input id="newPass" type="password" placeholder="New password (min 6 chars)"></label>
-        <button class="btn small" id="resetBtn" type="button">Reset password</button>
-        <p class="status" id="resetMsg" role="status"></p>
-      </div>
-    </div>
-
-    <div id="adminDash" hidden>
-      <div class="tabs" id="adminTabs">
-        <button class="tab active" data-tab="wishes">Wishes</button>
-        <button class="tab" data-tab="photos">Photos</button>
-        <button class="tab" data-tab="videos">Videos</button>
-        <button class="tab" data-tab="stories">Student Stories</button>
-        <button class="tab" data-tab="visitors">Visitors</button>
-        <button class="tab" data-tab="settings">Settings</button>
-        <button class="tab" id="logoutBtn" style="margin-left:auto">Log out</button>
-      </div>
-      <div class="panel" id="adminPanel"></div>
-    </div>
-  </section>
-
+</div>
 </main>
 
-<!-- ================= IMAGE MODAL ================= -->
-<div class="modal" id="imgModal" hidden>
-  <button class="close" id="imgModalClose" aria-label="Close">×</button>
-  <img id="imgModalSrc" alt="">
+<!-- NEW PLATFORM SECTIONS: frontend shells; backend actions will be connected in later phases -->
+<section class="site-page platform-page" id="wishesPage" hidden aria-labelledby="wishesTitle">
+  <p class="platform-eyebrow">A place for gratitude</p>
+  <h1 class="platform-title" id="wishesTitle">Birthday Wishes</h1>
+  <p class="platform-intro">Share your birthday wishes and words of appreciation for Rana Chandra Pratap Singh Sir.</p>
+  <div class="platform-notice"><strong>Google verification will be required.</strong> Each verified Google account will be able to submit up to 10 wishes in total, with at least 60 seconds between submissions. These limits will be enforced by the backend.</div>
+  <div class="platform-card">
+    <h3>Write a wish</h3>
+    <label class="platform-field">Your message<textarea id="wishMessageDraft" maxlength="1000" placeholder="Write your birthday wish here..." disabled></textarea></label>
+    <button class="platform-action" type="button" disabled>Google sign-in and submission will be enabled in the backend phase</button>
+  </div>
+  <div class="platform-empty"><strong>Wishes will appear here</strong><p>The live wishes feed will be connected after Google verification and the Sheets API are configured.</p></div>
+  <button class="platform-action secondary back-home" type="button" data-page="home">← Back to Home</button>
+</section>
+
+<section class="site-page platform-page" id="videosPage" hidden aria-labelledby="videosTitle">
+  <p class="platform-eyebrow">Moments in motion</p>
+  <h1 class="platform-title" id="videosTitle">Videos</h1>
+  <p class="platform-intro">A collection of video memories and tributes.</p>
+  <div class="platform-empty"><strong>Your video gallery is being prepared</strong><p>Videos will load from your Google Drive Videos folder after the backend connection is completed. No public Drive links are being exposed in this frontend shell.</p></div>
+  <button class="platform-action secondary back-home" type="button" data-page="home">← Back to Home</button>
+</section>
+
+<section class="site-page platform-page" id="storiesPage" hidden aria-labelledby="storiesTitle">
+  <p class="platform-eyebrow">Private collection</p>
+  <h1 class="platform-title" id="storiesTitle">Student Stories</h1>
+  <div class="platform-notice"><strong>Admin access required.</strong> Student stories will be available only after the backend confirms an authorized administrator session. This page currently contains no story data and does not provide access to Google Drive.</div>
+  <div class="platform-empty"><strong>Private story archive</strong><p>Admin-managed written stories, PDFs, Word documents and images will be listed here after secure authorization is implemented.</p></div>
+  <button class="platform-action secondary back-home" type="button" data-page="home">← Back to Home</button>
+</section>
+
+<section class="site-page platform-page" id="adminPage" hidden aria-labelledby="adminTitle">
+  <p class="platform-eyebrow">Website management</p>
+  <h1 class="platform-title" id="adminTitle">Admin Dashboard</h1>
+  <div class="platform-notice"><strong>Secure setup pending.</strong> The dashboard controls will not be activated until server-side Google/admin authentication is connected. Do not use a password stored in this HTML file.</div>
+  <div class="platform-grid">
+    <article class="platform-card"><h3>Wishes</h3><p>Review, hide, show and delete submitted wishes.</p></article>
+    <article class="platform-card"><h3>Photos</h3><p>Manage photo captions, uploads and visibility.</p></article>
+    <article class="platform-card"><h3>Videos</h3><p>Manage video uploads and visibility.</p></article>
+    <article class="platform-card"><h3>Student Stories</h3><p>Manage private student folders and story files.</p></article>
+    <article class="platform-card"><h3>Visitor Logs</h3><p>Review available visit and browser activity records.</p></article>
+    <article class="platform-card"><h3>Activity Logs</h3><p>Review administrative and visitor actions.</p></article>
+    <article class="platform-card"><h3>Links &amp; Settings</h3><p>Manage website links and configuration.</p></article>
+    <article class="platform-card"><h3>Security</h3><p>Manage administrator access and recovery settings.</p></article>
+  </div>
+  <button class="platform-action secondary back-home" type="button" data-page="home">← Back to Home</button>
+</section>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" hidden aria-hidden="true">
+  <button class="lb-close" id="lbClose" aria-label="Close">×</button>
+  <button class="lb-prev" id="lbPrev" aria-label="Previous photo">‹</button>
+  <button class="lb-next" id="lbNext" aria-label="Next photo">›</button>
+  <figure class="lb-figure">
+    <img id="lbImg" alt="">
+    <figcaption id="lbCap"></figcaption>
+  </figure>
 </div>
 
 <script>
 (function () {
-"use strict";
+  "use strict";
 
-/* ============================================================
-   1. CONFIG  —  PASTE YOUR APPS SCRIPT WEB APP URL BELOW
-   ============================================================ */
-var API_URL = "https://script.google.com/macros/s/AKfycby0Z1i3RB5bFb6Ch70npQRUHo15vmWV3B0m4zzyWsQpIqQ8kL4D8W_Pz3h9GpXjdUAF/exec";
+  /* ============================================================
+     CONFIG
+  ============================================================ */
 
-var CONFIG = {
-  name: "Rana Chandra Pratap Singh Sir",
-  from: "With Respect & Gratitude",
-  wish: "Dear Rana Chandra Pratap Singh Sir,\n\nSome people inspire us through their words,\nbut you inspire us through your actions.\n\nYour courage, discipline and dedication\nare lessons that will stay with us forever.\n\nMay your life always be filled with happiness,\ngood health, success and countless beautiful moments.\n\nHappy Birthday, Sir! ❤️\nWith Respect & Gratitude.",
-  letter: [
-    "Dear Rana Chandra Pratap Singh Sir,",
-    "I am bad at speeches so this is a website. (Yes, I made a website. Yes, I know.) But some people deserve more than an ordinary birthday message, and you are one of them.",
-    "Every year I try to say it properly, and every year it somehow comes out as just 'Happy Birthday, Sir!' with too many exclamation marks. So here it is, slowly and sincerely: I am genuinely grateful to have your guidance and mentorship.",
-    "Thank you for guiding us, encouraging us and reminding us that discipline, courage, patience and commitment matter — not only when things are easy, but especially when they are difficult.",
-    "Your service in the Indian Army and your association with the Special Forces command deep respect. What inspires us just as much is the way you share your experience and guide those who look up to you.",
-    "I hope the year ahead brings you excellent health, happiness, peace of mind and success in every endeavour.",
-    "Happy Birthday once again, Rana Chandra Pratap Singh Sir. With heartfelt respect, gratitude and best wishes."
-  ]
-};
+  var CONFIG = {
+    name: "Rana Chandra Pratap Singh Sir",
+    from: "With Respect & Gratitude",
+    song: "music/birthday-song.mp3",
+    loopSong: true,
 
-/* ============================================================
-   2. HELPERS
-   ============================================================ */
-var $ = function (id) { return document.getElementById(id); };
-var reduce = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+    /* GitHub auto-fetch */
+    github: {
+      owner: "lucifer954020",
+      repo:  "birthday-surprise",
+      path:  "photos",
+      branch: "main"
+    },
 
-var state = {
-  token: sessionStorage.getItem("rcps_token") || "",
-  deviceId: (function () {
-    var d = localStorage.getItem("rcps_device");
-    if (!d) { d = "dev-" + Math.random().toString(36).slice(2, 10) + Date.now().toString(36); localStorage.setItem("rcps_device", d); }
-    return d;
-  })(),
-  ip: "",
-  adminTab: "wishes"
-};
+    photos: [
+      { src: "photos/p1.jpg", cap: "Respect, always" },
+      { src: "photos/p2.jpg", cap: "A true inspiration" },
+      { src: "photos/p3.jpg", cap: "Memories of respect" }
+    ],
+wish: `Dear Rana Chandra Pratap Singh Sir,
 
-function api(action, payload, token) {
-  if (API_URL.indexOf("PASTE_") === 0) {
-    return Promise.reject(new Error("API_URL is not configured in index.html"));
+Some people inspire us through their words,
+but you inspire us through your actions.
+
+Your courage, discipline and dedication
+are lessons that will stay with us forever.
+
+May your life always be filled with happiness,
+good health, success and countless beautiful moments.
+
+Happy Birthday, Sir! ❤️
+With Respect & Gratitude.`,
+
+    notes: [
+      "Your guidance gives us direction, and your example inspires us to move forward.",
+      "Discipline, courage and dedication — lessons we learn from you every day.",
+      "A great mentor doesn't just guide the journey; he inspires us to believe in ourselves."
+    ],
+
+    scratches: [
+      "You make us proud, Sir.",
+      "Discipline is your quiet gift to us.",
+      "A leader by example — that's you.",
+      "Your courage keeps us steady.",
+      "Thank you for guiding us.",
+      "Health and happiness, always.",
+      "You lead; we follow with pride.",
+      "Calm in chaos — your signature.",
+      "Your patience teaches us more than books.",
+      "Every lesson you give stays with us.",
+      "You turn hard days into lessons.",
+      "Respect, Sir. Always.",
+      "Your service inspires us daily.",
+      "Strength with kindness — that's you.",
+      "You make us want to be better.",
+      "Thank you for believing in us.",
+      "A mentor, a guide, a true gentleman.",
+      "May this year be your best one yet.",
+      "Your example speaks louder than words.",
+      "We're lucky to learn from you.",
+      "Hard work feels lighter with your lead.",
+      "You turn effort into excellence.",
+      "Here's to many more years of your guidance.",
+      "Wishing you peace, health and joy."
+    ],
+
+    letter: [
+      "Dear Rana Chandra Pratap Singh Sir,",
+      "I am bad at speeches so this is a website. (Yes, I made a website. Yes, I know.) But some people deserve more than an ordinary birthday message, and you are one of them.",
+      "Every year I try to say it properly, and every year it somehow comes out as just 'Happy Birthday, Sir!' with too many exclamation marks. So here it is, slowly and sincerely: I am genuinely grateful to have your guidance and mentorship.",
+      "Thank you for guiding us, encouraging us and reminding us that discipline, courage, patience and commitment matter — not only when things are easy, but especially when they are difficult. Your words and example motivate us to work harder, stay focused and become better versions of ourselves.",
+      "Your service in the Indian Army and your association with the Special Forces command deep respect. What inspires us just as much is the way you share your experience and guide those who look up to you. The lessons you give us reach far beyond books or training.",
+      "I hope the year ahead brings you excellent health, happiness, peace of mind and success in every endeavour. May you always have reasons to smile, people who stand by you, and moments that remind you how much your guidance is valued.",
+      "Enjoy your special day, Sir. Take a little time for yourself, have your favourite cake, and know that your students and mentees are wishing you the very best.",
+      "Happy Birthday once again, Rana Chandra Pratap Singh Sir. With heartfelt respect, gratitude and best wishes."
+    ]
+  };
+
+
+  /* ============================================================
+     HELPERS
+  ============================================================ */
+
+  var $ = function (id) { return document.getElementById(id); };
+
+  var reduce = !!(
+    window.matchMedia &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  );
+
+  function placeholder(label, w, h) {
+    var m = Math.min(w, h);
+    var svg =
+      '<svg xmlns="http://www.w3.org/2000/svg" width="' + w + '" height="' + h + '" viewBox="0 0 ' + w + ' ' + h + '">' +
+        '<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">' +
+          '<stop offset="0%" stop-color="#c8102e"/><stop offset="100%" stop-color="#5c0a1c"/>' +
+        '</linearGradient></defs>' +
+        '<rect width="' + w + '" height="' + h + '" fill="url(#g)"/>' +
+        '<circle cx="' + (w / 2) + '" cy="' + (h * 0.42) + '" r="' + (m * 0.17) +
+          '" fill="none" stroke="#f2c46d" stroke-width="' + (m * 0.014) + '"/>' +
+        '<text x="50%" y="' + (h * 0.42) + '" fill="#f2c46d" font-family="Georgia,serif" ' +
+          'font-size="' + (m * 0.14) + '" text-anchor="middle" dominant-baseline="middle">' + label + '</text>' +
+        '<text x="50%" y="' + (h * 0.74) + '" fill="#f2c46d" font-family="Georgia,serif" ' +
+          'font-size="' + (m * 0.065) + '" text-anchor="middle" letter-spacing="2">PHOTO</text>' +
+      '</svg>';
+    return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
   }
-  return fetch(API_URL, {
-    method: "POST",
-    headers: { "Content-Type": "text/plain;charset=utf-8" },
-    body: JSON.stringify({ action: action, payload: payload || {}, token: token === undefined ? state.token : token })
-  }).then(function (r) {
-    if (!r.ok) throw new Error("Network error " + r.status);
-    return r.text();
-  }).then(function (txt) {
-    var j;
-    try { j = JSON.parse(txt); } catch (e) { throw new Error("Bad server response"); }
-    if (!j.ok) throw new Error(j.error || "Request failed");
-    return j.data;
+
+  var initials = CONFIG.name
+    .split(/\s+/)
+    .filter(function (w) { return /^[A-Z]/.test(w); })
+    .map(function (w) { return w.charAt(0); })
+    .slice(0, 3)
+    .join('') || 'RCP';
+
+
+  /* ============================================================
+     GREETING (time-based) + PERSONAL DETAILS
+  ============================================================ */
+
+  (function greeting() {
+    var h = new Date().getHours();
+    var g;
+    if (h >= 5 && h < 12)       g = 'Good morning';
+    else if (h >= 12 && h < 17) g = 'Good afternoon';
+    else if (h >= 17 && h < 21) g = 'Good evening';
+    else                        g = 'Hello';
+    $('forLine').textContent = g + ', ' + CONFIG.name;
+  })();
+
+  $('signOut').textContent = CONFIG.from;
+  $('wishOut').textContent = CONFIG.wish;
+
+  ['n1', 'n2', 'n3'].forEach(function (id, i) {
+    $(id).textContent = CONFIG.notes[i] || '';
   });
+
+  (function buildLetter() {
+    var lo = $('letterOut');
+    CONFIG.letter.forEach(function (t) {
+      var p = document.createElement('p');
+      p.textContent = t;
+      lo.appendChild(p);
+    });
+  })();
+
+
+  /* ============================================================
+     GITHUB IMAGE AUTO-FETCH
+  ============================================================ */
+
+  var IMAGE_EXT = /\.(jpe?g|png|webp|gif|avif|svg)$/i;
+
+  function ghApiUrl() {
+    var g = CONFIG.github;
+    var base = 'https://api.github.com/repos/' +
+               encodeURIComponent(g.owner) + '/' +
+               encodeURIComponent(g.repo) + '/contents/' +
+               encodeURIComponent(g.path);
+    if (g.branch) base += '?ref=' + encodeURIComponent(g.branch);
+    return base;
+  }
+
+  function prettyCaption(filename) {
+    return filename
+      .replace(IMAGE_EXT, '')
+      .replace(/[-_]+/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trim()
+      .replace(/\b\w/g, function (c) { return c.toUpperCase(); });
+  }
+
+  
+function fetchGithubPhotos() {
+
+  // METHOD 1: Netlify generated photo list
+  function loadFromManifest() {
+    return fetch("photos.json", { cache: "no-store" })
+      .then(function (res) {
+        if (!res.ok) throw new Error("Manifest unavailable");
+        return res.json();
+      })
+      .then(function (filenames) {
+        if (!Array.isArray(filenames) || !filenames.length) {
+          throw new Error("Empty photo manifest");
+        }
+
+        return filenames.map(function (filename) {
+          return {
+            src: "photos/" + encodeURIComponent(filename),
+            cap: prettyCaption(filename)
+          };
+        });
+      });
+  }
+
+  // METHOD 2: GitHub API (for public repository / GitHub Pages)
+  function loadFromGithub() {
+    var g = CONFIG.github;
+
+    var url = ghApiUrl();
+
+    return fetch(url, {
+      headers: {
+        "Accept": "application/vnd.github+json"
+      }
+    })
+    .then(function (res) {
+      if (!res.ok) {
+        throw new Error("GitHub API error: " + res.status);
+      }
+      return res.json();
+    })
+    .then(function (list) {
+      if (!Array.isArray(list)) {
+        throw new Error("Invalid GitHub response");
+      }
+
+      var images = list
+        .filter(function (item) {
+          return item.type === "file" &&
+                 /\.(jpg|jpeg)$/i.test(item.name);
+        })
+        .sort(function (a, b) {
+          return a.name.localeCompare(
+            b.name, undefined,
+            { numeric: true, sensitivity: "base" }
+          );
+        })
+        .map(function (item) {
+          return {
+            src: item.download_url,
+            cap: prettyCaption(item.name)
+          };
+        })
+        .filter(function (photo) {
+          return !!photo.src;
+        });
+
+      if (!images.length) {
+        throw new Error("No photos found in GitHub folder");
+      }
+
+      return images;
+    });
+  }
+
+  // Try Netlify first, GitHub second
+  return loadFromManifest()
+    .catch(function (error) {
+      console.warn(
+        "[photos] Manifest unavailable; trying GitHub API",
+        error
+      );
+      return loadFromGithub();
+    });
 }
 
-function esc(s) {
-  return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
-    return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+
+
+  /* ============================================================
+     MAIN PHOTO
+  ============================================================ */
+
+  var revealPic = $('revealPic');
+  var picFallbackUsed = false;
+  var picReady = false;
+
+  function onPicReady() { if (!picReady) { picReady = true; ensureFoil(); } }
+
+  revealPic.addEventListener('load', onPicReady);
+  revealPic.addEventListener('error', function () {
+    if (picFallbackUsed) { onPicReady(); return; }
+    picFallbackUsed = true;
+    revealPic.src = placeholder(initials, 800, 1000);
   });
-}
-function setStatus(el, msg, isErr) {
-  if (!el) return;
-  el.textContent = msg || "";
-  el.classList.toggle("err", !!isErr);
-}
-function fmtDate(v) {
-  if (!v) return "";
-  var d = new Date(v);
-  return isNaN(d) ? String(v) : d.toLocaleString();
-}
+
+  window.addEventListener('load', ensureFoil);
+  setTimeout(onPicReady, 800);
+
+
 
 /* ============================================================
-   3. STATIC CONTENT
-   ============================================================ */
-(function fillStatic() {
-  var h = new Date().getHours();
-  var g = h >= 5 && h < 12 ? "Good morning"
-        : h >= 12 && h < 17 ? "Good afternoon"
-        : h >= 17 && h < 21 ? "Good evening" : "Hello";
-  $("forLine").textContent = g + ", " + CONFIG.name;
-  $("signOut").textContent = CONFIG.from;
-  $("wishOut").textContent = CONFIG.wish;
+   MUSIC — AUTOPLAY + FIRST INTERACTION FALLBACK
+============================================================ */
 
-  var lo = $("letterOut");
-  CONFIG.letter.forEach(function (t) {
-    var p = document.createElement("p");
-    p.textContent = t;
-    lo.appendChild(p);
+var audio = $('birthdayAudio');
+var musicBtn = $('musicBtn');
+var musicStatus = $('musicStatus');
+
+audio.loop = !!CONFIG.loopSong;
+audio.preload = 'auto';
+audio.volume = 1;
+audio.muted = false;
+
+if (CONFIG.song) {
+  audio.src = CONFIG.song;
+  audio.load();
+} else {
+  musicStatus.textContent = 'Set CONFIG.song to your MP3 path.';
+}
+
+/* Update music button and status */
+
+function setMusicUI(playing, msg) {
+  musicBtn.textContent = playing
+    ? '❚❚ Pause music'
+    : '▶ Play birthday music';
+
+  musicBtn.setAttribute(
+    'aria-pressed',
+    playing ? 'true' : 'false'
+  );
+
+  if (msg) {
+    musicStatus.textContent = msg;
+  }
+}
+
+/* Audio events */
+
+audio.addEventListener('playing', function () {
+  setMusicUI(true, 'Playing birthday music 🎵');
+});
+
+audio.addEventListener('pause', function () {
+  if (!audio.ended) {
+    setMusicUI(false, 'Music paused');
+  }
+});
+
+audio.addEventListener('waiting', function () {
+  if (!audio.paused) {
+    musicStatus.textContent = 'Buffering birthday music…';
+  }
+});
+
+audio.addEventListener('error', function () {
+  var err = audio.error;
+
+  var messages = {
+    1: 'Playback was interrupted.',
+    2: 'Network error while loading the song.',
+    3: 'The browser could not decode this audio file.',
+    4: 'MP3 file not found or format not supported.'
+  };
+
+  setMusicUI(
+    false,
+    (err && messages[err.code]) || 'Audio loading error.'
+  );
+});
+
+/* Start music */
+
+function startMusic(isAutomatic) {
+  audio.muted = false;
+
+  if (audio.ended) {
+    try {
+      audio.currentTime = 0;
+    } catch (e) {}
+  }
+
+  var promise;
+
+  try {
+    promise = audio.play();
+  } catch (err) {
+    setMusicUI(
+      false,
+      isAutomatic
+        ? 'Autoplay blocked. Tap anywhere to start music 🎵'
+        : 'Could not start the music.'
+    );
+
+    return Promise.reject(err);
+  }
+
+  if (promise && typeof promise.then === 'function') {
+    return promise.then(function () {
+      setMusicUI(true, 'Playing birthday music 🎵');
+    }).catch(function (err) {
+
+      if (err && err.name === 'NotAllowedError') {
+        setMusicUI(
+          false,
+          'Your browser blocked autoplay. Tap anywhere to start music 🎵'
+        );
+      } else if (err && err.name === 'NotSupportedError') {
+        setMusicUI(
+          false,
+          'Unsupported audio file. Please check your MP3.'
+        );
+      } else {
+        setMusicUI(
+          false,
+          'Could not load the birthday song.'
+        );
+      }
+
+      throw err;
+    });
+  }
+
+  setMusicUI(true, 'Playing birthday music 🎵');
+  return Promise.resolve();
+}
+
+/* Attempt autoplay when the page loads */
+
+if (CONFIG.song) {
+  setMusicUI(false, 'Starting your birthday song…');
+
+  setTimeout(function () {
+    startMusic(true).catch(function () {});
+  }, 100);
+}
+
+/* Start music after the first interaction if autoplay is blocked */
+
+(function firstInteraction() {
+  var events = ['pointerdown', 'touchstart', 'keydown'];
+  var started = false;
+
+  function removeListeners() {
+    events.forEach(function (eventName) {
+      document.removeEventListener(
+        eventName,
+        handleInteraction,
+        true
+      );
+    });
+  }
+
+  function handleInteraction(e) {
+    if (started) return;
+
+    /* Let the music button handle its own click */
+    if (musicBtn.contains(e.target)) return;
+
+    if (!audio.paused && !audio.muted) {
+      started = true;
+      removeListeners();
+      return;
+    }
+
+    startMusic(false).then(function () {
+      started = true;
+      removeListeners();
+    }).catch(function () {
+      /* Keep listeners available for another interaction */
+    });
+  }
+
+  events.forEach(function (eventName) {
+    document.addEventListener(
+      eventName,
+      handleInteraction,
+      true
+    );
   });
 })();
 
-/* ============================================================
-   4. DRAWER / ROUTER
-   ============================================================ */
-var drawer = $("drawer"), scrim = $("scrim"), menuBtn = $("menuBtn");
+/* Music button: Play / Pause */
 
-function openDrawer() {
-  drawer.classList.add("open");
-  scrim.hidden = false;
-  menuBtn.setAttribute("aria-expanded", "true");
-}
-function closeDrawer() {
-  drawer.classList.remove("open");
-  scrim.hidden = true;
-  menuBtn.setAttribute("aria-expanded", "false");
-}
-menuBtn.addEventListener("click", openDrawer);
-$("drawerClose").addEventListener("click", closeDrawer);
-scrim.addEventListener("click", closeDrawer);
-document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeDrawer(); });
+musicBtn.addEventListener('click', function () {
 
-var VIEWS = ["home", "wishes", "photos", "videos", "stories", "admin"];
-
-function route() {
-  var h = (location.hash || "#home").slice(1).split("?")[0];
-  if (VIEWS.indexOf(h) === -1) h = "home";
-  VIEWS.forEach(function (v) { $("view-" + v).hidden = (v !== h); });
-  closeDrawer();
-  window.scrollTo(0, 0);
-  onEnter(h);
-}
-window.addEventListener("hashchange", route);
-
-function onEnter(view) {
-  if (view === "wishes") loadWishes();
-  if (view === "photos") loadPhotos();
-  if (view === "videos") loadVideos();
-  if (view === "stories") prepareStories();
-  if (view === "admin") prepareAdmin();
-}
-
-/* ============================================================
-   5. VISITOR LOG
-   ============================================================ */
-function fetchIp() {
-  return fetch("https://api.ipify.org?format=json")
-    .then(function (r) { return r.json(); })
-    .then(function (j) { return j.ip || ""; })
-    .catch(function () { return ""; });
-}
-
-function logVisit(action, page) {
-  api("logVisit", {
-    deviceId: state.deviceId,
-    ip: state.ip,
-    device: navigator.userAgent,
-    name: localStorage.getItem("rcps_name") || "",
-    action: action || "view",
-    page: page || location.hash || "#home"
-  }).catch(function () { /* silent */ });
-}
-
-/* ============================================================
-   6. WISHES
-   ============================================================ */
-function wishCard(w) {
-  var d = document.createElement("article");
-  d.className = "wish-card";
-  d.innerHTML =
-    '<p class="who">' + esc(w.name) + '</p>' +
-    '<p class="txt">' + esc(w.message) + '</p>' +
-    '<p class="when">' + esc(fmtDate(w.createdAt)) + '</p>';
-  return d;
-}
-
-function loadWishes() {
-  var list = $("wishList"), empty = $("wishEmpty");
-  empty.hidden = true;
-  api("listWishes").then(function (rows) {
-    list.innerHTML = "";
-    if (!rows || !rows.length) { empty.hidden = false; return; }
-    rows.forEach(function (w) { list.appendChild(wishCard(w)); });
-  }).catch(function (e) {
-    list.innerHTML = "";
-    empty.hidden = false;
-    empty.textContent = "Could not load wishes — " + e.message;
-  });
-}
-
-$("wishForm").addEventListener("submit", function (e) {
-  e.preventDefault();
-  var name = $("wishName").value.trim();
-  var msg = $("wishMsg").value.trim();
-  var st = $("wishStatus");
-  if (!name || !msg) { setStatus(st, "Please fill both fields.", true); return; }
-
-  setStatus(st, "Sending…");
-  api("addWish", {
-    name: name, message: msg, deviceId: state.deviceId,
-    ip: state.ip, device: navigator.userAgent
-  }).then(function (res) {
-    localStorage.setItem("rcps_name", name);
-    setStatus(st, "Thank you! Your wish is live. (" + res.remaining + " left)");
-    $("wishMsg").value = "";
-    loadWishes();
-    burst(window.innerWidth / 2, window.innerHeight * 0.4, 90);
-  }).catch(function (err) {
-    setStatus(st, err.message, true);
-  });
-});
-
-/* ============================================================
-   7. PHOTOS
-   ============================================================ */
-function loadPhotos() {
-  var grid = $("photoGrid"), empty = $("photoEmpty");
-  empty.hidden = true;
-  api("listPhotos").then(function (rows) {
-    grid.innerHTML = "";
-    if (!rows || !rows.length) { empty.hidden = false; return; }
-    rows.forEach(function (p) {
-      var fig = document.createElement("figure");
-      fig.className = "ph";
-      var img = document.createElement("img");
-      img.loading = "lazy";
-      img.src = p.url;
-      img.alt = p.name || "Photo";
-      img.addEventListener("click", function () { openImg(p.url); });
-      var cap = document.createElement("figcaption");
-      cap.textContent = p.name || "";
-      fig.appendChild(img);
-      fig.appendChild(cap);
-      grid.appendChild(fig);
+  if (audio.paused || audio.ended) {
+    startMusic(false).catch(function () {
+      setMusicUI(false, 'Could not start the audio. Please try again.');
     });
-  }).catch(function (e) {
-    empty.hidden = false;
-    empty.textContent = "Could not load photos — " + e.message;
-  });
-}
 
-function openImg(src) {
-  $("imgModalSrc").src = src;
-  $("imgModal").hidden = false;
-}
-$("imgModalClose").addEventListener("click", function () { $("imgModal").hidden = true; });
-$("imgModal").addEventListener("click", function (e) {
-  if (e.target === $("imgModal")) $("imgModal").hidden = true;
-});
-
-/* ============================================================
-   8. VIDEOS
-   ============================================================ */
-function loadVideos() {
-  var grid = $("videoGrid"), empty = $("videoEmpty");
-  empty.hidden = true;
-  api("listVideos").then(function (rows) {
-    grid.innerHTML = "";
-    if (!rows || !rows.length) { empty.hidden = false; return; }
-    rows.forEach(function (v) {
-      var card = document.createElement("div");
-      card.className = "vcard";
-      var fr = document.createElement("iframe");
-      fr.src = v.url;
-      fr.loading = "lazy";
-      fr.allow = "autoplay; fullscreen";
-      fr.title = v.name || "Video";
-      var cap = document.createElement("p");
-      cap.textContent = v.name || "";
-      card.appendChild(fr);
-      card.appendChild(cap);
-      grid.appendChild(card);
-    });
-  }).catch(function (e) {
-    empty.hidden = false;
-    empty.textContent = "Could not load videos — " + e.message;
-  });
-}
-
-/* ============================================================
-   9. STUDENT STORIES (password gate)
-   ============================================================ */
-function prepareStories() {
-  if (state.token) {
-    $("storiesGate").hidden = true;
-    $("storiesBody").hidden = false;
-    loadStories();
   } else {
-    $("storiesGate").hidden = false;
-    $("storiesBody").hidden = true;
+    audio.pause();
+    setMusicUI(false, 'Music paused');
   }
-}
 
-$("storiesUnlock").addEventListener("submit", function (e) {
-  e.preventDefault();
-  var st = $("storiesStatus");
-  setStatus(st, "Checking…");
-  api("login", { password: $("storiesPass").value }, "").then(function (res) {
-    state.token = res.token;
-    sessionStorage.setItem("rcps_token", res.token);
-    setStatus(st, "");
-    $("storiesPass").value = "";
-    prepareStories();
-    prepareAdmin();
-  }).catch(function (err) { setStatus(st, err.message, true); });
 });
 
-function loadStories() {
-  var wrap = $("storyList");
-  wrap.innerHTML = '<p class="muted" style="color:#fff">Loading…</p>';
-  api("adminList", { type: "stories" }).then(function (rows) {
-    wrap.innerHTML = "";
-    if (!rows || !rows.length) {
-      wrap.innerHTML = '<p class="muted" style="color:#fff">No stories yet.</p>';
-      return;
+  /* ============================================================
+     MARQUEE GALLERY
+  ============================================================ */
+
+  var photosList = [];
+  var marqueeTop = $('trackTop');
+  var marqueeBottom = $('trackBottom');
+  var photoCountEl = $('photoCount');
+
+  function makeMarqueeItem(ph, idx) {
+    var fig = document.createElement('figure');
+    fig.className = 'marquee-item';
+    fig.tabIndex = 0;
+    fig.setAttribute('role', 'button');
+    fig.setAttribute('aria-label', 'Open photo: ' + ph.cap);
+    fig.style.setProperty('--rot', ((idx % 3) - 1) * 1.5 + 'deg');
+
+    var img = document.createElement('img');
+    img.src = ph.src;
+    img.alt = ph.cap;
+    img.decoding = 'async';
+    img.draggable = false;
+    img.addEventListener('error', function () {
+      img.src = placeholder(initials, 400, 500);
+    }, { once: true });
+    fig.appendChild(img);
+
+    var cap = document.createElement('figcaption');
+    cap.textContent = ph.cap;
+    fig.appendChild(cap);
+
+    function open() { openLightbox(idx); }
+    fig.addEventListener('click', open);
+    fig.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); }
+    });
+
+    return fig;
+  }
+
+  function buildMarquee(photos) {
+    photosList = photos;
+
+    /* two copies of every photo for seamless -50% loop */
+    [marqueeTop, marqueeBottom].forEach(function (track) {
+      track.innerHTML = '';
+      photos.forEach(function (p, i) { track.appendChild(makeMarqueeItem(p, i)); });
+      photos.forEach(function (p, i) { track.appendChild(makeMarqueeItem(p, i)); });
+    });
+
+    photoCountEl.textContent =
+      photos.length + (photos.length === 1 ? ' memory' : ' memories') + ' and counting';
+  }
+
+
+  /* ============================================================
+     LIGHTBOX
+  ============================================================ */
+
+  var lightbox = $('lightbox');
+  var lbImg = $('lbImg');
+  var lbCap = $('lbCap');
+  var lbIndex = 0;
+
+  function openLightbox(idx) {
+    lbIndex = idx;
+    renderLightbox();
+    lightbox.hidden = false;
+    lightbox.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeLightbox() {
+    lightbox.hidden = true;
+    lightbox.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+  }
+
+  function renderLightbox() {
+    var ph = photosList[lbIndex];
+    if (!ph) return;
+    lbImg.src = ph.src;
+    lbImg.alt = ph.cap;
+    lbCap.textContent = ph.cap;
+  }
+
+  function nextPhoto() {
+    if (!photosList.length) return;
+    lbIndex = (lbIndex + 1) % photosList.length;
+    renderLightbox();
+  }
+
+  function prevPhoto() {
+    if (!photosList.length) return;
+    lbIndex = (lbIndex - 1 + photosList.length) % photosList.length;
+    renderLightbox();
+  }
+
+  $('lbClose').addEventListener('click', closeLightbox);
+  $('lbPrev').addEventListener('click', prevPhoto);
+  $('lbNext').addEventListener('click', nextPhoto);
+
+  lightbox.addEventListener('click', function (e) {
+    if (e.target === lightbox) closeLightbox();
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (lightbox.hidden) return;
+    if (e.key === 'Escape')     closeLightbox();
+    if (e.key === 'ArrowRight') nextPhoto();
+    if (e.key === 'ArrowLeft')  prevPhoto();
+  });
+
+  var touchStartX = 0;
+  lightbox.addEventListener('touchstart', function (e) {
+    if (e.touches.length === 1) touchStartX = e.touches[0].clientX;
+  }, { passive: true });
+  lightbox.addEventListener('touchend', function (e) {
+    if (!e.changedTouches.length) return;
+    var diff = e.changedTouches[0].clientX - touchStartX;
+    if (Math.abs(diff) > 50) {
+      if (diff > 0) prevPhoto(); else nextPhoto();
     }
-    var grid = document.createElement("div");
-    grid.className = "grid";
-    grid.style.gridTemplateColumns = "1fr";
-    rows.forEach(function (s) {
-      var d = document.createElement("article");
-      d.className = "wish-card";
-      var link = s.url ? '<a href="' + esc(s.url) + '" target="_blank" rel="noopener">Open attachment ↗</a>' : "";
-      d.innerHTML =
-        '<p class="who">' + esc(s.student) + (s.title ? " — " + esc(s.title) : "") + '</p>' +
-        '<p class="txt">' + esc(s.message || "") + '</p>' +
-        '<p class="when">' + esc(fmtDate(s.createdAt)) + ' · ' + link + '</p>';
-      grid.appendChild(d);
-    });
-    wrap.appendChild(grid);
-  }).catch(function (e) {
-    wrap.innerHTML = '<p class="muted" style="color:#fff">' + esc(e.message) + '</p>';
   });
-}
 
-function readFileB64(file) {
-  return new Promise(function (res, rej) {
-    var fr = new FileReader();
-    fr.onload = function () { res(String(fr.result).split(",")[1]); };
-    fr.onerror = function () { rej(new Error("Could not read file")); };
-    fr.readAsDataURL(file);
-  });
-}
 
-$("storyForm").addEventListener("submit", function (e) {
-  e.preventDefault();
-  var st = $("storyStatus");
-  var student = $("storyStudent").value.trim();
-  var title = $("storyTitle").value.trim();
-  var msg = $("storyMsg").value.trim();
-  var fileInput = $("storyFile");
-  var file = fileInput.files && fileInput.files[0];
+  /* ============================================================
+     CAKE — blow out candles
+  ============================================================ */
 
-  if (!student) { setStatus(st, "Student name is required.", true); return; }
-  if (!msg && !file) { setStatus(st, "Write a message or attach a file.", true); return; }
-  if (file && file.size > 8 * 1024 * 1024) { setStatus(st, "File must be under 8 MB.", true); return; }
-
-  setStatus(st, "Uploading…");
-
-  var p = { kind: "stories", student: student, title: title, message: msg };
-  var prep = file
-    ? readFileB64(file).then(function (b64) {
-        p.base64 = b64;
-        p.fileName = file.name;
-        p.mimeType = file.type || "application/octet-stream";
-      })
-    : Promise.resolve();
-
-  prep.then(function () { return api("uploadStory", p); })
-    .then(function () {
-      setStatus(st, "Thank you! Your story has been saved.");
-      $("storyForm").reset();
-      loadStories();
-    })
-    .catch(function (err) { setStatus(st, err.message, true); });
-});
 
 /* ============================================================
-   10. ADMIN
-   ============================================================ */
-function prepareAdmin() {
-  if (state.token) {
-    $("adminLogin").hidden = true;
-    $("adminDash").hidden = false;
-    renderAdmin(state.adminTab);
-  } else {
-    $("adminLogin").hidden = false;
-    $("adminDash").hidden = true;
-  }
-}
+   CAKE — REPEATABLE CANDLE CELEBRATION
+============================================================ */
 
-$("adminForm").addEventListener("submit", function (e) {
-  e.preventDefault();
-  var st = $("adminMsg");
-  setStatus(st, "Checking…");
-  api("login", { password: $("adminPass").value }, "").then(function (res) {
-    state.token = res.token;
-    sessionStorage.setItem("rcps_token", res.token);
-    $("adminPass").value = "";
-    setStatus(st, "");
-    prepareAdmin();
-    prepareStories();
-    $("topStatus").textContent = "admin";
-  }).catch(function (err) { setStatus(st, err.message, true); });
-});
-
-$("logoutBtn").addEventListener("click", function () {
-  api("logout", {}).catch(function () {});
-  state.token = "";
-  sessionStorage.removeItem("rcps_token");
-  $("topStatus").textContent = "";
-  prepareAdmin();
-  prepareStories();
-});
-
-/* ---- forgot password ---- */
-$("forgotBtn").addEventListener("click", function () {
-  var box = $("forgotBox");
-  box.hidden = !box.hidden;
-  if (box.hidden) return;
-  setStatus($("resetMsg"), "Loading security question…");
-  api("getSecurityQuestion", {}, "").then(function (res) {
-    $("secQText").textContent = res.question || "Security question";
-    setStatus($("resetMsg"), "");
-  }).catch(function (e) { setStatus($("resetMsg"), e.message, true); });
-});
-
-$("resetBtn").addEventListener("click", function () {
-  var st = $("resetMsg");
-  var answer = $("secA").value.trim();
-  var np = $("newPass").value;
-  if (!answer || np.length < 6) { setStatus(st, "Answer and a 6+ character password are required.", true); return; }
-  setStatus(st, "Resetting…");
-  api("resetPassword", { answer: answer, newPassword: np }, "").then(function () {
-    setStatus(st, "Password reset. You can log in now.");
-    $("secA").value = ""; $("newPass").value = "";
-  }).catch(function (e) { setStatus(st, e.message, true); });
-});
-
-/* ---- tabs ---- */
-$("adminTabs").addEventListener("click", function (e) {
-  var btn = e.target.closest(".tab");
-  if (!btn || !btn.dataset.tab) return;
-  Array.prototype.forEach.call(document.querySelectorAll("#adminTabs .tab"), function (t) {
-    t.classList.toggle("active", t === btn);
-  });
-  state.adminTab = btn.dataset.tab;
-  renderAdmin(state.adminTab);
-});
-
-/* ---- admin panel renderer ---- */
-function renderAdmin(tab) {
-  var panel = $("adminPanel");
-  panel.innerHTML = '<p class="muted">Loading…</p>';
-
-  if (tab === "settings") { renderSettings(panel); return; }
-  if (tab === "visitors") { renderVisitors(panel); return; }
-
-  api("adminList", { type: tab }).then(function (rows) {
-    if (!rows || !rows.length) { panel.innerHTML = '<p class="muted">Nothing here yet.</p>'; return; }
-    panel.innerHTML = "";
-
-    var bulk = document.createElement("div");
-    bulk.className = "bulkbar";
-    bulk.innerHTML = '<span>Bulk actions for selected rows →</span>' +
-      '<button class="btn small" data-bulk="show">Show</button>' +
-      '<button class="btn small" data-bulk="hide">Hide</button>' +
-      '<button class="btn small danger" data-bulk="delete">Delete</button>';
-    panel.appendChild(bulk);
-
-    rows.forEach(function (r) { panel.appendChild(adminRow(tab, r)); });
-
-    bulk.addEventListener("click", function (e) {
-      var b = e.target.closest("[data-bulk]");
-      if (!b) return;
-      var ids = Array.prototype.slice.call(panel.querySelectorAll("input[type=checkbox]:checked"))
-        .map(function (c) { return c.value; });
-      if (!ids.length) { alert("Select at least one row."); return; }
-      if (b.dataset.bulk === "delete" && !confirm("Delete " + ids.length + " item(s) permanently?")) return;
-      api("bulkAction", { type: tab, ids: ids, op: b.dataset.bulk })
-        .then(function () { renderAdmin(tab); })
-        .catch(function (err) { alert(err.message); });
-    });
-  }).catch(function (e) {
-    panel.innerHTML = '<p class="muted" style="color:#b0102a">' + esc(e.message) + '</p>';
-  });
-}
-
-function adminRow(type, r) {
-  var row = document.createElement("div");
-  row.className = "arow";
-
-  var cb = document.createElement("input");
-  cb.type = "checkbox";
-  cb.value = r.id;
-  row.appendChild(cb);
-
-  if (type === "photos" && r.url) {
-    var im = document.createElement("img");
-    im.className = "thumb";
-    im.src = r.url;
-    im.alt = "";
-    row.appendChild(im);
-  }
-
-  var body = document.createElement("div");
-  body.className = "body";
-
-  var title = type === "wishes" ? r.name
-            : type === "stories" ? (r.student + (r.title ? " — " + r.title : ""))
-            : (r.name || "Untitled");
-
-  var html = "<strong>" + esc(title) + "</strong>" +
-    '<span class="pill ' + esc(r.status) + '">' + esc(r.status) + '</span>';
-  html += "<p>" + esc(type === "wishes" ? r.message : (r.message || r.url || "")) + "</p>";
-  html += '<p style="font-size:11px;color:#8b7a7e">' + esc(fmtDate(r.createdAt)) + "</p>";
-  body.innerHTML = html;
-  row.appendChild(body);
-
-  var actions = document.createElement("div");
-  actions.className = "actions";
-
-  var toggle = document.createElement("button");
-  toggle.className = "btn small";
-  toggle.textContent = r.status === "visible" ? "Hide" : "Show";
-  toggle.addEventListener("click", function () {
-    api("setStatus", { type: type, id: r.id, status: r.status === "visible" ? "hidden" : "visible" })
-      .then(function () { renderAdmin(type); })
-      .catch(function (e) { alert(e.message); });
-  });
-  actions.appendChild(toggle);
-
-  var del = document.createElement("button");
-  del.className = "btn small danger";
-  del.textContent = "Delete";
-  del.addEventListener("click", function () {
-    if (!confirm("Delete this item?")) return;
-    api("deleteItem", { type: type, id: r.id })
-      .then(function () { renderAdmin(type); })
-      .catch(function (e) { alert(e.message); });
-  });
-  actions.appendChild(del);
-
-  row.appendChild(actions);
-  return row;
-}
-
-function renderVisitors(panel) {
-  api("adminList", { type: "visitors" }).then(function (rows) {
-    if (!rows || !rows.length) { panel.innerHTML = '<p class="muted">No visits logged yet.</p>'; return; }
-    var html = '<table class="vtable"><thead><tr>' +
-      '<th>Time</th><th>Name</th><th>IP</th><th>Device ID</th><th>Page</th><th>Device</th>' +
-      '</tr></thead><tbody>';
-    rows.slice(0, 500).forEach(function (v) {
-      html += "<tr><td>" + esc(fmtDate(v.time)) + "</td><td>" + esc(v.name || "—") +
-              "</td><td>" + esc(v.ip || "—") + "</td><td>" + esc(v.deviceId || "—") +
-              "</td><td>" + esc(v.page || "") + "</td><td>" + esc((v.device || "").slice(0, 70)) + "</td></tr>";
-    });
-    html += "</tbody></table>";
-    panel.innerHTML = html;
-  }).catch(function (e) {
-    panel.innerHTML = '<p class="muted">' + esc(e.message) + '</p>';
-  });
-}
-
-function renderSettings(panel) {
-  panel.innerHTML =
-    '<h3 style="font-family:var(--marker);margin:0 0 12px">Change admin password</h3>' +
-    '<label class="field"><span>Current password</span><input id="setOldPass" type="password"></label>' +
-    '<label class="field"><span>New password (min 6)</span><input id="setNewPass" type="password"></label>' +
-    '<button class="btn small" id="setPassBtn" type="button">Update password</button>' +
-    '<p class="status" id="setPassMsg" style="color:#7a0f26"></p>' +
-
-    '<hr style="border:0;border-top:1px dashed #d9c6c9;margin:24px 0">' +
-    '<h3 style="font-family:var(--marker);margin:0 0 12px">Security question</h3>' +
-    '<label class="field"><span>Question</span><input id="setSecQ" type="text"></label>' +
-    '<label class="field"><span>Answer</span><input id="setSecA" type="text"></label>' +
-    '<button class="btn small" id="setSecBtn" type="button">Save question &amp; answer</button>' +
-    '<p class="status" id="setSecMsg" style="color:#7a0f26"></p>' +
-
-    '<hr style="border:0;border-top:1px dashed #d9c6c9;margin:24px 0">' +
-    '<h3 style="font-family:var(--marker);margin:0 0 12px">Google Drive</h3>' +
-    '<p class="muted" style="padding:0 0 10px;text-align:left">' +
-      'Drop files into the <b>Photos</b> or <b>Videos</b> folder inside the main Drive folder, then press Sync.' +
-    '</p>' +
-    '<button class="btn small" id="syncBtn" type="button">Sync Drive folders</button>' +
-    '<p class="status" id="syncMsg" style="color:#7a0f26"></p>';
-
-  api("getSecurityQuestion", {}, "").then(function (r) {
-    if ($("setSecQ")) $("setSecQ").value = r.question || "";
-  }).catch(function () {});
-
-  $("setPassBtn").addEventListener("click", function () {
-    var st = $("setPassMsg");
-    setStatus(st, "Updating…");
-    api("changePassword", { oldPassword: $("setOldPass").value, newPassword: $("setNewPass").value })
-      .then(function () { setStatus(st, "Password updated."); $("setOldPass").value = ""; $("setNewPass").value = ""; })
-      .catch(function (e) { setStatus(st, e.message, true); });
-  });
-
-  $("setSecBtn").addEventListener("click", function () {
-    var st = $("setSecMsg");
-    setStatus(st, "Saving…");
-    api("updateSecurity", { question: $("setSecQ").value, answer: $("setSecA").value })
-      .then(function () { setStatus(st, "Security question updated."); $("setSecA").value = ""; })
-      .catch(function (e) { setStatus(st, e.message, true); });
-  });
-
-  $("syncBtn").addEventListener("click", function () {
-    var st = $("syncMsg");
-    setStatus(st, "Syncing…");
-    api("syncDrive").then(function (r) {
-      setStatus(st, "Added " + r.photos + " photo(s) and " + r.videos + " video(s).");
-    }).catch(function (e) { setStatus(st, e.message, true); });
-  });
-}
-
-/* ============================================================
-   11. CONFETTI
-   ============================================================ */
-var cv = $("bits"), cx = cv.getContext("2d"), bits = [], raf = null;
-var cols = ["#f2c46d", "#fffaf7", "#f5b5bf", "#1d0c10", "#f2c46d"];
-
-function sizeCanvas() {
-  var dpr = Math.min(2, window.devicePixelRatio || 1);
-  cv.width = Math.floor(window.innerWidth * dpr);
-  cv.height = Math.floor(window.innerHeight * dpr);
-  cx.setTransform(dpr, 0, 0, dpr, 0, 0);
-}
-sizeCanvas();
-
-function burst(x, y, n) {
-  if (reduce) n = Math.max(8, Math.round(n / 4));
-  for (var i = 0; i < n; i++) {
-    var a = Math.random() * Math.PI * 2, sp = 3 + Math.random() * 10;
-    bits.push({
-      x: x, y: y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 8,
-      w: 6 + Math.random() * 8, h: 5 + Math.random() * 8,
-      r: Math.random() * 6, vr: Math.random() * 0.4 - 0.2,
-      c: cols[(Math.random() * cols.length) | 0], life: 0, max: 100 + Math.random() * 80
-    });
-  }
-  if (!raf) raf = requestAnimationFrame(tick);
-}
-
-function tick() {
-  cx.clearRect(0, 0, window.innerWidth, window.innerHeight);
-  bits = bits.filter(function (b) { return b.life < b.max && b.y < window.innerHeight + 40; });
-  bits.forEach(function (b) {
-    b.life++; b.vy += 0.3; b.vx *= 0.99;
-    b.x += b.vx; b.y += b.vy; b.r += b.vr;
-    cx.save();
-    cx.translate(b.x, b.y); cx.rotate(b.r);
-    cx.globalAlpha = Math.max(0, 1 - b.life / b.max);
-    cx.fillStyle = b.c;
-    cx.fillRect(-b.w / 2, -b.h / 2, b.w, b.h);
-    cx.restore();
-  });
-  if (bits.length) raf = requestAnimationFrame(tick);
-  else { raf = null; cx.clearRect(0, 0, window.innerWidth, window.innerHeight); }
-}
-
-/* ============================================================
-   12. SCRATCH CARD
-   ============================================================ */
-var foil = $("foil"), fc = foil.getContext("2d"), area = $("cardArea"), hook = $("hook");
-var isDown = false, scratched = false, revealed = false, moves = 0, last = null;
-var hookBefore = hook.innerHTML;
-
-function paintFoil() {
-  var w = area.clientWidth, h = area.clientHeight;
-  if (!w || !h) return;
-  var dpr = Math.min(2, window.devicePixelRatio || 1);
-  foil.width = Math.floor(w * dpr);
-  foil.height = Math.floor(h * dpr);
-  fc.setTransform(dpr, 0, 0, dpr, 0, 0);
-  fc.globalCompositeOperation = "source-over";
-
-  var g = fc.createLinearGradient(0, 0, w, h);
-  g.addColorStop(0, "#c9972f"); g.addColorStop(0.5, "#f6dc94"); g.addColorStop(1, "#b98524");
-  fc.fillStyle = g; fc.fillRect(0, 0, w, h);
-
-  for (var i = 0; i < 420; i++) {
-    fc.fillStyle = "rgba(" + (Math.random() > 0.5 ? "255,255,255," : "23,21,26,") + (Math.random() * 0.12) + ")";
-    fc.fillRect(Math.random() * w, Math.random() * h, 1 + Math.random() * 20, 1);
-  }
-
-  var fs = Math.min(64, w * 0.17);
-  fc.fillStyle = "#1d0c10";
-  fc.textAlign = "center"; fc.textBaseline = "middle";
-  fc.save();
-  fc.translate(w / 2, h / 2); fc.rotate(-0.05);
-  fc.font = fs + 'px "Caveat Brush","Comic Sans MS",cursive';
-  fc.fillText("SCRATCH ME", 0, -fs * 0.3);
-  fc.font = Math.max(13, fs * 0.3) + 'px "Special Elite","Courier New",monospace';
-  fc.fillText("your gift is under here", 0, fs * 0.55);
-  fc.restore();
-}
-
-function ensureFoil() { if (!scratched && !revealed) paintFoil(); }
-
-function pos(e) {
-  if (typeof e.offsetX === "number" && typeof e.offsetY === "number") return { x: e.offsetX, y: e.offsetY };
-  var r = foil.getBoundingClientRect();
-  return { x: e.clientX - r.left, y: e.clientY - r.top };
-}
-
-function scratch(e) {
-  var p = pos(e);
-  fc.globalCompositeOperation = "destination-out";
-  fc.beginPath(); fc.arc(p.x, p.y, 26, 0, Math.PI * 2); fc.fill();
-  if (last) {
-    fc.lineWidth = 52; fc.lineCap = "round";
-    fc.beginPath(); fc.moveTo(last.x, last.y); fc.lineTo(p.x, p.y); fc.stroke();
-  }
-  last = p;
-}
-
-function cleared() {
-  var w = foil.width, h = foil.height;
-  if (!w || !h) return 0;
-  var d, n = 0, tot = 0, step = 16;
-  try { d = fc.getImageData(0, 0, w, h).data; } catch (e) { return 0; }
-  for (var y = 0; y < h; y += step)
-    for (var x = 0; x < w; x += step) { tot++; if (d[(y * w + x) * 4 + 3] < 40) n++; }
-  return tot ? n / tot : 0;
-}
-
-function reveal() {
-  if (revealed) return;
-  revealed = true; scratched = true; isDown = false; last = null;
-  foil.classList.add("gone");
-  $("skip").hidden = true;
-  $("cue").hidden = false;
-  hook.innerHTML = '<span class="hk">Happy birthday,</span> <span class="hl"></span>';
-  hook.querySelector(".hl").textContent = CONFIG.name;
-  hook.classList.remove("pop"); void hook.offsetWidth; hook.classList.add("pop");
-  var r = area.getBoundingClientRect();
-  burst(r.left + r.width / 2, r.top + r.height * 0.45, 170);
-}
-
-foil.addEventListener("pointerdown", function (e) {
-  if (revealed) return;
-  isDown = true; scratched = true; last = null;
-  try { foil.setPointerCapture(e.pointerId); } catch (err) {}
-  scratch(e);
-});
-foil.addEventListener("pointermove", function (e) {
-  if (!isDown || revealed) return;
-  scratch(e);
-  if (++moves % 10 === 0 && cleared() > 0.5) reveal();
-});
-function endStroke() {
-  if (!isDown) return;
-  isDown = false; last = null;
-  if (!revealed && scratched && cleared() > 0.5) reveal();
-}
-foil.addEventListener("pointerup", endStroke);
-foil.addEventListener("pointercancel", endStroke);
-foil.addEventListener("keydown", function (e) {
-  if (e.key === "Enter" || e.key === " " || e.key === "Spacebar") { e.preventDefault(); reveal(); }
-});
-$("skip").addEventListener("click", reveal);
-$("cue").addEventListener("click", function () { location.hash = "#wishes"; });
-
-/* ============================================================
-   13. CAKE
-   ============================================================ */
 (function cake() {
-  var candles = Array.prototype.slice.call(document.querySelectorAll(".candle"));
-  var wishEl = $("cakeWish");
-  var blown = 0, running = false;
+  var candles = Array.prototype.slice.call(
+    document.querySelectorAll('.candle')
+  );
 
+  var wish = $('cakeWish');
+  var blown = 0;
+  var celebrationRunning = false;
+
+  // Reset candles and celebration for another round
+  window.resetCakeCelebration = function () {
+    blown = 0;
+    celebrationRunning = false;
+
+    candles.forEach(function (c) {
+      c.classList.remove('blown');
+    });
+
+    if (wish) {
+      wish.hidden = true;
+    }
+  };
+
+  // Candle tap functionality
   candles.forEach(function (c) {
-    c.addEventListener("click", function () {
-      if (c.classList.contains("blown") || running) return;
-      c.classList.add("blown");
+    c.addEventListener('click', function () {
+
+      if (c.classList.contains('blown')) return;
+      if (celebrationRunning) return;
+
+      c.classList.add('blown');
       blown++;
+
       var r = c.getBoundingClientRect();
-      burst(r.left + r.width / 2, r.top + 18, 14);
+
+      // Candle sparkles
+      sparkle(
+        r.left + r.width / 2,
+        r.top + 20,
+        14
+      );
+
+      // All three candles extinguished
       if (blown === candles.length) {
-        running = true;
+
+        celebrationRunning = true;
+
         setTimeout(function () {
-          wishEl.hidden = false;
-          burst(window.innerWidth / 2, window.innerHeight * 0.55, 200);
+
+          if (wish) {
+            wish.hidden = false;
+          }
+
+          // Main birthday celebration
+          burst(
+            window.innerWidth / 2,
+            window.innerHeight * 0.55,
+            220
+          );
+
+          // Side celebrations
+          setTimeout(function () {
+
+            burst(
+              window.innerWidth * 0.25,
+              window.innerHeight * 0.4,
+              120
+            );
+
+            burst(
+              window.innerWidth * 0.75,
+              window.innerHeight * 0.4,
+              120
+            );
+
+          }, 260);
+
         }, 420);
       }
     });
   });
+
 })();
+
+
+
+  /* ============================================================
+     FETCH PHOTOS THEN BUILD EVERYTHING
+  ============================================================ */
+
+
+fetchGithubPhotos()
+  .then(function (photos) {
+    if (!Array.isArray(photos) || photos.length === 0) {
+      throw new Error("No photos were loaded.");
+    }
+
+    // Main photo
+    revealPic.src = photos[0].src;
+
+    // Moving gallery and photo counter
+    buildMarquee(photos);
+
+    // Reveal gallery
+    var sec = document.querySelector(
+      'section[aria-label="Photos"]'
+    );
+
+    if (sec) sec.classList.add('is-in');
+
+    console.log("[photos] Successfully loaded:", photos.length);
+  })
+  .catch(function (error) {
+    console.error("[photos] Gallery loading failed:", error);
+
+    // Reveal the section so it does not remain invisible
+    var sec = document.querySelector(
+      'section[aria-label="Photos"]'
+    );
+
+    if (sec) sec.classList.add('is-in');
+  });
+
+
+  /* ============================================================
+     CONFETTI + SPARKLES
+  ============================================================ */
+
+  var cv = $('bits');
+  var cx = cv.getContext('2d');
+  var bits = [];
+  var raf = null;
+  var cols = ['#f2c46d', '#fffaf7', '#f5b5bf', '#1d0c10', '#f2c46d'];
+  var sparkleCols = ['#f2c46d', '#ffe0a0', '#fffaf7', '#f5b5bf'];
+
+  function sizeCanvas() {
+    var dpr = Math.min(2, window.devicePixelRatio || 1);
+    cv.width = Math.floor(window.innerWidth * dpr);
+    cv.height = Math.floor(window.innerHeight * dpr);
+    cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  sizeCanvas();
+
+  function burst(x, y, n) {
+    if (reduce) n = Math.max(10, Math.round(n / 4));
+    for (var i = 0; i < n; i++) {
+      var a = Math.random() * Math.PI * 2;
+      var sp = 3 + Math.random() * 10;
+      bits.push({
+        x: x, y: y,
+        vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 8,
+        w: 6 + Math.random() * 8, h: 5 + Math.random() * 8,
+        r: Math.random() * 6, vr: Math.random() * 0.4 - 0.2,
+        c: cols[(Math.random() * cols.length) | 0],
+        life: 0, max: 100 + Math.random() * 80
+      });
+    }
+    if (!raf) raf = requestAnimationFrame(tick);
+  }
+
+  function sparkle(x, y, n) {
+    if (reduce) n = Math.max(1, Math.round(n / 3));
+    for (var i = 0; i < n; i++) {
+      var a = Math.random() * Math.PI * 2;
+      var sp = 1 + Math.random() * 4.5;
+      bits.push({
+        x: x, y: y,
+        vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 1.4,
+        w: 3 + Math.random() * 6, h: 3 + Math.random() * 6,
+        r: Math.random() * 6, vr: Math.random() * 0.5 - 0.25,
+        c: sparkleCols[(Math.random() * sparkleCols.length) | 0],
+        life: 0, max: 30 + Math.random() * 36
+      });
+    }
+    if (!raf) raf = requestAnimationFrame(tick);
+  }
+
+  function tick() {
+    cx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+    bits = bits.filter(function (b) { return b.life < b.max && b.y < window.innerHeight + 40; });
+    bits.forEach(function (b) {
+      b.life++; b.vy += 0.3; b.vx *= 0.99;
+      b.x += b.vx; b.y += b.vy; b.r += b.vr;
+      cx.save();
+      cx.translate(b.x, b.y); cx.rotate(b.r);
+      cx.globalAlpha = Math.max(0, 1 - b.life / b.max);
+      cx.fillStyle = b.c;
+      cx.fillRect(-b.w / 2, -b.h / 2, b.w, b.h);
+      cx.restore();
+    });
+    if (bits.length) raf = requestAnimationFrame(tick);
+    else { raf = null; cx.clearRect(0, 0, window.innerWidth, window.innerHeight); }
+  }
+
+
+  /* ============================================================
+     SCRATCH-ANYWHERE
+  ============================================================ */
+
+  var floatLayer = $('floatLayer');
+  var hintEl = $('scratchHint');
+  var scratchDeck = [];
+  var cooldownUntil = 0;
+  var foundCount = 0;
+
+  setTimeout(function () { if (hintEl) hintEl.hidden = false; }, 4200);
+
+  function nextScratchMessage() {
+    if (!scratchDeck.length) {
+      scratchDeck = (CONFIG.scratches || []).slice();
+      for (var i = scratchDeck.length - 1; i > 0; i--) {
+        var j = (Math.random() * (i + 1)) | 0;
+        var t = scratchDeck[i]; scratchDeck[i] = scratchDeck[j]; scratchDeck[j] = t;
+      }
+    }
+    return scratchDeck.pop();
+  }
+
+  function showScratchMessage(x, y) {
+    var now = performance.now();
+    if (now < cooldownUntil) return;
+    if (!CONFIG.scratches || !CONFIG.scratches.length) return;
+    cooldownUntil = now + 1200;
+
+    var text = nextScratchMessage();
+    var el = document.createElement('div');
+    el.className = 'scratch-msg';
+    el.textContent = text;
+
+    var maxW = Math.min(280, window.innerWidth - 24);
+    el.style.maxWidth = maxW + 'px';
+    var approxW = Math.min(maxW, 40 + text.length * 9.5);
+    var left = Math.min(Math.max(12, x - approxW / 2),
+                        Math.max(12, window.innerWidth - approxW - 12));
+    var top = Math.max(90, Math.min(y - 70, window.innerHeight - 90));
+    el.style.left = left + 'px';
+    el.style.top = top + 'px';
+
+    floatLayer.appendChild(el);
+    el.addEventListener('animationend', function () {
+      if (el.parentNode) el.parentNode.removeChild(el);
+    });
+
+    sparkle(x, y, 16);
+    foundCount++;
+    if (hintEl) {
+      hintEl.textContent = foundCount === 1
+        ? 'psst — 1 little note found · keep scratching'
+        : 'psst — ' + foundCount + ' little notes found · keep scratching';
+    }
+  }
+
+  var PROTECTED_SELECTOR = [
+    'button', 'a', 'input', 'textarea', 'select', 'label',
+    'audio', 'video', 'img', 'svg', 'canvas',
+    '#foil', '#floatLayer', '#lightbox',
+    '.marquee-item', '.note', '.letter', '.music-box',
+    '.cake-section', '.skip', '.cue', '.again', '.scratch-msg',
+    'h1', 'h2', 'p', 'span', 'figure'
+  ].join(',');
+
+  function isScratchableTarget(el) {
+    if (!el || el.nodeType !== 1) return false;
+    if (el.closest(PROTECTED_SELECTOR)) return false;
+    return true;
+  }
+
+  var scratchDown = false;
+  var scratchLast = null;
+  var scratchAccum = 0;
+  var scratchType = 'mouse';
+
+  document.addEventListener('pointerdown', function (e) {
+    if (!isScratchableTarget(e.target)) return;
+    scratchDown = true;
+    scratchType = e.pointerType || 'mouse';
+    scratchLast = { x: e.clientX, y: e.clientY };
+    scratchAccum = 0;
+  }, true);
+
+  document.addEventListener('pointermove', function (e) {
+    if (!scratchDown || !scratchLast) return;
+    if (e.pointerType && e.pointerType !== scratchType) return;
+    if (scratchType === 'mouse' && e.buttons === 0) {
+      scratchDown = false; scratchLast = null; scratchAccum = 0; return;
+    }
+    var dx = e.clientX - scratchLast.x;
+    var dy = e.clientY - scratchLast.y;
+    var dist = Math.sqrt(dx * dx + dy * dy);
+    if (dist < 1) return;
+
+    scratchAccum += dist;
+    scratchLast = { x: e.clientX, y: e.clientY };
+
+    if (dist > 5) {
+      sparkle(e.clientX + (Math.random() - 0.5) * 18,
+              e.clientY + (Math.random() - 0.5) * 18, 2);
+    }
+    if (scratchAccum > 48) {
+      showScratchMessage(e.clientX, e.clientY);
+      scratchAccum = 0;
+    }
+  }, true);
+
+  function endScratchPointer() { scratchDown = false; scratchLast = null; scratchAccum = 0; }
+  document.addEventListener('pointerup', endScratchPointer, true);
+  document.addEventListener('pointercancel', endScratchPointer, true);
+  window.addEventListener('blur', endScratchPointer);
+
+
+  /* ============================================================
+     SCRATCH CARD
+  ============================================================ */
+
+  var foil = $('foil');
+  var fc = foil.getContext('2d');
+  var area = $('cardArea');
+  var hook = $('hook');
+
+  var isDown = false;
+  var scratched = false;
+  var revealed = false;
+  var moves = 0;
+  var last = null;
+  var demoRun = false;
+  var hookBefore = hook.innerHTML;
+
+  function paintFoil() {
+    var w = area.clientWidth, h = area.clientHeight;
+    if (!w || !h) return;
+
+    var dpr = Math.min(2, window.devicePixelRatio || 1);
+    foil.width = Math.floor(w * dpr);
+    foil.height = Math.floor(h * dpr);
+    fc.setTransform(dpr, 0, 0, dpr, 0, 0);
+    fc.globalCompositeOperation = 'source-over';
+
+    var g = fc.createLinearGradient(0, 0, w, h);
+    g.addColorStop(0, '#c9972f');
+    g.addColorStop(0.5, '#f6dc94');
+    g.addColorStop(1, '#b98524');
+    fc.fillStyle = g;
+    fc.fillRect(0, 0, w, h);
+
+    for (var i = 0; i < 420; i++) {
+      fc.fillStyle = 'rgba(' +
+        (Math.random() > 0.5 ? '255,255,255,' : '23,21,26,') +
+        (Math.random() * 0.12) + ')';
+      fc.fillRect(Math.random() * w, Math.random() * h, 1 + Math.random() * 20, 1);
+    }
+
+    var fs = Math.min(64, w * 0.17);
+    fc.fillStyle = '#1d0c10';
+    fc.textAlign = 'center';
+    fc.textBaseline = 'middle';
+
+    fc.save();
+    fc.translate(w / 2, h / 2);
+    fc.rotate(-0.05);
+    fc.font = fs + 'px "Caveat Brush", "Comic Sans MS", cursive';
+    fc.fillText('SCRATCH ME', 0, -fs * 0.3);
+    fc.font = Math.max(14, fs * 0.3) + 'px "Special Elite", "Courier New", monospace';
+    fc.fillText('your gift is under here', 0, fs * 0.55);
+    fc.restore();
+  }
+
+  function ensureFoil() { if (!scratched && !revealed) paintFoil(); }
+
+  if (document.fonts && document.fonts.ready && document.fonts.ready.then) {
+    document.fonts.ready.then(function () { ensureFoil(); setTimeout(demo, 1500); });
+  } else {
+    ensureFoil(); setTimeout(demo, 1500);
+  }
+
+  function demo() {
+    if (scratched || revealed || reduce || demoRun) return;
+    var w = area.clientWidth, h = area.clientHeight;
+    if (!w || !h) return;
+    demoRun = true;
+    var t0 = performance.now(), dur = 1300, prev = null;
+
+    function step(now) {
+      if (scratched || revealed) return;
+      var t = Math.min(1, (now - t0) / dur);
+      var x = w * (0.18 + 0.64 * t);
+      var y = h * (0.42 + 0.1 * Math.sin(t * 11));
+
+      fc.globalCompositeOperation = 'destination-out';
+      fc.lineWidth = 46; fc.lineCap = 'round';
+      fc.beginPath();
+      if (prev) { fc.moveTo(prev.x, prev.y); fc.lineTo(x, y); }
+      else { fc.arc(x, y, 23, 0, Math.PI * 2); }
+      fc.stroke(); fc.fill();
+      prev = { x: x, y: y };
+      if (t < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+
+  function pos(e) {
+    if (typeof e.offsetX === 'number' && typeof e.offsetY === 'number') {
+      return { x: e.offsetX, y: e.offsetY };
+    }
+    var r = foil.getBoundingClientRect();
+    return { x: e.clientX - r.left, y: e.clientY - r.top };
+  }
+
+  function scratch(e) {
+    var p = pos(e);
+    fc.globalCompositeOperation = 'destination-out';
+    fc.beginPath();
+    fc.arc(p.x, p.y, 26, 0, Math.PI * 2);
+    fc.fill();
+    if (last) {
+      fc.lineWidth = 52; fc.lineCap = 'round';
+      fc.beginPath(); fc.moveTo(last.x, last.y); fc.lineTo(p.x, p.y); fc.stroke();
+    }
+    last = p;
+  }
+
+  function cleared() {
+    var w = foil.width, h = foil.height;
+    if (!w || !h) return 0;
+    var d, n = 0, tot = 0, step = 16;
+    try { d = fc.getImageData(0, 0, w, h).data; } catch (err) { return 0; }
+    for (var y = 0; y < h; y += step)
+      for (var x = 0; x < w; x += step) {
+        tot++;
+        if (d[(y * w + x) * 4 + 3] < 40) n++;
+      }
+    return tot ? n / tot : 0;
+  }
+
+  function reveal() {
+    if (revealed) return;
+    revealed = true; scratched = true; isDown = false; last = null;
+
+    foil.classList.add('gone');
+    $('skip').hidden = true;
+    $('cue').hidden = false;
+
+    hook.innerHTML = '<span class="hk">Happy birthday,</span> <span class="hl"></span>';
+    hook.querySelector('.hl').textContent = CONFIG.name;
+    hook.classList.remove('pop');
+    void hook.offsetWidth;
+    hook.classList.add('pop');
+
+    var r = area.getBoundingClientRect();
+    burst(r.left + r.width / 2, r.top + r.height * 0.45, 170);
+  }
+
+  foil.addEventListener('pointerdown', function (e) {
+    if (revealed) return;
+    isDown = true; scratched = true; last = null;
+    try { foil.setPointerCapture(e.pointerId); } catch (err) {}
+    scratch(e);
+  });
+
+  foil.addEventListener('pointermove', function (e) {
+    if (!isDown || revealed) return;
+    scratch(e);
+    if (++moves % 10 === 0 && cleared() > 0.5) reveal();
+  });
+
+  function endStroke() {
+    if (!isDown) return;
+    isDown = false; last = null;
+    if (!revealed && scratched && cleared() > 0.5) reveal();
+  }
+
+  foil.addEventListener('pointerup', endStroke);
+  foil.addEventListener('pointercancel', endStroke);
+
+  foil.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar') {
+      e.preventDefault(); reveal();
+    }
+  });
+
+  $('skip').addEventListener('click', reveal);
+  $('cue').addEventListener('click', function () {
+    $('more').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
+  });
+
+
+  /* ============================================================
+     RESET SCRATCH CARD
+  ============================================================ */
+
+  $('again').addEventListener('click', function () {
+    // RESET ALL 3 CANDLES AND THE CAKE CELEBRATION
+    window.resetCakeCelebration();
+    revealed = false; scratched = false; isDown = false;
+    last = null; moves = 0; demoRun = false;
+
+    hook.innerHTML = hookBefore;
+    hook.classList.remove('pop');
+    foil.classList.remove('gone');
+    $('skip').hidden = false;
+    $('cue').hidden = true;
+
+    requestAnimationFrame(function () {
+      paintFoil();
+      $('top').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
+      setTimeout(demo, 1200);
+    });
+  });
+
+
+  /* ============================================================
+     RESIZE + SCROLL REVEAL
+  ============================================================ */
+
+  var resizeTimer = null;
+  window.addEventListener('resize', function () {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(function () { sizeCanvas(); ensureFoil(); }, 180);
+  });
+
+  (function scrollReveal() {
+    var items = document.querySelectorAll('.reveal');
+    if (!('IntersectionObserver' in window) || reduce) {
+      for (var i = 0; i < items.length; i++) items[i].classList.add('is-in');
+      return;
+    }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-in');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { rootMargin: '0px 0px -12% 0px', threshold: 0.08 });
+    for (var j = 0; j < items.length; j++) io.observe(items[j]);
+  })();
+
+})();
+
 
 /* ============================================================
-   14. BOOT
-   ============================================================ */
-function boot() {
-  if (API_URL.indexOf("PASTE_") === 0) {
-    $("topStatus").textContent = "API not configured";
-    console.warn("Set API_URL in index.html to your Apps Script Web App URL.");
+   PLATFORM NAVIGATION — PHASE 2 FRONTEND SHELL
+   Does not alter the original birthday feature code above.
+============================================================ */
+(function platformNavigation() {
+  'use strict';
+
+  // Public endpoint only. Keep Drive IDs and all admin credentials in Apps Script.
+  window.BIRTHDAY_PLATFORM_CONFIG = Object.freeze({
+    apiUrl: 'https://script.google.com/macros/s/AKfycby0Z1i3RB5bFb6Ch70npQRUHo15vmWV3B0m4zzyWsQpIqQ8kL4D8W_Pz3h9GpXjdUAF/exec',
+    visitorVerification: 'google',
+    wishLifetimeLimit: 10,
+    wishCooldownSeconds: 60
+  });
+
+  var toggle = document.getElementById('birthdayMenuToggle');
+  var panel = document.getElementById('birthdayMenuPanel');
+  var backdrop = document.getElementById('birthdayMenuBackdrop');
+  var links = Array.prototype.slice.call(document.querySelectorAll('[data-page]'));
+  var pages = {
+    home: document.getElementById('homePage'),
+    wishes: document.getElementById('wishesPage'),
+    videos: document.getElementById('videosPage'),
+    stories: document.getElementById('storiesPage'),
+    admin: document.getElementById('adminPage')
+  };
+  var menuOpen = false;
+
+  function setMenu(open) {
+    menuOpen = !!open;
+    toggle.setAttribute('aria-expanded', menuOpen ? 'true' : 'false');
+    toggle.setAttribute('aria-label', menuOpen ? 'Close navigation menu' : 'Open navigation menu');
+    panel.classList.toggle('open', menuOpen);
+    panel.setAttribute('aria-hidden', menuOpen ? 'false' : 'true');
+    backdrop.hidden = !menuOpen;
+    backdrop.classList.toggle('open', menuOpen);
+    document.body.style.overflow = menuOpen ? 'hidden' : '';
   }
-  if (state.token) $("topStatus").textContent = "admin";
 
-  fetchIp().then(function (ip) {
-    state.ip = ip;
-    logVisit("view", location.hash || "#home");
-  });
-
-  /* main hero photo = first visible photo from Drive */
-  api("listPhotos").then(function (rows) {
-    if (rows && rows.length) {
-      $("revealPic").src = rows[0].url;
+  function activatePage(name) {
+    // Photos deliberately uses the existing Home gallery; its original IDs,
+    // marquee, captions and lightbox remain untouched.
+    if (name === 'photos') {
+      Object.keys(pages).forEach(function (key) {
+        if (pages[key]) pages[key].hidden = key !== 'home';
+      });
+      document.body.classList.add('home-active');
+      setMenu(false);
+      window.setTimeout(function () {
+        var photoSection = document.querySelector('section[aria-label="Photos"]');
+        if (photoSection) photoSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 60);
+    } else {
+      if (!pages[name]) return;
+      Object.keys(pages).forEach(function (key) {
+        if (pages[key]) pages[key].hidden = key !== name;
+      });
+      document.body.classList.toggle('home-active', name === 'home');
+      setMenu(false);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
-  }).catch(function () {});
 
-  $("revealPic").addEventListener("error", function () {
-    $("revealPic").style.background = "#d9d7d0";
+    links.forEach(function (link) {
+      if (link.tagName === 'BUTTON' && link.hasAttribute('data-page')) {
+        if (link.dataset.page === name) link.setAttribute('aria-current', 'page');
+        else link.removeAttribute('aria-current');
+      }
+    });
+  }
+
+  toggle.addEventListener('click', function () { setMenu(!menuOpen); });
+  backdrop.addEventListener('click', function () { setMenu(false); });
+  links.forEach(function (link) {
+    link.addEventListener('click', function () { activatePage(link.dataset.page); });
+  });
+  document.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape' && menuOpen) setMenu(false);
   });
 
-  document.fonts && document.fonts.ready
-    ? document.fonts.ready.then(ensureFoil)
-    : ensureFoil();
-
-  route();
-}
-
-window.addEventListener("resize", function () {
-  sizeCanvas();
-  clearTimeout(window.__rz);
-  window.__rz = setTimeout(ensureFoil, 180);
-});
-
-boot();
-
+  // Start on the original birthday page, preserving its original experience.
+  activatePage('home');
 })();
+
 </script>
+
 </body>
 </html>
