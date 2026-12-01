@@ -124,6 +124,7 @@ h1.pop { animation: pop .7s cubic-bezier(.3,1.5,.5,1); }
   margin: 0; padding: 0; font-family: var(--marker);
   font-size: clamp(1.05rem,3.6vw,1.9rem);
   line-height: 1.12; text-align: left; overflow-wrap: anywhere;
+  white-space: pre-wrap;
 }
 #foil {
   position: absolute; inset: 0;
@@ -517,7 +518,7 @@ h1.pop { animation: pop .7s cubic-bezier(.3,1.5,.5,1); }
 .app-topbar{position:fixed;z-index:90;top:12px;left:12px;right:12px;display:flex;align-items:center;gap:12px;pointer-events:none}
 .app-topbar>*{pointer-events:auto}.nav-toggle,.account-chip{border:1px solid rgba(242,196,109,.75);background:rgba(29,12,16,.88);color:var(--gold);border-radius:999px;min-width:44px;height:44px;padding:0 14px;cursor:pointer;box-shadow:0 4px 16px #25071244;backdrop-filter:blur(10px)}.nav-toggle{font-size:20px}.topbar-title{font:1.15rem var(--marker);color:var(--gold);text-shadow:0 2px 6px #300714;flex:1}.account-chip{font:12px var(--type);max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .nav-scrim{position:fixed;inset:0;background:#10050bc9;z-index:100}.nav-drawer{position:fixed;z-index:101;inset:0 auto 0 0;width:min(340px,88vw);padding:22px 18px;background:#260813;color:#fffaf7;box-shadow:20px 0 60px #0006;transform:translateX(-105%);transition:transform .28s ease;display:flex;flex-direction:column}.nav-drawer.open{transform:translateX(0)}.drawer-head{display:flex;align-items:center;gap:12px;padding:12px 4px 24px;border-bottom:1px solid #ffffff25}.drawer-mark{font-size:28px;color:var(--gold)}.drawer-head strong{display:block;font:1.35rem var(--marker)}.drawer-head small{color:#f2c46d99}.drawer-head button{margin-left:auto;background:none;border:0;color:var(--gold);font-size:30px;cursor:pointer}.drawer-links{display:grid;gap:7px;padding-top:20px}.drawer-links button{border:0;background:transparent;color:#fffaf7;text-align:left;padding:13px 12px;border-radius:12px;display:flex;gap:14px;align-items:center;cursor:pointer;font:16px var(--type)}.drawer-links button span{font-size:13px}.drawer-links button.active,.drawer-links button:hover{background:#ffffff16;color:var(--gold)}.drawer-account{margin-top:auto;padding:16px 8px;color:#f2c46dbb;font:12px var(--type);border-top:1px solid #ffffff25;overflow-wrap:anywhere}
-.auth-modal{position:fixed;inset:0;z-index:120;background:#10050bdc;display:grid;place-items:center;padding:20px}.auth-modal[hidden],.app-view[hidden],.nav-scrim[hidden]{display:none}.auth-card{width:min(440px,100%);background:#fffaf7;color:#241017;border-radius:18px;padding:30px;position:relative;box-shadow:0 24px 80px #0008}.auth-card h2{font:2rem var(--marker);margin:0 0 10px}.auth-card p{font-size:13px}.modal-x{position:absolute;right:14px;top:10px;border:0;background:none;font-size:26px;cursor:pointer}.small-muted{font-size:12px;color:#9d7c83}.auth-card .small-muted{margin-top:16px}.eyebrow{letter-spacing:.18em;font:11px var(--type);color:var(--gold);margin:0 0 8px}.backend-shell{max-width:1100px;margin:0 auto;padding:10px var(--gutter) 90px;color:var(--sheet);min-height:60vh}.app-view{animation:backendIn .3s ease both}.view-heading{padding:42px 0 22px}.view-heading h2{font:clamp(2.4rem,7vw,4rem) var(--marker);line-height:1;margin:0 0 12px}.view-heading p:not(.eyebrow){max-width:720px;color:#fffaf7cc}.panel{background:#fffaf7;color:#241017;border-radius:16px;padding:22px;margin:18px 0;box-shadow:0 12px 34px #25071233}.panel h3{font:1.65rem var(--marker);margin:0 0 10px}.panel label{display:block;font-size:12px;margin:13px 0 6px;color:#65313e}.panel input:not([type=checkbox]),.panel textarea,.admin-toolbar select,.admin-subgrid select,.admin-subgrid input:not([type=checkbox]),.admin-subgrid textarea,.story-compose input,.story-compose textarea{width:100%;border:1px solid #e3cbd0;border-radius:9px;padding:12px;background:#fff;color:#241017;font:14px var(--type);margin:4px 0}.panel textarea{min-height:110px;resize:vertical}.gold-button,.subtle-button{border:0;border-radius:999px;padding:11px 18px;cursor:pointer;font:13px var(--type)}.gold-button{background:var(--gold);color:#241017}.gold-button:disabled{opacity:.55;cursor:wait}.subtle-button{background:#f4e5e8;color:#5a1a2a}.panel-actions,.panel-title-row,.admin-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.inline-status{min-height:18px;font-size:12px;color:#8a243a;margin:8px 0 0}.content-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}.wish-card,.media-card{background:#fffaf7;color:#241017;border-radius:14px;padding:18px;box-shadow:0 10px 24px #25071233;overflow-wrap:anywhere}.wish-card p{white-space:pre-wrap;margin:8px 0}.wish-card small,.media-card small{color:#946d76;font-size:11px}.media-card img,.media-card video,.media-card .video-frame{width:100%;height:280px;max-height:300px;object-fit:cover;border:0;border-radius:9px;background:#2c111a}.media-card h3{font:1.35rem var(--marker);margin:10px 0 4px}.media-card p{font-size:12px;white-space:pre-wrap}.notice-panel{border:1px solid #f2c46d99;background:#3a0d1b;padding:16px 18px;border-radius:12px;font-size:13px}.notice-panel p{margin:8px 0 0;color:#fffaf7cc}.story-compose{max-width:760px}.story-row{padding:14px 0;border-bottom:1px solid #ead8dc}.story-row:last-child{border:0}.story-row h4{margin:0;font:1.3rem var(--marker)}.story-row p{font-size:12px;color:#85636b}.story-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.story-actions button,.record-actions button{border:0;border-radius:8px;padding:7px 10px;cursor:pointer;font-size:11px;background:#f3e4e7;color:#521727}.admin-toolbar{background:#fffaf7;color:#241017;padding:14px;border-radius:12px}.admin-toolbar select{max-width:260px;padding:10px;border-radius:8px}.admin-records{display:grid;gap:10px;margin:16px 0}.record-row{background:#fffaf7;color:#241017;border-radius:12px;padding:14px;overflow-wrap:anywhere;cursor:pointer;transition:box-shadow .2s ease,transform .15s ease}.record-row:hover{box-shadow:0 6px 22px #25071244;transform:translateY(-1px)}.record-row pre{white-space:pre-wrap;word-break:break-word;max-height:160px;overflow:auto;background:#f7edf0;padding:8px;border-radius:6px;font-size:10px}.record-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.record-actions button.danger{background:#f7d9de;color:#8a1029}.admin-subgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}.admin-subgrid .panel{margin:8px 0}.flag-list{display:grid;gap:10px}.flag-list label,.confirm-line{display:flex;align-items:center;gap:9px;font-size:12px}.diagnostic-output{white-space:pre-wrap;overflow-wrap:anywhere;background:#220914;color:#f2c46d;border-radius:10px;padding:16px;font-size:12px;max-height:500px;overflow:auto}.backend-footer{display:flex;justify-content:space-between;gap:10px;padding-top:28px;color:#f2c46d99;font-size:11px}.backend-footer #backendHealth{overflow-wrap:anywhere}.backend-footer .bad{color:#ffb6c2}.backend-footer .good{color:#b6efc4}
+.auth-modal{position:fixed;inset:0;z-index:120;background:#10050bdc;display:grid;place-items:center;padding:20px;overflow-y:auto}.auth-modal[hidden],.app-view[hidden],.nav-scrim[hidden]{display:none}.auth-card{width:min(480px,100%);background:#fffaf7;color:#241017;border-radius:18px;padding:30px;position:relative;box-shadow:0 24px 80px #0008;max-height:calc(100vh - 40px);overflow-y:auto}.auth-card h2{font:2rem var(--marker);margin:0 0 10px}.auth-card h3{font:1.1rem var(--marker);margin:0 0 8px;color:#5a1a2a}.auth-card p{font-size:13px}.modal-x{position:absolute;right:14px;top:10px;border:0;background:none;font-size:26px;cursor:pointer}.small-muted{font-size:12px;color:#9d7c83}.auth-card .small-muted{margin-top:16px}.eyebrow{letter-spacing:.18em;font:11px var(--type);color:var(--gold);margin:0 0 8px}.backend-shell{max-width:1100px;margin:0 auto;padding:10px var(--gutter) 90px;color:var(--sheet);min-height:60vh}.app-view{animation:backendIn .3s ease both}.view-heading{padding:42px 0 22px}.view-heading h2{font:clamp(2.4rem,7vw,4rem) var(--marker);line-height:1;margin:0 0 12px}.view-heading p:not(.eyebrow){max-width:720px;color:#fffaf7cc}.panel{background:#fffaf7;color:#241017;border-radius:16px;padding:22px;margin:18px 0;box-shadow:0 12px 34px #25071233}.panel h3{font:1.65rem var(--marker);margin:0 0 10px}.panel label{display:block;font-size:12px;margin:13px 0 6px;color:#65313e}.panel input:not([type=checkbox]),.panel textarea,.admin-toolbar select,.admin-subgrid select,.admin-subgrid input:not([type=checkbox]),.admin-subgrid textarea,.story-compose input,.story-compose textarea{width:100%;border:1px solid #e3cbd0;border-radius:9px;padding:12px;background:#fff;color:#241017;font:14px var(--type);margin:4px 0}.panel textarea{min-height:110px;resize:vertical}.gold-button,.subtle-button{border:0;border-radius:999px;padding:11px 18px;cursor:pointer;font:13px var(--type)}.gold-button{background:var(--gold);color:#241017}.gold-button:disabled{opacity:.55;cursor:wait}.subtle-button{background:#f4e5e8;color:#5a1a2a}.panel-actions,.panel-title-row,.admin-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.inline-status{min-height:18px;font-size:12px;color:#8a243a;margin:8px 0 0}.content-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}.wish-card,.media-card{background:#fffaf7;color:#241017;border-radius:14px;padding:18px;box-shadow:0 10px 24px #25071233;overflow-wrap:anywhere;position:relative}.wish-card.is-test::before{content:"TEST";position:absolute;top:8px;right:8px;background:#ffe9b6;color:#7a4a0b;font:9px var(--type);padding:2px 6px;border-radius:6px;letter-spacing:.06em;font-weight:700}.wish-card p{white-space:pre-wrap;margin:8px 0}.wish-card small,.media-card small{color:#946d76;font-size:11px}.media-card img,.media-card video,.media-card .video-frame{width:100%;height:280px;max-height:300px;object-fit:cover;border:0;border-radius:9px;background:#2c111a}.media-card h3{font:1.35rem var(--marker);margin:10px 0 4px}.media-card p{font-size:12px;white-space:pre-wrap}.media-card.is-test::before{content:"TEST";position:absolute;top:8px;right:8px;background:#ffe9b6;color:#7a4a0b;font:9px var(--type);padding:2px 6px;border-radius:6px;letter-spacing:.06em;font-weight:700;z-index:2}.notice-panel{border:1px solid #f2c46d99;background:#3a0d1b;padding:16px 18px;border-radius:12px;font-size:13px}.notice-panel p{margin:8px 0 0;color:#fffaf7cc}.story-compose{max-width:760px}.story-row{padding:14px 0;border-bottom:1px solid #ead8dc}.story-row:last-child{border:0}.story-row h4{margin:0;font:1.3rem var(--marker)}.story-row p{font-size:12px;color:#85636b}.story-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.story-actions button,.record-actions button{border:0;border-radius:8px;padding:7px 10px;cursor:pointer;font-size:11px;background:#f3e4e7;color:#521727}.admin-toolbar{background:#fffaf7;color:#241017;padding:14px;border-radius:12px}.admin-toolbar select{max-width:260px;padding:10px;border-radius:8px}.admin-records{display:grid;gap:10px;margin:16px 0}.record-row{background:#fffaf7;color:#241017;border-radius:12px;padding:14px;overflow-wrap:anywhere;cursor:pointer;transition:box-shadow .2s ease,transform .15s ease}.record-row:hover{box-shadow:0 6px 22px #25071244;transform:translateY(-1px)}.record-row pre{white-space:pre-wrap;word-break:break-word;max-height:160px;overflow:auto;background:#f7edf0;padding:8px;border-radius:6px;font-size:10px}.record-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.record-actions button.danger{background:#f7d9de;color:#8a1029}.admin-subgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}.admin-subgrid .panel{margin:8px 0}.flag-list{display:grid;gap:10px}.flag-list label,.confirm-line{display:flex;align-items:center;gap:9px;font-size:12px}.diagnostic-output{white-space:pre-wrap;overflow-wrap:anywhere;background:#220914;color:#f2c46d;border-radius:10px;padding:16px;font-size:12px;max-height:500px;overflow:auto}.backend-footer{display:flex;justify-content:space-between;gap:10px;padding-top:28px;color:#f2c46d99;font-size:11px}.backend-footer #backendHealth{overflow-wrap:anywhere}.backend-footer .bad{color:#ffb6c2}.backend-footer .good{color:#b6efc4}
 @keyframes backendIn{from{opacity:0;translate:0 8px}to{opacity:1;translate:0 0}}
 
 /* Homepage wish stream */
@@ -646,11 +647,75 @@ h1.pop { animation: pop .7s cubic-bezier(.3,1.5,.5,1); }
   </nav>
   <div class="drawer-account" id="drawerAccount">You are viewing as a guest.</div>
 </aside>
+
+<!-- AUTH MODAL -->
 <div class="auth-modal" id="authModal" hidden role="dialog" aria-modal="true" aria-labelledby="authTitle">
-  <div class="auth-card"><button class="modal-x" id="authClose" type="button" aria-label="Close">×</button><p class="eyebrow">YOUR ACCOUNT</p><h2 id="authTitle">Sign in with Google</h2><p>Sign in to submit a birthday wish, upload memories or send a message. Your Google account determines your permissions.</p><div id="googleSignInButton"></div><p class="small-muted" id="authStatusText">Your email and role are verified by the Apps Script backend.</p></div>
+  <div class="auth-card">
+    <button class="modal-x" id="authClose" type="button" aria-label="Close">×</button>
+    <p class="eyebrow">YOUR ACCOUNT</p>
+    <h2 id="authTitle">Sign in</h2>
+    <p>Sign in to submit a birthday wish, upload memories or send a message.</p>
+
+    <div id="googleSignInButton"></div>
+    <p class="small-muted" id="authStatusText">Or use another option below.</p>
+
+    <div id="passwordLoginSection" style="margin-top:18px;padding-top:18px;border-top:1px solid #e3cbd0">
+      <h3>Admin password login</h3>
+      <input id="adminPasswordInput" type="password" placeholder="Admin password" autocomplete="current-password" style="width:100%;border:1px solid #e3cbd0;border-radius:9px;padding:12px;background:#fff;color:#241017;font:14px var(--type);margin:4px 0" />
+      <button class="gold-button" id="adminPasswordLoginBtn" type="button" style="width:100%;margin-top:6px">Sign in with password</button>
+      <p style="margin:10px 0 0;font-size:12px;text-align:center"><a href="#" id="forgotPasswordLink" style="color:#c8102e;text-decoration:underline">Forgot password?</a></p>
+    </div>
+
+    <div id="testLoginSection" style="margin-top:18px;padding-top:18px;border-top:1px solid #e3cbd0">
+      <h3>Anonymous / test login</h3>
+      <p class="small-muted">Use a test password provided to you (no Google account required).</p>
+      <input id="testPasswordInput" type="password" placeholder="Test password" autocomplete="off" style="width:100%;border:1px solid #e3cbd0;border-radius:9px;padding:12px;background:#fff;color:#241017;font:14px var(--type);margin:4px 0" />
+      <button class="gold-button" id="testPasswordLoginBtn" type="button" style="width:100%;margin-top:6px">Sign in as test user</button>
+    </div>
+
+    <p class="inline-status" id="loginStatus" role="status" style="margin-top:12px"></p>
+  </div>
 </div>
 
-<!-- Notification panel -->
+<!-- FORGOT PASSWORD MODAL -->
+<div class="auth-modal" id="forgotModal" hidden role="dialog" aria-modal="true" aria-labelledby="forgotTitle">
+  <div class="auth-card">
+    <button class="modal-x" id="forgotClose" type="button" aria-label="Close">×</button>
+    <p class="eyebrow">RECOVER ACCESS</p>
+    <h2 id="forgotTitle">Reset admin password</h2>
+    <p>Answer the security question to set a new password.</p>
+    <label style="display:block;font-size:12px;color:#65313e;margin-top:12px">Security question</label>
+    <p id="securityQuestionText" style="background:#f7edf0;border-radius:9px;padding:12px;font:14px var(--type);color:#241017;margin:4px 0 12px">Loading…</p>
+    <label style="display:block;font-size:12px;color:#65313e">Your answer</label>
+    <input id="forgotAnswer" type="text" placeholder="Answer" style="width:100%;border:1px solid #e3cbd0;border-radius:9px;padding:12px;background:#fff;color:#241017;font:14px var(--type);margin:4px 0" />
+    <label style="display:block;font-size:12px;color:#65313e;margin-top:10px">New password (min 12 chars)</label>
+    <input id="forgotNewPassword" type="password" placeholder="New password" autocomplete="new-password" style="width:100%;border:1px solid #e3cbd0;border-radius:9px;padding:12px;background:#fff;color:#241017;font:14px var(--type);margin:4px 0" />
+    <button class="gold-button" id="forgotSubmitBtn" type="button" style="width:100%;margin-top:10px">Reset password</button>
+    <p class="inline-status" id="forgotStatus" role="status"></p>
+  </div>
+</div>
+
+<!-- CHANGE PASSWORD MODAL -->
+<div class="auth-modal" id="changePasswordModal" hidden role="dialog" aria-modal="true" aria-labelledby="changePasswordTitle">
+  <div class="auth-card">
+    <button class="modal-x" id="changePasswordClose" type="button" aria-label="Close">×</button>
+    <p class="eyebrow">SECURITY</p>
+    <h2 id="changePasswordTitle">Set a new password</h2>
+    <p id="changePasswordHint">You're using the default password. Please change it now.</p>
+    <label style="display:block;font-size:12px;color:#65313e;margin-top:12px">New password (min 12 chars)</label>
+    <input id="newPassword1" type="password" placeholder="New password" autocomplete="new-password" style="width:100%;border:1px solid #e3cbd0;border-radius:9px;padding:12px;background:#fff;color:#241017;font:14px var(--type);margin:4px 0" />
+    <label style="display:block;font-size:12px;color:#65313e;margin-top:10px">Confirm new password</label>
+    <input id="newPassword2" type="password" placeholder="Confirm new password" autocomplete="new-password" style="width:100%;border:1px solid #e3cbd0;border-radius:9px;padding:12px;background:#fff;color:#241017;font:14px var(--type);margin:4px 0" />
+    <p id="currentPasswordRow" hidden style="margin-top:10px">
+      <label style="display:block;font-size:12px;color:#65313e;margin-bottom:4px">Current password</label>
+      <input id="currentPasswordInput" type="password" placeholder="Current password" style="width:100%;border:1px solid #e3cbd0;border-radius:9px;padding:12px;background:#fff;color:#241017;font:14px var(--type);margin:0" />
+    </p>
+    <button class="gold-button" id="changePasswordSubmitBtn" type="button" style="width:100%;margin-top:10px">Change password</button>
+    <p class="inline-status" id="changePasswordStatus" role="status"></p>
+  </div>
+</div>
+
+<!-- NOTIFICATION PANEL -->
 <div class="notif-panel" id="notifPanel" role="dialog" aria-label="Notifications">
   <div class="notif-panel-head">
     <h3>Notifications</h3>
@@ -751,11 +816,11 @@ h1.pop { animation: pop .7s cubic-bezier(.3,1.5,.5,1); }
 
 
 <!-- BACKEND-POWERED SECTIONS -->
-<main class="backend-shell" id="backendViews">
+<main class="backend-shell" id="backendViews" hidden>
   <section class="app-view" id="view-wishes" hidden>
     <div class="view-heading"><p class="eyebrow">COMMUNITY WALL</p><h2>Birthday Wishes</h2><p>Leave a respectful message for Rana Sir. Verified users may submit up to 10 wishes, with a 60-second gap between submissions.</p></div>
     <p class="page-counter" id="wishesCounter">Loading…</p>
-    <div class="panel wish-compose"><label for="wishMessage">Your message</label><textarea id="wishMessage" maxlength="1000" placeholder="Write your birthday wish here…"></textarea><div class="panel-actions"><span class="small-muted" id="wishCounter">0 / 1000</span><button class="gold-button" id="submitWishBtn" type="button">Submit wish</button></div><p class="inline-status" id="wishStatus" role="status"></p></div>
+    <div class="panel wish-compose"><label for="wishMessage">Your message</label><textarea id="wishMessage" maxlength="10000" placeholder="Write your birthday wish here…"></textarea><div class="panel-actions"><span class="small-muted" id="wishCounter">0 / 10000</span><button class="gold-button" id="submitWishBtn" type="button">Submit wish</button></div><p class="inline-status" id="wishStatus" role="status"></p></div>
     <div class="content-grid" id="publicWishes"><p class="small-muted">Loading wishes…</p></div>
   </section>
 
@@ -789,8 +854,8 @@ h1.pop { animation: pop .7s cubic-bezier(.3,1.5,.5,1); }
     <div class="view-heading"><p class="eyebrow">YOUR ACTIVITY</p><h2>My content</h2><p>Everything you've submitted to this site, in one place.</p></div>
     <div id="myContentLoginPrompt" class="my-login-prompt" hidden>
       <p><strong>Please sign in first</strong></p>
-      <p>You need to sign in with Google to see your wishes, messages and uploads.</p>
-      <button class="gold-button" id="myContentLoginBtn" type="button">Sign in with Google</button>
+      <p>You need to sign in to see your wishes, messages and uploads.</p>
+      <button class="gold-button" id="myContentLoginBtn" type="button">Sign in</button>
     </div>
     <div id="myContentMain" hidden>
       <div class="my-content-summary">
@@ -818,7 +883,34 @@ h1.pop { animation: pop .7s cubic-bezier(.3,1.5,.5,1); }
     <div class="admin-subgrid">
       <div class="panel"><h3>Upload public media</h3><p class="small-muted">Admin uploads go live immediately. Visitor uploads stay pending until approved.</p><label for="adminMediaType">Media type</label><select id="adminMediaType"><option value="photos">Photo</option><option value="videos">Video</option></select><input id="adminMediaFile" type="file" accept="image/jpeg,image/png,image/webp,image/gif,video/mp4,video/webm,video/quicktime" /><input id="adminMediaTitle" placeholder="Title" /><input id="adminMediaShort" placeholder="Short caption" maxlength="300" /><textarea id="adminMediaLong" placeholder="Long description" maxlength="3000"></textarea><button class="gold-button" id="uploadMediaBtn" type="button">Upload media</button></div>
       <div class="panel"><h3>Feature controls</h3><p class="small-muted">Changes are saved to the Settings sheet. Only the owner can toggle maintenance mode.</p><div id="featureFlags" class="flag-list">Loading settings…</div><button class="gold-button" id="saveFlagsBtn" type="button">Save feature settings</button></div>
-      <div class="panel"><h3>Change user role</h3><p class="small-muted">Only the site owner can change user roles. The user must sign in once before their role can be changed.</p><input id="roleEmail" type="email" placeholder="Google account email" /><select id="roleValue"><option value="student">Student</option><option value="developer">Developer</option><option value="admin">Admin</option></select><button class="gold-button" id="saveRoleBtn" type="button">Update role</button></div>
+      <div class="panel" id="adminSecurityPanel" hidden>
+        <h3>Change admin password</h3>
+        <p class="small-muted">Change your admin password. Minimum 12 characters.</p>
+        <input id="secCurrentPassword" type="password" placeholder="Current password" autocomplete="current-password" />
+        <input id="secNewPassword" type="password" placeholder="New password (min 12 chars)" autocomplete="new-password" />
+        <button class="gold-button" id="secChangePasswordBtn" type="button">Change password</button>
+        <p class="inline-status" id="secPasswordStatus" role="status"></p>
+
+        <h3 style="margin-top:22px">Change security question</h3>
+        <p class="small-muted">Used to reset your password if you forget it.</p>
+        <input id="secQuestionInput" placeholder="Security question" maxlength="200" />
+        <input id="secAnswerInput" placeholder="Answer" maxlength="200" />
+        <button class="gold-button" id="secChangeQABtn" type="button">Update security Q&amp;A</button>
+        <p class="inline-status" id="secQAStatus" role="status"></p>
+      </div>
+      <div class="panel" id="adminTestPasswordsPanel" hidden>
+        <h3>Test user passwords</h3>
+        <p class="small-muted">Generate passwords to give to people who can't use a Google account. Test users can wish (15 max, 30s cooldown) and upload media. All test submissions carry a "TEST" badge.</p>
+        <input id="newTestLabel" placeholder="Label (e.g. 'For Officer X')" maxlength="120" />
+        <button class="gold-button" id="createTestPasswordBtn" type="button">Generate password</button>
+        <p class="inline-status" id="testPasswordStatus" role="status"></p>
+        <div id="testPasswordsList" style="margin-top:14px"></div>
+      </div>
+      <div class="panel" id="adminRolePanel" hidden>
+        <h3>Change user role</h3>
+        <p class="small-muted">Only the site owner can change user roles. The user must sign in once before their role can be changed.</p>
+        <input id="roleEmail" type="email" placeholder="Google account email" /><select id="roleValue"><option value="student">Student</option><option value="developer">Developer</option><option value="admin">Admin</option></select><button class="gold-button" id="saveRoleBtn" type="button">Update role</button>
+      </div>
       <div class="panel"><h3>Export data</h3><p class="small-muted">Exports require a recent Google sign-in.</p><select id="exportType"><option>Wishes</option><option>Stories</option><option>Photos</option><option>Videos</option><option>Replies</option><option>Users</option><option>Visitors</option><option>ActivityLog</option><option>Attachments</option><option>Settings</option><option>Notifications</option></select><label class="confirm-line"><input id="exportConfirm" type="checkbox" /> I confirm this data export.</label><button class="gold-button" id="exportBtn" type="button">Export JSON</button></div>
     </div>
   </section>
@@ -828,7 +920,7 @@ h1.pop { animation: pop .7s cubic-bezier(.3,1.5,.5,1); }
     <div class="panel"><div class="panel-title-row"><h3>Backend diagnostics</h3><button class="gold-button" id="runDiagnosticsBtn" type="button">Run diagnostics</button></div><pre class="diagnostic-output" id="diagnosticsOutput">Diagnostics have not been run.</pre></div>
   </section>
 
-  <div class="backend-footer"><span id="backendHealth">Connecting to birthday backend…</span><span>Backend v2.1.0</span></div>
+  <div class="backend-footer"><span id="backendHealth">Connecting to birthday backend…</span><span>Backend v2.2.0</span></div>
 </main>
 
 <div class="lightbox" id="lightbox" hidden aria-hidden="true">
@@ -1080,7 +1172,6 @@ With Respect & Gratitude.`,
     });
   })();
 
-  // Load fixed hero photo for the scratch card (NEVER auto-replaced)
   fetchFixedHeroPhoto()
     .then(function (url) { revealPic.src = url; })
     .catch(function (err) {
@@ -1088,7 +1179,6 @@ With Respect & Gratitude.`,
       revealPic.src = placeholder(initials, 800, 1000);
     });
 
-  // Load photos for the marquee (separate concern)
   fetchBackendPhotos()
     .then(function (photos) {
       if (!Array.isArray(photos) || photos.length === 0) throw new Error("No photos were loaded.");
@@ -1225,7 +1315,7 @@ With Respect & Gratitude.`,
 })();
 </script>
 
-<!-- ============ BACKEND-POWERED APP (v2.1.0 Wave 1) ============ -->
+<!-- ============ BACKEND-POWERED APP (v2.2.0 Wave 2A) ============ -->
 <script>
 (function birthdayBackendApp(){
   'use strict';
@@ -1236,22 +1326,31 @@ With Respect & Gratitude.`,
     maxMediaBytes: 8 * 1024 * 1024,
     maxAttachmentBytes: 5 * 1024 * 1024,
     tokenStorageKey: 'rana_bday_idtoken_v2',
-    tokenExpiryKey: 'rana_bday_token_exp_v2'
+    tokenExpiryKey: 'rana_bday_token_exp_v2',
+    pwdSessionKey: 'rana_bday_pwd_session_v2',
+    pwdExpiryKey: 'rana_bday_pwd_exp_v2',
+    testIdKey: 'rana_bday_test_id_v2',
+    testPwdKey: 'rana_bday_test_pwd_v2',
+    testExpiryKey: 'rana_bday_test_exp_v2'
   };
 
   var $ = function(id){ return document.getElementById(id); };
   var state = {
     idToken: '',
+    passwordSession: '',
+    testPasswordId: '',
+    testPassword: '',
     user: null,
-    flags: {wishesEnabled:true,storiesEnabled:true,photosEnabled:true,videosEnabled:true,visitorMediaUploadsEnabled:true,animatedWishesEnabled:true,maintenanceMode:false},
+    flags: {wishesEnabled:true,storiesEnabled:true,photosEnabled:true,videosEnabled:true,visitorMediaUploadsEnabled:true,animatedWishesEnabled:true,maintenanceMode:false,testUsersEnabled:true},
     currentView: 'home',
     photos: [], videos: [], wishes: [],
     wishStreamLoaded: false,
     myContentLoaded: false,
     myContentData: null,
     myContentTab: 'wishes',
-    notifications: {admin:null, user:null},
-    notifPanelOpen: false
+    notifications: {items: [], unread: 0},
+    notifPanelOpen: false,
+    adminLastList: 'Wishes'
   };
 
   var nav = $('navDrawer'), scrim = $('navScrim');
@@ -1259,10 +1358,9 @@ With Respect & Gratitude.`,
   function escapeHtml(v){ return String(v==null?'':v).replace(/[&<>"']/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
   function setStatus(id,msg,isError){ var el=$(id); if(el){ el.textContent=msg||''; el.style.color=isError?'#b21f3a':''; } }
   function setBusy(btn,busy,label){ if(!btn) return; if(busy){ btn.dataset.orig=btn.textContent; btn.textContent=label||'Working…'; btn.disabled=true; } else{ btn.textContent=btn.dataset.orig||btn.textContent; btn.disabled=false; } }
-  function b64(buf){ var bytes=new Uint8Array(buf), s=''; for(var i=0;i<bytes.length;i++) s+=String.fromCharCode(bytes[i]); return btoa(s); }
   function fmtTime(v){ if(!v) return ''; try { var d = new Date(v); if (isNaN(d.getTime())) return String(v); return d.toLocaleString(); } catch(e){ return String(v); } }
 
-  /* Token persistence */
+  /* ============ Token persistence ============ */
   function saveToken(token, expSeconds){
     try {
       localStorage.setItem(APP_CONFIG.tokenStorageKey, token);
@@ -1284,8 +1382,53 @@ With Respect & Gratitude.`,
       localStorage.removeItem(APP_CONFIG.tokenExpiryKey);
     } catch(e) {}
   }
+  function savePasswordSession(session){
+    try {
+      localStorage.setItem(APP_CONFIG.pwdSessionKey, session);
+      localStorage.setItem(APP_CONFIG.pwdExpiryKey, String(Date.now() + 55 * 60 * 1000));
+    } catch(e){}
+  }
+  function loadPasswordSession(){
+    try {
+      var s = localStorage.getItem(APP_CONFIG.pwdSessionKey);
+      var exp = parseInt(localStorage.getItem(APP_CONFIG.pwdExpiryKey) || '0', 10);
+      if (!s || Date.now() > exp) return '';
+      return s;
+    } catch(e) { return ''; }
+  }
+  function saveTestSession(id, pwd){
+    try {
+      localStorage.setItem(APP_CONFIG.testIdKey, id);
+      localStorage.setItem(APP_CONFIG.testPwdKey, pwd);
+      localStorage.setItem(APP_CONFIG.testExpiryKey, String(Date.now() + 110 * 60 * 1000));
+    } catch(e){}
+  }
+  function loadTestSession(){
+    try {
+      var id = localStorage.getItem(APP_CONFIG.testIdKey);
+      var pwd = localStorage.getItem(APP_CONFIG.testPwdKey);
+      var exp = parseInt(localStorage.getItem(APP_CONFIG.testExpiryKey) || '0', 10);
+      if (!id || !pwd || Date.now() > exp) return null;
+      return {id: id, pwd: pwd};
+    } catch(e) { return null; }
+  }
+  function clearAllSessions(){
+    clearToken();
+    try {
+      localStorage.removeItem(APP_CONFIG.pwdSessionKey);
+      localStorage.removeItem(APP_CONFIG.pwdExpiryKey);
+      localStorage.removeItem(APP_CONFIG.testIdKey);
+      localStorage.removeItem(APP_CONFIG.testPwdKey);
+      localStorage.removeItem(APP_CONFIG.testExpiryKey);
+    } catch(e) {}
+    state.idToken = '';
+    state.passwordSession = '';
+    state.testPasswordId = '';
+    state.testPassword = '';
+    state.user = null;
+  }
 
-  /* API */
+  /* ============ API helpers ============ */
   function apiGet(action){
     return fetch(APP_CONFIG.apiUrl+'?action='+encodeURIComponent(action)+'&t='+Date.now(),{cache:'no-store',redirect:'follow'})
       .then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); })
@@ -1300,22 +1443,32 @@ With Respect & Gratitude.`,
   }
 
   function apiPost(action,payload){
-    if(!state.idToken) return Promise.reject(new Error('Please sign in with Google first.'));
+    if(!state.idToken && !state.passwordSession && !state.testPassword) {
+      return Promise.reject(new Error('Please sign in first.'));
+    }
+    var body = {
+      action: action,
+      payload: payload || {},
+      idToken: state.idToken || '',
+      passwordSession: state.passwordSession || '',
+      testPasswordId: state.testPasswordId || '',
+      testPassword: state.testPassword || ''
+    };
     return fetch(APP_CONFIG.apiUrl,{
       method:'POST', mode:'cors', redirect:'follow',
       headers:{'Content-Type':'text/plain;charset=utf-8'},
-      body: JSON.stringify({action:action,payload:payload||{},idToken:state.idToken})
+      body: JSON.stringify(body)
     })
     .then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.text(); })
     .then(function(t){
-      var x; try{ x=JSON.parse(t); } catch(e){ throw new Error('Backend returned non-JSON. Check deployment.'); }
+      var x; try{ x=JSON.parse(t); } catch(e){ throw new Error('Backend returned non-JSON.'); }
       if(!x||x.ok!==true){
         var msg=x&&x.error&&x.error.message||'Backend request failed';
         var code=x&&x.error&&x.error.code;
-        if(['AUTH_REQUIRED','REAUTH_REQUIRED','INVALID_GOOGLE_TOKEN','ACCOUNT_DISABLED'].indexOf(code)>=0){
-          clearToken();
-          state.idToken=''; state.user=null; renderAccount();
-          if(code!=='ACCOUNT_DISABLED') openAuth();
+        if(['AUTH_REQUIRED','REAUTH_REQUIRED','INVALID_GOOGLE_TOKEN','ACCOUNT_DISABLED','INVALID_PASSWORD','LOCKED_OUT'].indexOf(code)>=0){
+          clearAllSessions();
+          renderAccount();
+          if(code!=='ACCOUNT_DISABLED' && code!=='LOCKED_OUT') openAuth();
         }
         throw new Error(msg);
       }
@@ -1323,393 +1476,448 @@ With Respect & Gratitude.`,
     });
   }
 
-  function requireSignIn(){ if(state.user&&state.idToken) return true; openAuth(); return false; }
+  function requireSignIn(){ if(state.user) return true; openAuth(); return false; }
 
-  /* AUTH */
+  /* ============ AUTH ============ */
   function openAuth(){ $('authModal').hidden=false; initGoogle(); }
   function closeAuth(){ $('authModal').hidden=true; }
 
   function renderAccount(){
-    var label = state.user ? (state.user.name||state.user.email)+' · '+state.user.role : 'Sign in';
+    var label = state.user ? ((state.user.name||state.user.email)+' · '+state.user.role) : 'Sign in';
     $('accountChip').textContent = label;
-    $('drawerAccount').textContent = state.user ? state.user.email+' · '+state.user.role+(state.user.isOwner?' (owner)':'') : 'You are viewing as a guest.';
+    $('drawerAccount').textContent = state.user ? (state.user.email+' · '+state.user.role+(state.user.isOwner?' (owner)':'')) : 'You are viewing as a guest.';
     $('adminNavItem').hidden = !(state.user && state.user.role==='admin');
     $('developerNavItem').hidden = !(state.user && (state.user.role==='developer'||state.user.role==='admin'));
     $('myContentNavItem').hidden = !state.user;
+
+    var isAdmin = state.user && state.user.role==='admin';
+    var isOwner = state.user && state.user.isOwner;
+    if ($('adminSecurityPanel')) $('adminSecurityPanel').hidden = !isOwner;
+    if ($('adminTestPasswordsPanel')) $('adminTestPasswordsPanel').hidden = !isOwner;
+    if ($('adminRolePanel')) $('adminRolePanel').hidden = !isOwner;
+
     var roleEmail=$('roleEmail'), roleValue=$('roleValue'), saveRoleBtn=$('saveRoleBtn');
     if(roleEmail && roleValue && saveRoleBtn){
-      var canEdit = !!(state.user && state.user.isOwner);
+      var canEdit = !!isOwner;
       roleEmail.disabled = !canEdit; roleValue.disabled = !canEdit; saveRoleBtn.disabled = !canEdit;
-      saveRoleBtn.title = canEdit ? '' : 'Only the site owner can change roles.';
+    }
+
+    if (state.user) {
+      $('passwordLoginSection').style.display = 'none';
+      $('testLoginSection').style.display = 'none';
+    } else {
+      $('passwordLoginSection').style.display = '';
+      $('testLoginSection').style.display = '';
     }
   }
 
-  function handleCredential(response){
+  function decodeJwtPayload(token){
     try {
-      var parts = String(response.credential).split('.');
-      if (parts.length === 3) {
-        var payload = JSON.parse(atob(parts[1].replace(/-/g,'+').replace(/_/g,'/')));
-        if (payload.exp) saveToken(response.credential, payload.exp);
-      }
-    } catch(e) {}
+      var parts = String(token).split('.');
+      if (parts.length !== 3) return null;
+      var b64 = parts[1].replace(/-/g,'+').replace(/_/g,'/');
+      while (b64.length % 4) b64 += '=';
+      return JSON.parse(decodeURIComponent(escape(atob(b64))));
+    } catch(e) { return null; }
+  }
+
+  function handleCredential(response){
+    var payload = decodeJwtPayload(response.credential);
+    if (payload && payload.exp) saveToken(response.credential, payload.exp);
     state.idToken = response.credential;
+    state.passwordSession = '';
+    state.testPasswordId = '';
+    state.testPassword = '';
+    try {
+      localStorage.removeItem(APP_CONFIG.pwdSessionKey);
+      localStorage.removeItem(APP_CONFIG.testIdKey);
+    } catch(e){}
     apiPost('authStatus',{})
       .then(function(user){
         state.user = user;
         renderAccount();
         closeAuth();
+        setStatus('loginStatus', '');
         refreshNotifications();
-        if(state.currentView==='stories') loadMyStories();
-        if(state.currentView==='wishes') loadWishes();
+        if(state.currentView==='stories') refreshMyStories();
         if(state.currentView==='mycontent') loadMyContent();
-        if(state.currentView==='admin' && user.role==='admin'){ loadAdminList(); renderFlags(); }
+        if(state.currentView==='admin') { loadAdminRecords(); loadFeatureFlags(); }
       })
-      .catch(function(e){
-        clearToken();
-        state.idToken=''; state.user=null;
-        renderAccount();
-        $('authStatusText').textContent = e.message;
-      });
+      .catch(function(e){ setStatus('loginStatus', e.message, true); });
   }
 
-  var googleInitialized = false;
+  var googleInitDone = false;
   function initGoogle(){
-    if(APP_CONFIG.googleClientId.indexOf('PASTE_')===0){ $('authStatusText').textContent = 'Set APP_CONFIG.googleClientId in index.html.'; return; }
-    if(!window.google || !google.accounts || !google.accounts.id) return;
-    if(!googleInitialized){
-      google.accounts.id.initialize({ client_id: APP_CONFIG.googleClientId, callback: handleCredential, auto_select: true, cancel_on_tap_outside: true });
-      googleInitialized = true;
+    if (googleInitDone) return;
+    if (window.google && google.accounts && google.accounts.id) {
+      try {
+        google.accounts.id.initialize({
+          client_id: APP_CONFIG.googleClientId,
+          callback: handleCredential,
+          ux_mode: 'popup',
+          cancel_on_tap_outside: true
+        });
+        var container = $('googleSignInButton');
+        container.innerHTML = '';
+        google.accounts.id.renderButton(container, {
+          theme: 'filled_black',
+          size: 'large',
+          text: 'signin_with',
+          shape: 'pill',
+          width: 340
+        });
+        googleInitDone = true;
+      } catch(e) { console.error('Google init failed', e); }
+    } else {
+      setTimeout(initGoogle, 250);
     }
-    google.accounts.id.renderButton($('googleSignInButton'),{ theme:'outline', size:'large', shape:'pill', text:'signin_with', width:260 });
   }
 
-  /* NOTIFICATIONS */
-  function refreshNotifications(){
-    if(!state.user) {
-      $('notifBadge').hidden = true;
-      return;
-    }
-    apiPost('getNotifications',{})
-      .then(function(data){
-        state.notifications = data;
-        var unread = (data.user && data.user.unread) || 0;
-        if (state.user.role === 'admin' && data.admin) unread += data.admin.unread;
-        var badge = $('notifBadge');
-        if (unread > 0) { badge.textContent = String(unread); badge.hidden = false; }
-        else { badge.hidden = true; }
-        renderNotifList();
+  function passwordLogin(){
+    var pwd = $('adminPasswordInput').value;
+    if (!pwd) { setStatus('loginStatus', 'Enter the admin password', true); return; }
+    setBusy($('adminPasswordLoginBtn'), true, 'Signing in…');
+    fetch(APP_CONFIG.apiUrl, {
+      method:'POST', mode:'cors', redirect:'follow',
+      headers:{'Content-Type':'text/plain;charset=utf-8'},
+      body: JSON.stringify({action:'passwordLogin', payload:{password: pwd}})
+    })
+    .then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.text(); })
+    .then(function(t){
+      var x; try { x = JSON.parse(t); } catch(e) { throw new Error('Invalid response'); }
+      if (!x.ok) throw new Error((x.error&&x.error.message)||'Login failed');
+      state.passwordSession = x.data.passwordSession;
+      state.idToken = ''; state.testPasswordId = ''; state.testPassword = '';
+      savePasswordSession(state.passwordSession);
+      state.user = x.data.user;
+      renderAccount();
+      closeAuth();
+      setStatus('loginStatus','');
+      refreshNotifications();
+      if (state.currentView === 'stories') refreshMyStories();
+      else if (state.currentView === 'mycontent') loadMyContent();
+      else if (state.currentView === 'admin') { loadAdminRecords(); loadFeatureFlags(); }
+    })
+    .catch(function(e){ setStatus('loginStatus', e.message, true); })
+    .then(function(){ setBusy($('adminPasswordLoginBtn'), false); });
+  }
+
+  function testLogin(){
+    var pwd = $('testPasswordInput').value;
+    if (!pwd) { setStatus('loginStatus', 'Enter the test password', true); return; }
+    setBusy($('testPasswordLoginBtn'), true, 'Signing in…');
+    fetch(APP_CONFIG.apiUrl, {
+      method:'POST', mode:'cors', redirect:'follow',
+      headers:{'Content-Type':'text/plain;charset=utf-8'},
+      body: JSON.stringify({action:'testPasswordLogin', payload:{password: pwd}})
+    })
+    .then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.text(); })
+    .then(function(t){
+      var x; try { x = JSON.parse(t); } catch(e) { throw new Error('Invalid response'); }
+      if (!x.ok) throw new Error((x.error&&x.error.message)||'Login failed');
+      state.testPasswordId = x.data.id;
+      state.testPassword = pwd;
+      state.idToken = ''; state.passwordSession = '';
+      saveTestSession(state.testPasswordId, state.testPassword);
+      state.user = x.data.user;
+      renderAccount();
+      closeAuth();
+      setStatus('loginStatus','');
+      refreshNotifications();
+      if (state.currentView === 'stories') refreshMyStories();
+      else if (state.currentView === 'mycontent') loadMyContent();
+    })
+    .catch(function(e){ setStatus('loginStatus', e.message, true); })
+    .then(function(){ setBusy($('testPasswordLoginBtn'), false); });
+  }
+
+  function openForgot(){
+    $('forgotModal').hidden = false;
+    $('securityQuestionText').textContent = 'Loading…';
+    apiGet('getSecurityQuestion')
+      .then(function(d){ $('securityQuestionText').textContent = (d && d.question) || 'No security question set.'; })
+      .catch(function(){ $('securityQuestionText').textContent = 'Could not load security question.'; });
+  }
+  function closeForgot(){ $('forgotModal').hidden = true; }
+
+  function submitForgot(){
+    var answer = $('forgotAnswer').value.trim();
+    var newPwd = $('forgotNewPassword').value;
+    if (!answer) { setStatus('forgotStatus','Answer is required', true); return; }
+    if (newPwd.length < 12) { setStatus('forgotStatus','Password must be at least 12 characters', true); return; }
+    setBusy($('forgotSubmitBtn'), true, 'Resetting…');
+    fetch(APP_CONFIG.apiUrl, {
+      method:'POST', mode:'cors', redirect:'follow',
+      headers:{'Content-Type':'text/plain;charset=utf-8'},
+      body: JSON.stringify({action:'resetPasswordBySecurity', payload:{answer: answer, newPassword: newPwd}})
+    })
+    .then(function(r){ return r.text(); })
+    .then(function(t){
+      var x; try { x = JSON.parse(t); } catch(e) { throw new Error('Invalid response'); }
+      if (!x.ok) throw new Error((x.error&&x.error.message)||'Reset failed');
+      setStatus('forgotStatus','Password reset. You can now sign in.');
+      setTimeout(closeForgot, 1400);
+    })
+    .catch(function(e){ setStatus('forgotStatus', e.message, true); })
+    .then(function(){ setBusy($('forgotSubmitBtn'), false); });
+  }
+
+  function openChangePassword(requireCurrent){
+    $('changePasswordModal').hidden = false;
+    $('currentPasswordRow').hidden = !requireCurrent;
+    $('changePasswordHint').textContent = requireCurrent ? 'Enter your current password to set a new one.' : "You're using the default password. Please change it now.";
+  }
+  function closeChangePassword(){ $('changePasswordModal').hidden = true; }
+
+  function submitChangePassword(){
+    var p1 = $('newPassword1').value;
+    var p2 = $('newPassword2').value;
+    var cur = $('currentPasswordInput').value;
+    if (p1.length < 12) { setStatus('changePasswordStatus','Password must be at least 12 characters', true); return; }
+    if (p1 !== p2) { setStatus('changePasswordStatus','Passwords do not match', true); return; }
+    setBusy($('changePasswordSubmitBtn'), true, 'Saving…');
+    apiPost('changePassword', {currentPassword: cur || '', newPassword: p1})
+      .then(function(){
+        setStatus('changePasswordStatus','Password updated.');
+        setTimeout(closeChangePassword, 1200);
       })
-      .catch(function(){});
+      .catch(function(e){ setStatus('changePasswordStatus', e.message, true); })
+      .then(function(){ setBusy($('changePasswordSubmitBtn'), false); });
   }
 
-  function renderNotifList(){
-    var list = $('notifList');
-    var items = [];
-    if (state.user && state.user.role === 'admin' && state.notifications.admin) {
-      items = items.concat(state.notifications.admin.list || []);
-    }
-    if (state.notifications.user) {
-      items = items.concat(state.notifications.user.list || []);
-    }
-    items.sort(function(a,b){ return new Date(b.createdAt) - new Date(a.createdAt); });
-    if (!items.length) {
-      list.innerHTML = '<div class="notif-empty">No notifications yet.</div>';
-      return;
-    }
-    list.innerHTML = items.slice(0, 50).map(function(n){
-      return '<div class="notif-item'+(n.read?'':' unread')+'" data-id="'+escapeHtml(n.id)+'">'
-        + '<div class="notif-meta">'+escapeHtml(fmtTime(n.createdAt))+'</div>'
-        + '<p class="notif-text">'+escapeHtml(n.message)+'</p>'
-        + '</div>';
-    }).join('');
-    list.querySelectorAll('.notif-item').forEach(function(el){
-      el.addEventListener('click', function(){
-        var id = el.getAttribute('data-id');
-        apiPost('markNotificationsRead',{ ids: [id] }).then(function(){
-          el.classList.remove('unread');
-          refreshNotifications();
-        }).catch(function(){});
-      });
-    });
-  }
+  /* ============ NAV ============ */
+  function openDrawer(){ nav.classList.add('open'); scrim.hidden = false; nav.setAttribute('aria-hidden','false'); $('navToggle').setAttribute('aria-expanded','true'); }
+  function closeDrawer(){ nav.classList.remove('open'); scrim.hidden = true; nav.setAttribute('aria-hidden','true'); $('navToggle').setAttribute('aria-expanded','false'); }
 
-  $('notifBell').addEventListener('click', function(){
-    state.notifPanelOpen = !state.notifPanelOpen;
-    $('notifPanel').classList.toggle('open', state.notifPanelOpen);
-    if (state.notifPanelOpen) refreshNotifications();
-  });
-  $('notifClose').addEventListener('click', function(){
-    state.notifPanelOpen = false;
-    $('notifPanel').classList.remove('open');
-  });
-  document.addEventListener('click', function(e){
-    if (state.notifPanelOpen && !$('notifPanel').contains(e.target) && !$('notifBell').contains(e.target)) {
-      state.notifPanelOpen = false;
-      $('notifPanel').classList.remove('open');
-    }
-  });
-
-  /* ROUTER */
   function showView(name){
+    closeDrawer();
     state.currentView = name;
-    $('homeView').hidden = name!=='home';
-    $('backendViews').style.display = name==='home' ? 'none' : '';
-    document.querySelectorAll('.app-view').forEach(function(v){ v.hidden = v.id!=='view-'+name; });
-    document.querySelectorAll('.drawer-links button[data-view]').forEach(function(b){ b.classList.toggle('active', b.getAttribute('data-view')===name); });
-    closeNav();
-    if(name==='wishes') loadWishes();
-    if(name==='photos') loadPhotos();
-    if(name==='videos') loadVideos();
-    if(name==='stories' && state.user) loadMyStories();
-    if(name==='mycontent') showMyContent();
-    if(name==='admin' && state.user && state.user.role==='admin'){ loadAdminList(); renderFlags(); }
-    if(name==='developer' && state.user && (state.user.role==='developer'||state.user.role==='admin')) runDiagnostics();
-    window.scrollTo({top:0,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
-  }
-  function openNav(){ nav.classList.add('open'); nav.setAttribute('aria-hidden','false'); scrim.hidden=false; $('navToggle').setAttribute('aria-expanded','true'); }
-  function closeNav(){ nav.classList.remove('open'); nav.setAttribute('aria-hidden','true'); scrim.hidden=true; $('navToggle').setAttribute('aria-expanded','false'); }
-
-  $('navToggle').addEventListener('click', openNav);
-  $('navClose').addEventListener('click', closeNav);
-  scrim.addEventListener('click', closeNav);
-  $('authClose').addEventListener('click', closeAuth);
-  $('accountChip').addEventListener('click', function(){
-    if(state.user){
-      if(confirm('Sign out of this birthday website?')){
-        clearToken();
-        state.idToken=''; state.user=null; renderAccount();
-        $('notifBadge').hidden = true;
-      }
-    } else openAuth();
-  });
-  document.querySelectorAll('.drawer-links button[data-view]').forEach(function(b){
-    b.addEventListener('click', function(){
-      var v=b.getAttribute('data-view');
-      if(v==='admin' && (!state.user || state.user.role!=='admin')){ openAuth(); return; }
-      if(v==='developer' && (!state.user || ['developer','admin'].indexOf(state.user.role)<0)){ openAuth(); return; }
-      showView(v);
+    document.querySelectorAll('.app-view').forEach(function(v){ v.hidden = true; });
+    if (name === 'home') {
+      $('homeView').hidden = false;
+      $('backendViews').hidden = true;
+    } else {
+      $('homeView').hidden = true;
+      $('backendViews').hidden = false;
+      var el = $('view-' + name);
+      if (el) el.hidden = false;
+      window.scrollTo({top: 0, behavior: 'auto'});
+    }
+    document.querySelectorAll('.drawer-links button').forEach(function(b){
+      b.classList.toggle('active', b.dataset.view === name);
     });
-  });
-
-  /* HOMEPAGE WISH STREAM */
-  function loadHomepageWishStream(force){
-    if (state.wishStreamLoaded && !force) return;
-    state.wishStreamLoaded = true;
-    var track = $('wishStreamTrack');
-    var countEl = $('wishStreamCount');
-    apiGet('listWishesFull')
-      .then(function(data){
-        var wishes = (data && data.wishes) || [];
-        var total = (data && data.total) || wishes.length;
-        countEl.textContent = total + (total===1 ? ' wish' : ' wishes') + ' so far';
-        if(!wishes.length){
-          track.innerHTML = '<div class="stream-empty">Be the first to leave a wish for Sir ✨</div>';
-          return;
-        }
-        var itemsHtml = wishes.map(function(w, i){
-          var rot = ((i % 5) - 2) * 0.6;
-          var reply = w.replyCount ? '<span class="reply-chip">'+w.replyCount+' repl'+ (w.replyCount===1?'y':'ies') +'</span>' : '';
-          return '<div class="stream-wish" style="--rot:'+rot+'deg">'
-            + '<p>'+escapeHtml(w.message)+'</p>'
-            + '<div class="meta"><strong>— '+escapeHtml(w.name)+'</strong>'+reply+'</div>'
-            + '</div>';
-        }).join('');
-        track.innerHTML = itemsHtml + itemsHtml;
-      })
-      .catch(function(e){
-        track.innerHTML = '<div class="stream-empty">Could not load wishes: '+escapeHtml(e.message)+'</div>';
-      });
+    if (name === 'wishes') loadPublicWishes();
+    else if (name === 'photos') loadPublicPhotos();
+    else if (name === 'videos') loadPublicVideos();
+    else if (name === 'stories') refreshMyStories();
+    else if (name === 'mycontent') loadMyContent();
+    else if (name === 'admin') { loadAdminRecords(); loadFeatureFlags(); loadAdminExtras(); }
   }
-  $('wishStreamCta').addEventListener('click', function(){ showView('wishes'); });
 
-  /* WISHES */
-  function loadWishes(){
+  /* ============ WISHES ============ */
+  function renderWishCard(w){
+    var classes = 'wish-card' + (w.isTest ? ' is-test' : '');
+    var replies = w.replyCount || 0;
+    return '<article class="' + classes + '">' +
+      '<p>' + escapeHtml(w.message || '') + '</p>' +
+      '<small>' + escapeHtml(w.name || 'Anonymous') + ' · ' + fmtTime(w.createdAt) +
+      (replies ? ' · ' + replies + ' reply' + (replies>1?'ies':'') : '') +
+      '</small></article>';
+  }
+
+  function loadPublicWishes(){
     $('publicWishes').innerHTML = '<p class="small-muted">Loading wishes…</p>';
     apiGet('listWishes')
-      .then(function(resp){
-        var wishes = resp.wishes || [];
-        var total = resp.total || wishes.length;
-        state.wishes = wishes;
-        var counter = $('wishesCounter');
-        if (counter) counter.textContent = '🎂 ' + total + (total === 1 ? ' wish so far' : ' wishes so far');
-        if(!wishes.length){ $('publicWishes').innerHTML = '<p class="small-muted">No wishes yet. Be the first!</p>'; return; }
-        $('publicWishes').innerHTML = wishes.map(function(w){
-          var isLong = (w.messageLength || String(w.message || '').length) > 220;
-          var displayMsg = isLong ? escapeHtml(String(w.message).slice(0, 220)) + '…' : escapeHtml(w.message);
-          var moreBtn = isLong
-            ? '<button class="subtle-button" style="font-size:11px;padding:5px 10px;margin-top:8px" data-more="'+escapeHtml(w.id)+'">View more</button>'
-            : '';
-          return '<div class="wish-card" data-wish-id="'+escapeHtml(w.id)+'">'
-            + '<strong>'+escapeHtml(w.name)+'</strong>'
-            + '<p class="wish-display">'+displayMsg+'</p>'
-            + '<small>'+escapeHtml(fmtTime(w.createdAt))+'</small>'
-            + moreBtn
-            + '</div>';
-        }).join('');
-        $('publicWishes').querySelectorAll('button[data-more]').forEach(function(b){
-          b.addEventListener('click', function(){
-            var card = b.closest('.wish-card');
-            var w = wishes.find(function(x){ return String(x.id) === b.getAttribute('data-more'); });
-            if(!w || !card) return;
-            card.querySelector('.wish-display').textContent = w.message;
-            b.style.display = 'none';
-          });
-        });
-      })
-      .catch(function(e){ $('publicWishes').innerHTML = '<p class="small-muted">Could not load wishes: '+escapeHtml(e.message)+'</p>'; });
-  }
-
-  $('wishMessage').addEventListener('input', function(){ $('wishCounter').textContent = this.value.length+' / 1000'; });
-  $('submitWishBtn').addEventListener('click', function(){
-    if(!requireSignIn()) return;
-    var btn=this, msg=$('wishMessage').value.trim();
-    if(!msg){ setStatus('wishStatus','Write a wish before submitting.',true); return; }
-    setBusy(btn,true,'Submitting…'); setStatus('wishStatus','');
-    apiPost('submitWish',{message:msg})
       .then(function(d){
-        setStatus('wishStatus','Wish submitted. '+d.remaining+' remaining.');
-        $('wishMessage').value=''; $('wishCounter').textContent='0 / 1000';
-        loadWishes();
-        state.wishStreamLoaded = false;
-        state.myContentLoaded = false;
-        refreshNotifications();
+        var items = (d && d.items) || [];
+        $('wishesCounter').innerHTML = '<strong>' + items.length + '</strong> wish' + (items.length===1?'':'es') + ' received';
+        if (!items.length) { $('publicWishes').innerHTML = '<p class="small-muted">No wishes yet. Be the first!</p>'; return; }
+        $('publicWishes').innerHTML = items.map(renderWishCard).join('');
       })
-      .catch(function(e){ setStatus('wishStatus',e.message,true); })
-      .finally(function(){ setBusy(btn,false); });
-  });
-
-  /* PUBLIC MEDIA */
-  function renderMediaGrid(target, items, kind){
-    if(!items.length){ target.innerHTML = '<p class="small-muted">No '+kind+' yet.</p>'; return; }
-    target.innerHTML = items.map(function(m){
-      var media;
-      if(kind==='photos') media = '<img src="'+escapeHtml(m.url)+'" alt="'+escapeHtml(m.title||m.fileName)+'" loading="lazy" />';
-      else media = '<video controls preload="metadata" src="'+escapeHtml(m.url)+'"></video>';
-      return '<div class="media-card">'+media+'<h3>'+escapeHtml(m.title||m.fileName)+'</h3>'+(m.shortMessage?'<p>'+escapeHtml(m.shortMessage)+'</p>':'')+'</div>';
-    }).join('');
+      .catch(function(e){ $('publicWishes').innerHTML = '<p class="small-muted">Could not load wishes: ' + escapeHtml(e.message) + '</p>'; });
   }
-  function loadPhotos(){
+
+  function submitWish(){
+    if (!requireSignIn()) return;
+    var msg = $('wishMessage').value.trim();
+    if (!msg) { setStatus('wishStatus','Please write a message first.', true); return; }
+    setBusy($('submitWishBtn'), true, 'Submitting…');
+    apiPost('submitWish', {message: msg})
+      .then(function(){
+        setStatus('wishStatus','Thank you! Your wish has been submitted.');
+        $('wishMessage').value = '';
+        $('wishCounter').textContent = '0 / 10000';
+        loadPublicWishes();
+        loadWishStream();
+      })
+      .catch(function(e){ setStatus('wishStatus', e.message, true); })
+      .then(function(){ setBusy($('submitWishBtn'), false); });
+  }
+
+  /* ============ HOME WISH STREAM ============ */
+  function loadWishStream(){
+    var track = $('wishStreamTrack');
+    apiGet('listWishes')
+      .then(function(d){
+        var items = (d && d.items) || [];
+        var recent = items.slice(0, 15);
+        $('wishStreamCount').textContent = items.length + (items.length===1?' wish':' wishes') + ' and counting';
+        if (!recent.length) { track.innerHTML = '<div class="stream-empty">No wishes yet — be the first.</div>'; return; }
+        var html = recent.map(function(w, i){
+          var rot = ((i%5)-2)*0.7;
+          var name = w.name || 'Anonymous';
+          return '<div class="stream-wish" style="--rot:'+rot+'deg">' +
+            '<p>' + escapeHtml(w.message||'') + '</p>' +
+            '<div class="meta"><strong>' + escapeHtml(name) + '</strong>' +
+            (w.replyCount ? '<span class="reply-chip">' + w.replyCount + ' reply</span>' : '<span></span>') +
+            '</div></div>';
+        }).join('');
+        track.innerHTML = html + html;
+        state.wishStreamLoaded = true;
+      })
+      .catch(function(){ track.innerHTML = '<div class="stream-empty">Wishes are unavailable right now.</div>'; });
+  }
+
+  /* ============ PHOTOS ============ */
+  function renderMediaCard(m, type){
+    var testCls = m.isTest ? ' is-test' : '';
+    var media = '';
+    if (type === 'videos') {
+      media = '<video src="' + escapeHtml(m.url) + '" controls preload="metadata"></video>';
+    } else {
+      media = '<img src="' + escapeHtml(m.url) + '" alt="' + escapeHtml(m.title||'') + '" loading="lazy">';
+    }
+    return '<article class="media-card' + testCls + '">' + media +
+      '<h3>' + escapeHtml(m.title || 'Untitled') + '</h3>' +
+      '<p>' + escapeHtml(m.shortMessage || '') + '</p>' +
+      '<small>' + escapeHtml(m.uploaderName || '') + ' · ' + fmtTime(m.createdAt) + '</small></article>';
+  }
+
+  function loadPublicPhotos(){
     $('backendPhotos').innerHTML = '<p class="small-muted">Loading photos…</p>';
     apiGet('listPhotos')
-      .then(function(resp){
-        var items = resp.items || [];
-        var total = resp.total || items.length;
+      .then(function(d){
+        var items = (d && d.items) || [];
         state.photos = items;
-        var counter = $('photosCounter');
-        if (counter) counter.textContent = '📸 ' + total + (total === 1 ? ' photo' : ' photos') + ' shared';
-        renderMediaGrid($('backendPhotos'), items, 'photos');
+        $('photosCounter').innerHTML = '<strong>' + items.length + '</strong> photo' + (items.length===1?'':'s');
+        if (!items.length) { $('backendPhotos').innerHTML = '<p class="small-muted">No photos approved yet.</p>'; return; }
+        $('backendPhotos').innerHTML = items.map(function(m){ return renderMediaCard(m, 'photos'); }).join('');
       })
-      .catch(function(e){ $('backendPhotos').innerHTML='<p class="small-muted">Could not load photos: '+escapeHtml(e.message)+'</p>'; });
+      .catch(function(e){ $('backendPhotos').innerHTML = '<p class="small-muted">Could not load photos: ' + escapeHtml(e.message) + '</p>'; });
   }
-  function loadVideos(){
+
+  function loadPublicVideos(){
     $('backendVideos').innerHTML = '<p class="small-muted">Loading videos…</p>';
     apiGet('listVideos')
-      .then(function(resp){
-        var items = resp.items || [];
-        var total = resp.total || items.length;
+      .then(function(d){
+        var items = (d && d.items) || [];
         state.videos = items;
-        var counter = $('videosCounter');
-        if (counter) counter.textContent = '🎥 ' + total + (total === 1 ? ' video' : ' videos') + ' shared';
-        renderMediaGrid($('backendVideos'), items, 'videos');
+        $('videosCounter').innerHTML = '<strong>' + items.length + '</strong> video' + (items.length===1?'':'s');
+        if (!items.length) { $('backendVideos').innerHTML = '<p class="small-muted">No videos approved yet.</p>'; return; }
+        $('backendVideos').innerHTML = items.map(function(m){ return renderMediaCard(m, 'videos'); }).join('');
       })
-      .catch(function(e){ $('backendVideos').innerHTML='<p class="small-muted">Could not load videos: '+escapeHtml(e.message)+'</p>'; });
+      .catch(function(e){ $('backendVideos').innerHTML = '<p class="small-muted">Could not load videos: ' + escapeHtml(e.message) + '</p>'; });
   }
 
-  /* VISITOR MEDIA UPLOAD */
-  $('visitorMediaUploadBtn').addEventListener('click', function(){
-    if(!requireSignIn()) return;
-    var btn=this;
-    var type=$('visitorMediaType').value;
-    var file=$('visitorMediaFile').files[0];
-    if(!file){ setStatus('visitorMediaStatus','Choose a file first.',true); return; }
-    if(file.size>APP_CONFIG.maxMediaBytes){ setStatus('visitorMediaStatus','File exceeds '+Math.round(APP_CONFIG.maxMediaBytes/1024/1024)+' MB.',true); return; }
-    var reader = new FileReader();
-    setBusy(btn,true,'Uploading…'); setStatus('visitorMediaStatus','Reading file…');
-    reader.onload = function(){
-      var b64Data = String(reader.result).split(',')[1];
-      apiPost('uploadPublicMedia',{ type: type, base64: b64Data, mimeType: file.type, fileName: file.name, title: $('visitorMediaTitle').value.trim() || file.name, shortMessage: $('visitorMediaShort').value.trim(), longMessage: $('visitorMediaLong').value.trim() })
-      .then(function(d){ setStatus('visitorMediaStatus','Uploaded — status: '+d.status+'. An admin will review it.'); $('visitorMediaFile').value=''; $('visitorMediaTitle').value=''; $('visitorMediaShort').value=''; $('visitorMediaLong').value=''; state.myContentLoaded = false; refreshNotifications(); })
-      .catch(function(e){ setStatus('visitorMediaStatus',e.message,true); })
-      .finally(function(){ setBusy(btn,false); });
-    };
-    reader.onerror = function(){ setStatus('visitorMediaStatus','Could not read the file.',true); setBusy(btn,false); };
-    reader.readAsDataURL(file);
-  });
+  function fileToBase64(file){
+    return new Promise(function(resolve, reject){
+      var reader = new FileReader();
+      reader.onload = function(){ resolve(String(reader.result).split(',')[1] || ''); };
+      reader.onerror = function(){ reject(new Error('Could not read file')); };
+      reader.readAsDataURL(file);
+    });
+  }
 
-  /* STORIES */
-  $('submitStoryBtn').addEventListener('click', function(){
-    if(!requireSignIn()) return;
-    var btn=this;
-    var title = $('storyTitle').value.trim();
-    var message = $('storyMessage').value.trim();
-    if(!message){ setStatus('storyStatus','Write your message first.',true); return; }
-    var files = Array.prototype.slice.call($('storyFiles').files || []);
-    for(var i=0;i<files.length;i++){ if(files[i].size>APP_CONFIG.maxAttachmentBytes){ setStatus('storyStatus','Attachment "'+files[i].name+'" exceeds 4.9 MB.',true); return; } }
-    setBusy(btn,true,'Submitting…');
-    setStatus('storyStatus','Submitting your message…');
-    apiPost('createStory', { title: title, message: message })
-      .then(function(story){
-        if (!files.length) return {storyId: story.id, uploaded: 0};
-        var chain = Promise.resolve(); var uploaded = 0;
-        files.forEach(function(f){
-          chain = chain.then(function(){
-            return new Promise(function(resolve,reject){
-              var r=new FileReader();
-              r.onload=function(){
-                var b64Data=String(r.result).split(',')[1];
-                apiPost('uploadAttachment',{ storyId: story.id, base64: b64Data, fileName: f.name, mimeType: f.type || 'application/octet-stream' }).then(resolve,reject);
-              };
-              r.onerror=function(){ reject(new Error('Could not read '+f.name)); };
-              r.readAsDataURL(f);
-            });
-          }).then(function(){ uploaded++; });
-        });
-        return chain.then(function(){ return {storyId: story.id, uploaded: uploaded}; });
-      })
-      .then(function(res){
-        setStatus('storyStatus','Message saved ('+(res.uploaded?res.uploaded+' attachment(s)':'no attachments')+').');
-        $('storyTitle').value=''; $('storyMessage').value=''; $('storyFiles').value='';
-        loadMyStories();
-        state.myContentLoaded = false;
-        refreshNotifications();
-      })
-      .catch(function(e){ setStatus('storyStatus',e.message,true); })
-      .finally(function(){ setBusy(btn,false); });
-  });
+  function uploadMedia(kind, file, title, shortMsg, longMsg){
+    if (!file) return Promise.reject(new Error('Choose a file first.'));
+    if (file.size > APP_CONFIG.maxMediaBytes) return Promise.reject(new Error('File is too large (max 8 MB).'));
+    return fileToBase64(file).then(function(b64){
+      return apiPost('uploadMedia', {
+        type: kind,
+        fileName: file.name,
+        mimeType: file.type,
+        dataBase64: b64,
+        title: title || '',
+        shortMessage: shortMsg || '',
+        longMessage: longMsg || ''
+      });
+    });
+  }
 
-  function loadMyStories(){
+  function visitorUpload(){
+    if (!requireSignIn()) return;
+    var kind = $('visitorMediaType').value;
+    var file = $('visitorMediaFile').files[0];
+    var title = $('visitorMediaTitle').value.trim();
+    var shortMsg = $('visitorMediaShort').value.trim();
+    var longMsg = $('visitorMediaLong').value.trim();
+    setBusy($('visitorMediaUploadBtn'), true, 'Uploading…');
+    setStatus('visitorMediaStatus','');
+    uploadMedia(kind, file, title, shortMsg, longMsg)
+      .then(function(){
+        setStatus('visitorMediaStatus','Uploaded! It will appear after admin approval.');
+        $('visitorMediaFile').value = '';
+        $('visitorMediaTitle').value = '';
+        $('visitorMediaShort').value = '';
+        $('visitorMediaLong').value = '';
+      })
+      .catch(function(e){ setStatus('visitorMediaStatus', e.message, true); })
+      .then(function(){ setBusy($('visitorMediaUploadBtn'), false); });
+  }
+
+  /* ============ STORIES ============ */
+  function refreshMyStories(){
     var box = $('myStories');
-    if(!state.user){ box.innerHTML = '<p class="small-muted">Sign in to view your messages.</p>'; return; }
+    if (!state.user) { box.innerHTML = '<p class="small-muted">Sign in to view your messages.</p>'; return; }
     box.innerHTML = '<p class="small-muted">Loading…</p>';
-    apiPost('listMyStories',{})
-      .then(function(stories){
-        if(!stories.length){ box.innerHTML = '<p class="small-muted">You have no messages yet.</p>'; return; }
-        box.innerHTML = stories.map(function(s){
-          return '<div class="story-row">'
-            + '<h4>'+escapeHtml(s.title || '(untitled)')+'</h4>'
-            + '<p>'+escapeHtml(fmtTime(s.createdAt))+' · status: '+escapeHtml(s.status||'')+'</p>'
-            + '<div class="story-actions">'
-            +   '<button type="button" data-replies="'+escapeHtml(s.id)+'">See replies</button>'
-            +   '<button type="button" data-del="'+escapeHtml(s.id)+'">Delete</button>'
-            + '</div>'
-            + '</div>';
+    apiPost('listMyStories', {})
+      .then(function(d){
+        var items = (d && d.items) || [];
+        if (!items.length) { box.innerHTML = '<p class="small-muted">You haven\u2019t sent any messages yet.</p>'; return; }
+        box.innerHTML = items.map(function(s){
+          return '<div class="story-row">' +
+            '<h4>' + escapeHtml(s.title || 'Untitled message') + '</h4>' +
+            '<p>' + escapeHtml((s.message||'').slice(0,200)) + (s.message && s.message.length>200?'…':'') + '</p>' +
+            '<p class="small-muted">' + fmtTime(s.createdAt) + (s.replyCount?' · '+s.replyCount+' reply':'' ) + '</p>' +
+            '<div class="story-actions"><button data-story-view="'+escapeHtml(s.id)+'" type="button">View</button>' +
+            '<button data-story-del="'+escapeHtml(s.id)+'" type="button">Delete</button></div>' +
+            '</div>';
         }).join('');
-        box.querySelectorAll('button[data-replies]').forEach(function(b){
-          b.addEventListener('click', function(){ openUserRepliesPanel('story', b.getAttribute('data-replies')); });
-        });
-        box.querySelectorAll('button[data-del]').forEach(function(b){
-          b.addEventListener('click', function(){
-            if(!confirm('Delete this message?')) return;
-            apiPost('deleteMyStory',{storyId:b.getAttribute('data-del')}).then(function(){ loadMyStories(); state.myContentLoaded = false; }).catch(function(e){ alert(e.message); });
-          });
-        });
       })
-      .catch(function(e){ box.innerHTML = '<p class="small-muted">Could not load messages: '+escapeHtml(e.message)+'</p>'; });
+      .catch(function(e){ box.innerHTML = '<p class="small-muted">Could not load: ' + escapeHtml(e.message) + '</p>'; });
   }
-  $('refreshStoriesBtn').addEventListener('click', loadMyStories);
 
-  /* MY CONTENT */
-  function showMyContent(){
+  function submitStory(){
+    if (!requireSignIn()) return;
+    var title = $('storyTitle').value.trim();
+    var msg = $('storyMessage').value.trim();
+    if (!msg) { setStatus('storyStatus','Please write a message first.', true); return; }
+    var files = Array.prototype.slice.call($('storyFiles').files || []);
+    var tooBig = files.some(function(f){ return f.size > APP_CONFIG.maxAttachmentBytes; });
+    if (tooBig) { setStatus('storyStatus','Each attachment must be under 5 MB.', true); return; }
+    setBusy($('submitStoryBtn'), true, 'Sending…');
+    setStatus('storyStatus','');
+    Promise.all(files.map(function(f){
+      return fileToBase64(f).then(function(b64){
+        return {fileName: f.name, mimeType: f.type, dataBase64: b64, size: f.size};
+      });
+    }))
+    .then(function(attachments){
+      return apiPost('submitStory', {title: title, message: msg, attachments: attachments});
+    })
+    .then(function(){
+      setStatus('storyStatus','Message sent.');
+      $('storyTitle').value = '';
+      $('storyMessage').value = '';
+      $('storyFiles').value = '';
+      refreshMyStories();
+    })
+    .catch(function(e){ setStatus('storyStatus', e.message, true); })
+    .then(function(){ setBusy($('submitStoryBtn'), false); });
+  }
+
+  /* ============ MY CONTENT ============ */
+  function loadMyContent(){
     if (!state.user) {
       $('myContentLoginPrompt').hidden = false;
       $('myContentMain').hidden = true;
@@ -1717,504 +1925,403 @@ With Respect & Gratitude.`,
     }
     $('myContentLoginPrompt').hidden = true;
     $('myContentMain').hidden = false;
-    loadMyContent();
-  }
-  $('myContentLoginBtn').addEventListener('click', openAuth);
-
-  function loadMyContent(force){
-    if(!state.user){ return; }
-    if (state.myContentLoaded && !force && state.myContentData) {
-      renderMyContent();
-      return;
-    }
-    $('myContentList').innerHTML = '<p class="small-muted">Loading your content…</p>';
-    apiPost('listMyContent',{})
-      .then(function(data){
-        state.myContentData = data;
-        state.myContentLoaded = true;
-        renderMyContent();
+    $('myContentList').innerHTML = '<p class="small-muted">Loading…</p>';
+    apiPost('myContent', {})
+      .then(function(d){
+        state.myContentData = d || {wishes:[],stories:[],media:[],replies:[]};
+        var data = state.myContentData;
+        $('statWishes').textContent = (data.wishes||[]).length;
+        $('statStories').textContent = (data.stories||[]).length;
+        $('statMedia').textContent = (data.media||[]).length;
+        $('statReplies').textContent = (data.replies||[]).length;
+        renderMyTab(state.myContentTab);
       })
-      .catch(function(e){ $('myContentList').innerHTML = '<p class="small-muted">Could not load: '+escapeHtml(e.message)+'</p>'; });
+      .catch(function(e){ $('myContentList').innerHTML = '<p class="small-muted">Could not load: ' + escapeHtml(e.message) + '</p>'; });
   }
 
-  function renderMyContent(){
-    var d = state.myContentData;
-    if(!d) return;
-    $('statWishes').textContent = d.totals.wishes;
-    $('statStories').textContent = d.totals.stories;
-    $('statMedia').textContent = d.totals.media;
-    $('statReplies').textContent = d.totals.replies;
-
-    var list = $('myContentList');
-    var tab = state.myContentTab;
-
-    if (tab === 'wishes') {
-      if (!d.wishes.length) { list.innerHTML = '<p class="my-empty">No wishes yet.</p>'; return; }
-      list.innerHTML = d.wishes.map(function(w){
-        return '<div class="my-item">'
-          + '<div class="my-meta">'+escapeHtml(fmtTime(w.createdAt))+' · '+escapeHtml(w.status)+'</div>'
-          + '<p>'+escapeHtml(w.message)+'</p>'
-          + '<div class="my-actions">'
-          +   '<button data-replies="'+escapeHtml(w.id)+'" data-type="wish">Replies ('+w.replyCount+')</button>'
-          + '</div>'
-          + '</div>';
-      }).join('');
-    } else if (tab === 'stories') {
-      if (!d.stories.length) { list.innerHTML = '<p class="my-empty">No messages yet.</p>'; return; }
-      list.innerHTML = d.stories.map(function(s){
-        return '<div class="my-item">'
-          + '<h4>'+escapeHtml(s.title)+'</h4>'
-          + '<div class="my-meta">'+escapeHtml(fmtTime(s.createdAt))+' · '+escapeHtml(s.status)+'</div>'
-          + '<p>'+escapeHtml(s.preview)+'</p>'
-          + '<div class="my-actions">'
-          +   '<button data-replies="'+escapeHtml(s.id)+'" data-type="story">Replies ('+s.replyCount+')</button>'
-          +   '<button class="danger" data-del-story="'+escapeHtml(s.id)+'">Delete</button>'
-          + '</div>'
-          + '</div>';
-      }).join('');
-    } else {
-      var media = [].concat(d.photos || [], d.videos || []);
-      if (!media.length) { list.innerHTML = '<p class="my-empty">No uploads yet.</p>'; return; }
-      list.innerHTML = media.map(function(m){
-        return '<div class="my-item">'
-          + '<h4>'+escapeHtml(m.title)+'</h4>'
-          + '<div class="my-meta">'+escapeHtml(m.kind)+' · '+escapeHtml(fmtTime(m.createdAt))+' · '+escapeHtml(m.status)+'</div>'
-          + '<p><a href="'+escapeHtml(m.url)+'" target="_blank" rel="noopener">Open '+escapeHtml(m.kind)+'</a></p>'
-          + '<div class="my-actions">'
-          +   '<button data-replies="'+escapeHtml(m.id)+'" data-type="'+escapeHtml(m.kind)+'">Replies ('+m.replyCount+')</button>'
-          + '</div>'
-          + '</div>';
-      }).join('');
-    }
-
-    list.querySelectorAll('button[data-replies]').forEach(function(b){
-      b.addEventListener('click', function(){
-        openUserRepliesPanel(b.getAttribute('data-type'), b.getAttribute('data-replies'));
-      });
-    });
-    list.querySelectorAll('button[data-del-story]').forEach(function(b){
-      b.addEventListener('click', function(){
-        if(!confirm('Delete this message?')) return;
-        apiPost('deleteMyStory',{storyId:b.getAttribute('data-del-story')})
-          .then(function(){ state.myContentLoaded=false; loadMyContent(true); })
-          .catch(function(e){ alert(e.message); });
-      });
-    });
-  }
-
-  document.querySelectorAll('.my-tab').forEach(function(b){
-    b.addEventListener('click', function(){
-      document.querySelectorAll('.my-tab').forEach(function(x){ x.classList.remove('active'); });
-      b.classList.add('active');
-      state.myContentTab = b.getAttribute('data-tab');
-      renderMyContent();
-    });
-  });
-
-  /* USER REPLIES PANEL */
-  function openUserRepliesPanel(targetType, targetId){
-    $('detailTitle').textContent = targetType==='wish' ? 'Replies to your wish' : 'Replies to your message';
-    var body = $('detailBody');
-    body.innerHTML = '<p class="small-muted">Loading replies…</p>';
-    $('detailModal').hidden = false;
-    var backendType = targetType==='photo'?'photo':(targetType==='video'?'video':targetType);
-    apiPost('listRepliesForTarget',{ targetType: backendType, targetId: targetId })
-      .then(function(replies){
-        var repliesHtml = replies.length
-          ? '<div class="reply-list">'+replies.map(function(r){
-              return '<div class="reply-item">'
-                + '<div class="reply-meta">'+escapeHtml(r.adminName||r.adminEmail||'Admin')+' · '+escapeHtml(fmtTime(r.createdAt))+'</div>'
-                + '<p class="reply-text">'+escapeHtml(r.message)+'</p>'
-                + '</div>';
-            }).join('')+'</div>'
-          : '<p class="small-muted">No replies yet. Rana Sir or the admin will get back to you here.</p>';
-        body.innerHTML = '<div class="detail-section"><h3>Replies from the admin</h3>'+repliesHtml+'</div>';
-      })
-      .catch(function(e){
-        body.innerHTML = '<p class="small-muted" style="color:#b21f3a">Could not load replies: '+escapeHtml(e.message)+'</p>';
-      });
-  }
-
-  /* ADMIN */
-  function renderFlags(){
-    var box=$('featureFlags'); if(!box) return;
-    var keys=['wishesEnabled','storiesEnabled','photosEnabled','videosEnabled','visitorMediaUploadsEnabled','animatedWishesEnabled','maintenanceMode'];
-    box.innerHTML = keys.map(function(k){
-      var dis = (k==='maintenanceMode' && !(state.user && state.user.isOwner)) ? ' disabled' : '';
-      return '<label><input type="checkbox" data-flag="'+k+'"'+(state.flags[k]?' checked':'')+dis+'> '+k+(dis?' (owner only)':'')+'</label>';
+  function renderMyTab(tab){
+    state.myContentTab = tab;
+    document.querySelectorAll('.my-tab').forEach(function(b){ b.classList.toggle('active', b.dataset.tab === tab); });
+    var d = state.myContentData || {wishes:[],stories:[],media:[],replies:[]};
+    var items = (tab === 'wishes' ? d.wishes : tab === 'stories' ? d.stories : d.media) || [];
+    var box = $('myContentList');
+    if (!items.length) { box.innerHTML = '<p class="my-empty">Nothing here yet.</p>'; return; }
+    box.innerHTML = items.map(function(item){
+      var title = item.title || (tab==='wishes' ? 'Wish' : tab==='stories' ? 'Message' : 'Upload');
+      var body = item.message || item.shortMessage || item.longMessage || '';
+      var status = item.status ? ' · ' + item.status : '';
+      return '<div class="my-item"><h4>' + escapeHtml(title) + '</h4>' +
+        '<p class="my-meta">' + fmtTime(item.createdAt) + status + '</p>' +
+        '<p>' + escapeHtml(body.slice(0, 400)) + (body.length>400?'…':'') + '</p>' +
+        '<div class="my-actions">' +
+        (tab==='wishes' ? '<button data-delete="Wishes:'+escapeHtml(item.id)+'" class="danger" type="button">Delete</button>' : '') +
+        (tab==='stories' ? '<button data-delete="Stories:'+escapeHtml(item.id)+'" class="danger" type="button">Delete</button>' : '') +
+        (tab==='media' ? '<button data-delete="'+(item.kind==='videos'?'Videos':'Photos')+':'+escapeHtml(item.id)+'" class="danger" type="button">Delete</button>' : '') +
+        '</div></div>';
     }).join('');
   }
 
-  function recordSummary(type, r){
-    if(type==='Wishes') return escapeHtml(r.displayName||'(anonymous)')+' · '+escapeHtml(r.status||'')+' · '+escapeHtml(fmtTime(r.createdAt))+'<br>'+escapeHtml(String(r.message||'').slice(0,140))+(String(r.message||'').length>140?'…':'');
-    if(type==='Users') return escapeHtml(r.email||'')+' · role: '+escapeHtml(r.role||'')+' · status: '+escapeHtml(r.status||'');
-    if(type==='Photos'||type==='Videos') return escapeHtml(r.title||r.fileName||'')+' · status: '+escapeHtml(r.status||'')+' · by '+escapeHtml(r.source||'');
-    if(type==='Stories') return escapeHtml(r.title||'(untitled)')+' · '+escapeHtml(r.status||'')+' · '+escapeHtml(fmtTime(r.createdAt));
-    if(type==='Replies') return escapeHtml(r.adminName||r.adminEmail||'')+' → '+escapeHtml(r.targetType||'')+' · '+escapeHtml(fmtTime(r.createdAt));
-    if(type==='Notifications') return escapeHtml(r.recipientType||'')+' · '+escapeHtml(r.message||'')+' · '+escapeHtml(fmtTime(r.createdAt));
-    return '<pre>'+escapeHtml(JSON.stringify(r,null,2))+'</pre>';
-  }
-
-  function loadAdminList(){
-    if(!state.user || state.user.role!=='admin') return;
-    var type = $('adminListType').value;
-    var out = $('adminRecords');
-    out.innerHTML = '<p class="small-muted">Loading '+escapeHtml(type)+'…</p>';
-    setStatus('adminStatus','');
-    apiPost('adminList',{type:type})
-      .then(function(rows){
-        if(!rows.length){ out.innerHTML = '<p class="small-muted">No rows in '+escapeHtml(type)+'.</p>'; return; }
-        out.innerHTML = rows.map(function(r){
-          var canOpen = ['Wishes','Stories','Photos','Videos'].indexOf(type)>=0;
-          return '<div class="record-row" data-id="'+escapeHtml(r.id||'')+'" data-type="'+escapeHtml(type)+'" data-can-open="'+(canOpen?'1':'0')+'">'
-            + recordSummary(type, r)
-            + '</div>';
-        }).join('');
-        out.querySelectorAll('.record-row').forEach(function(node){
-          if(node.getAttribute('data-can-open')==='1'){
-            node.addEventListener('click', function(){
-              openAdminDetail(node.getAttribute('data-type'), node.getAttribute('data-id'));
-            });
-          }
-        });
-      })
-      .catch(function(e){ out.innerHTML = '<p class="small-muted">Could not load: '+escapeHtml(e.message)+'</p>'; });
-  }
-  $('loadAdminListBtn').addEventListener('click', loadAdminList);
-
-  function openAdminDetail(type, id){
-    $('detailModal').hidden = false;
-    var body = $('detailBody');
-    $('detailTitle').textContent = type + ' detail';
-    body.innerHTML = '<p class="small-muted">Loading…</p>';
-    var action, payload;
-    if(type==='Wishes'){ action='getWishDetail'; payload={id:id}; }
-    else if(type==='Stories'){ action='getStoryDetail'; payload={id:id}; }
-    else {
-      action='getMediaDetail';
-      payload={type: type==='Photos'?'photos':'videos', id:id};
-    }
-    apiPost(action, payload)
-      .then(function(data){
-        if(type==='Wishes') renderWishDetail(data);
-        else if(type==='Stories') renderStoryDetail(data);
-        else renderMediaDetail(type, data);
-      })
-      .catch(function(e){ body.innerHTML = '<p class="small-muted" style="color:#b21f3a">Could not load: '+escapeHtml(e.message)+'</p>'; });
-  }
-
-  function metaRow(dt, dd){ return '<div><dt>'+escapeHtml(dt)+'</dt><dd>'+dd+'</dd></div>'; }
-
-  function renderWishDetail(data){
-    var w = data.wish;
-    var body = $('detailBody');
-    var status = w.status || 'visible';
-    var headerHtml = ''
-      + '<div class="detail-section"><h3>Full wish</h3><p class="detail-message">'+escapeHtml(w.message)+'</p></div>'
-      + '<dl class="detail-meta">'
-      +   metaRow('From', escapeHtml(w.displayName||'(anonymous)'))
-      +   metaRow('Email', escapeHtml(w.email||'—'))
-      +   metaRow('Status', escapeHtml(status))
-      +   metaRow('Submitted', escapeHtml(fmtTime(w.createdAt)))
-      + '</dl>'
-      + '<div class="detail-section"><h3>Manage status</h3>'
-      +   '<div class="reply-form-actions">'
-      +     '<button class="subtle-button" data-status="visible" '+(status==='visible'?'disabled':'')+'>Set visible</button>'
-      +     '<button class="subtle-button" data-status="hidden" '+(status==='hidden'?'disabled':'')+'>Hide</button>'
-      +     '<button class="subtle-button" data-status="deleted" '+(status==='deleted'?'disabled':'')+'>Delete</button>'
-      +   '</div>'
-      +   '<p class="reply-status" id="detailStatusMsg" role="status"></p>'
-      + '</div>';
-    var repliesHtml = data.replies && data.replies.length
-      ? '<div class="reply-list">'+data.replies.map(function(r){
-          return '<div class="reply-item">'
-            + '<div class="reply-meta">'+escapeHtml(r.adminName||r.adminEmail||'Admin')+' · '+escapeHtml(fmtTime(r.createdAt))+'</div>'
-            + '<p class="reply-text">'+escapeHtml(r.message)+'</p>'
-            + '<button class="reply-del" data-del-reply="'+escapeHtml(r.id)+'">Delete reply</button>'
-            + '</div>';
-        }).join('')+'</div>'
-      : '<p class="small-muted">No replies yet.</p>';
-    var formHtml = '<div class="detail-section">'
-      + '<h3>Replies ('+(data.replies?data.replies.length:0)+')</h3>'
-      + repliesHtml
-      + '<div class="reply-form">'
-      +   '<label for="detailReplyInput" style="font-size:12px;color:#65313e;font-weight:600">Write a reply</label>'
-      +   '<textarea id="detailReplyInput" maxlength="2000" placeholder="Reply to this wish…"></textarea>'
-      +   '<div class="reply-form-actions"><button class="gold-button" id="detailReplyBtn" type="button">Send reply</button></div>'
-      +   '<p class="reply-status" id="detailReplyStatus" role="status"></p>'
-      + '</div>'
-      + '</div>';
-    body.innerHTML = headerHtml + formHtml;
-    wireDetailActions('Wishes', w.id, 'wishes', 'wish');
-  }
-
-  function renderStoryDetail(data){
-    var s = data.story;
-    var body = $('detailBody');
-    var isLegacy = !!s.isLegacyEncrypted;
-    var plaintextSection = isLegacy
-      ? '<div class="detail-section"><h3>Legacy encrypted message</h3>'
-        + '<p class="small-muted" style="background:#fff5d1;padding:12px;border-radius:8px;color:#5a1a2a;font-size:13px">This message was created before encryption was removed. It cannot be decrypted without the user\'s passphrase. Ask the user to resend if needed.</p>'
-        + '<p class="detail-cipher">'+escapeHtml(s.messageCiphertext||'')+'</p></div>'
-      : '<div class="detail-section"><h3>Message</h3><p class="detail-message">'+escapeHtml(s.message||'')+'</p></div>';
-    var titleSection = (s.title && !isLegacy)
-      ? '<div class="detail-section"><h3>Title</h3><p class="detail-message">'+escapeHtml(s.title)+'</p></div>'
-      : '';
-    var headerHtml = titleSection + plaintextSection
-      + '<dl class="detail-meta">'
-      +   metaRow('From email', escapeHtml(s.email||'—'))
-      +   metaRow('Status', escapeHtml(s.status||''))
-      +   metaRow('Submitted', escapeHtml(fmtTime(s.createdAt)))
-      +   metaRow('Attachments', String(data.attachments?data.attachments.length:0))
-      + '</dl>'
-      + '<div class="detail-section"><h3>Danger zone</h3>'
-      +   '<div class="reply-form-actions">'
-      +     '<button class="subtle-button" data-admin-delete-story="1" style="background:#f7d9de;color:#8a1029">Permanently delete message + attachments</button>'
-      +   '</div>'
-      +   '<p class="reply-status" id="detailStatusMsg" role="status"></p>'
-      + '</div>';
-    var repliesHtml = data.replies && data.replies.length
-      ? '<div class="reply-list">'+data.replies.map(function(r){
-          return '<div class="reply-item">'
-            + '<div class="reply-meta">'+escapeHtml(r.adminName||r.adminEmail||'Admin')+' · '+escapeHtml(fmtTime(r.createdAt))+'</div>'
-            + '<p class="reply-text">'+escapeHtml(r.message)+'</p>'
-            + '<button class="reply-del" data-del-reply="'+escapeHtml(r.id)+'">Delete reply</button>'
-            + '</div>';
-        }).join('')+'</div>'
-      : '<p class="small-muted">No replies yet.</p>';
-    var formHtml = '<div class="detail-section">'
-      + '<h3>Replies ('+(data.replies?data.replies.length:0)+')</h3>'
-      + repliesHtml
-      + '<div class="reply-form">'
-      +   '<label for="detailReplyInput" style="font-size:12px;color:#65313e;font-weight:600">Write a reply</label>'
-      +   '<textarea id="detailReplyInput" maxlength="2000" placeholder="Acknowledge this message…"></textarea>'
-      +   '<div class="reply-form-actions"><button class="gold-button" id="detailReplyBtn" type="button">Send reply</button></div>'
-      +   '<p class="reply-status" id="detailReplyStatus" role="status"></p>'
-      + '</div>'
-      + '</div>';
-    body.innerHTML = headerHtml + formHtml;
-    wireDetailActions('Stories', s.id, 'stories', 'story');
-    var delBtn = body.querySelector('button[data-admin-delete-story]');
-    if(delBtn){
-      delBtn.addEventListener('click', function(){
-        if(!confirm('Permanently delete this message and its attachments? This cannot be undone.')) return;
-        apiPost('adminDeleteStory',{ storyId: s.id })
-          .then(function(){ setStatus('detailStatusMsg','Deleted.'); $('detailModal').hidden = true; loadAdminList(); })
-          .catch(function(e){ setStatus('detailStatusMsg', e.message, true); });
-      });
-    }
-  }
-
-  function renderMediaDetail(type, data){
-    var m = data.media;
-    var body = $('detailBody');
-    var typeKey = type==='Photos'?'photos':'videos';
-    var preview = type==='Photos'
-      ? '<img src="'+escapeHtml(m.url)+'" alt="" style="width:100%;max-height:340px;object-fit:contain;background:#220914;border-radius:10px" />'
-      : '<video src="'+escapeHtml(m.url)+'" controls style="width:100%;max-height:340px;background:#220914;border-radius:10px"></video>';
-    var headerHtml = ''
-      + '<div class="detail-section">'+preview+'</div>'
-      + (m.longMessage ? '<div class="detail-section"><h3>Message from uploader</h3><p class="detail-message">'+escapeHtml(m.longMessage)+'</p></div>' : '')
-      + '<dl class="detail-meta">'
-      +   metaRow('Title', escapeHtml(m.title||m.fileName||'—'))
-      +   metaRow('File name', escapeHtml(m.fileName||'—'))
-      +   metaRow('MIME', escapeHtml(m.mimeType||'—'))
-      +   metaRow('Status', escapeHtml(m.status||''))
-      +   metaRow('Source', escapeHtml(m.source||''))
-      +   metaRow('Short caption', escapeHtml(m.shortMessage||'—'))
-      +   metaRow('Submitted', escapeHtml(fmtTime(m.createdAt)))
-      + '</dl>'
-      + '<div class="detail-section"><h3>Manage status</h3>'
-      +   '<div class="reply-form-actions">'
-      +     '<button class="subtle-button" data-status="visible" '+(m.status==='visible'?'disabled':'')+'>Approve</button>'
-      +     '<button class="subtle-button" data-status="hidden" '+(m.status==='hidden'?'disabled':'')+'>Hide</button>'
-      +     '<button class="subtle-button" data-status="deleted" '+(m.status==='deleted'?'disabled':'')+'>Delete</button>'
-      +   '</div>'
-      +   '<p class="reply-status" id="detailStatusMsg" role="status"></p>'
-      + '</div>';
-    var repliesHtml = data.replies && data.replies.length
-      ? '<div class="reply-list">'+data.replies.map(function(r){
-          return '<div class="reply-item">'
-            + '<div class="reply-meta">'+escapeHtml(r.adminName||r.adminEmail||'Admin')+' · '+escapeHtml(fmtTime(r.createdAt))+'</div>'
-            + '<p class="reply-text">'+escapeHtml(r.message)+'</p>'
-            + '<button class="reply-del" data-del-reply="'+escapeHtml(r.id)+'">Delete reply</button>'
-            + '</div>';
-        }).join('')+'</div>'
-      : '<p class="small-muted">No replies yet.</p>';
-    var formHtml = '<div class="detail-section">'
-      + '<h3>Replies ('+(data.replies?data.replies.length:0)+')</h3>'
-      + repliesHtml
-      + '<div class="reply-form">'
-      +   '<label for="detailReplyInput" style="font-size:12px;color:#65313e;font-weight:600">Write a reply</label>'
-      +   '<textarea id="detailReplyInput" maxlength="2000" placeholder="Reply to this upload…"></textarea>'
-      +   '<div class="reply-form-actions"><button class="gold-button" id="detailReplyBtn" type="button">Send reply</button></div>'
-      +   '<p class="reply-status" id="detailReplyStatus" role="status"></p>'
-      + '</div>'
-      + '</div>';
-    body.innerHTML = headerHtml + formHtml;
-    wireDetailActions(type, m.id, typeKey, type==='Photos'?'photo':'video');
-  }
-
-  function wireDetailActions(type, id, typeKey, targetType){
-    var body = $('detailBody');
-    body.querySelectorAll('button[data-status]').forEach(function(b){
-      b.addEventListener('click', function(){
-        var status = b.getAttribute('data-status');
-        if(!confirm('Set status to '+status+'?')) return;
-        apiPost('setStatus',{ type: typeKey, id: id, status: status })
-          .then(function(){ setStatus('detailStatusMsg','Status updated to '+status+'.'); })
-          .catch(function(e){ setStatus('detailStatusMsg', e.message, true); });
-      });
-    });
-    var replyBtn = $('detailReplyBtn');
-    if(replyBtn){
-      replyBtn.addEventListener('click', function(){
-        var ta = $('detailReplyInput');
-        var msg = (ta.value||'').trim();
-        if(!msg){ setStatus('detailReplyStatus','Write a reply first.',true); return; }
-        setBusy(replyBtn,true,'Sending…');
-        apiPost('replyTo',{ targetType: targetType, targetId: id, message: msg })
-          .then(function(){ setStatus('detailReplyStatus','Reply sent.'); ta.value=''; openAdminDetail(type, id); })
-          .catch(function(e){ setStatus('detailReplyStatus', e.message, true); })
-          .finally(function(){ setBusy(replyBtn,false); });
-      });
-    }
-    body.querySelectorAll('button[data-del-reply]').forEach(function(b){
-      b.addEventListener('click', function(){
-        if(!confirm('Delete this reply?')) return;
-        var rid = b.getAttribute('data-del-reply');
-        apiPost('deleteReply',{ id: rid })
-          .then(function(){ openAdminDetail(type, id); })
-          .catch(function(e){ setStatus('detailReplyStatus', e.message, true); });
-      });
-    });
-  }
-
-  $('detailClose').addEventListener('click', function(){ $('detailModal').hidden = true; });
-  $('detailModal').addEventListener('click', function(e){ if(e.target === $('detailModal')){ $('detailModal').hidden = true; } });
-  document.addEventListener('keydown', function(e){ if(!$('detailModal').hidden && e.key==='Escape'){ $('detailModal').hidden = true; } });
-
-  /* ADMIN SUB-PANELS */
-  $('syncDriveBtn').addEventListener('click', function(){
-    if(!state.user || state.user.role!=='admin') return;
-    var btn=this; setBusy(btn,true,'Syncing…'); setStatus('adminStatus','Syncing Drive folders…');
-    apiPost('syncDrive',{})
-      .then(function(d){ setStatus('adminStatus','Photos: +'+d.photos.added+' / ~'+d.photos.updated+' / ↺'+d.photos.restored+'. Videos: +'+d.videos.added+' / ~'+d.videos.updated+' / ↺'+d.videos.restored+'.'); })
-      .catch(function(e){ setStatus('adminStatus',e.message,true); })
-      .finally(function(){ setBusy(btn,false); });
-  });
-  $('uploadMediaBtn').addEventListener('click', function(){
-    if(!state.user || state.user.role!=='admin') return;
-    var btn=this; var type=$('adminMediaType').value; var file=$('adminMediaFile').files[0];
-    if(!file){ setStatus('adminStatus','Choose a file first.',true); return; }
-    if(file.size>APP_CONFIG.maxMediaBytes){ setStatus('adminStatus','File exceeds 8 MB.',true); return; }
-    setBusy(btn,true,'Uploading…'); var reader=new FileReader();
-    reader.onload=function(){
-      var b64Data=String(reader.result).split(',')[1];
-      apiPost('uploadPublicMedia',{ type:type, base64:b64Data, mimeType:file.type, fileName:file.name, title:$('adminMediaTitle').value.trim()||file.name, shortMessage:$('adminMediaShort').value.trim(), longMessage:$('adminMediaLong').value.trim() })
-        .then(function(d){ setStatus('adminStatus','Uploaded — status: '+d.status+'.'); $('adminMediaFile').value=''; $('adminMediaTitle').value=''; $('adminMediaShort').value=''; $('adminMediaLong').value=''; })
-        .catch(function(e){ setStatus('adminStatus',e.message,true); })
-        .finally(function(){ setBusy(btn,false); });
-    };
-    reader.onerror=function(){ setStatus('adminStatus','Could not read file.',true); setBusy(btn,false); };
-    reader.readAsDataURL(file);
-  });
-  $('saveFlagsBtn').addEventListener('click', function(){
-    if(!state.user || state.user.role!=='admin') return;
-    var btn=this; var payload={};
-    document.querySelectorAll('#featureFlags input[data-flag]').forEach(function(cb){
-      if(!cb.disabled) payload[cb.getAttribute('data-flag')] = cb.checked;
-    });
-    setBusy(btn,true,'Saving…');
-    apiPost('setFeatureFlags', payload)
-      .then(function(d){ state.flags = d.flags; renderFlags(); setStatus('adminStatus','Feature flags saved.'); })
-      .catch(function(e){ setStatus('adminStatus',e.message,true); })
-      .finally(function(){ setBusy(btn,false); });
-  });
-  $('saveRoleBtn').addEventListener('click', function(){
-    if(!state.user || !state.user.isOwner){ setStatus('adminStatus','Only the site owner can change user roles.',true); return; }
-    var btn=this; var email=$('roleEmail').value.trim(); var role=$('roleValue').value;
-    if(!email){ setStatus('adminStatus','Enter an email.',true); return; }
-    setBusy(btn,true,'Updating…');
-    apiPost('setUserRole',{email:email,role:role})
-      .then(function(){ setStatus('adminStatus','Role updated for '+email+'.'); })
-      .catch(function(e){ setStatus('adminStatus',e.message,true); })
-      .finally(function(){ setBusy(btn,false); });
-  });
-  $('exportBtn').addEventListener('click', function(){
-    if(!state.user || state.user.role!=='admin') return;
-    var btn=this;
-    if(!$('exportConfirm').checked){ setStatus('adminStatus','Confirm the export first.',true); return; }
-    var type=$('exportType').value;
-    setBusy(btn,true,'Exporting…');
-    apiPost('exportData',{type:type,confirm:true})
+  /* ============ NOTIFICATIONS ============ */
+  function refreshNotifications(){
+    if (!state.user) { state.notifications = {items: [], unread: 0}; renderNotifications(); return; }
+    apiGet('notifications')
       .then(function(d){
-        var blob=new Blob([JSON.stringify(d,null,2)],{type:'application/json'});
-        var url=URL.createObjectURL(blob);
-        var a=document.createElement('a'); a.href=url; a.download='export-'+type+'-'+Date.now()+'.json';
+        var items = (d && d.items) || [];
+        state.notifications = {items: items, unread: items.filter(function(i){ return !i.read; }).length};
+        renderNotifications();
+      })
+      .catch(function(){ /* silent */ });
+  }
+  function renderNotifications(){
+    var badge = $('notifBadge');
+    var unread = state.notifications.unread || 0;
+    if (unread > 0) { badge.hidden = false; badge.textContent = unread > 99 ? '99+' : String(unread); }
+    else badge.hidden = true;
+    var list = $('notifList');
+    var items = state.notifications.items || [];
+    if (!items.length) { list.innerHTML = '<div class="notif-empty">No notifications yet.</div>'; return; }
+    list.innerHTML = items.map(function(n){
+      return '<div class="notif-item' + (n.read?'':' unread') + '" data-notif-id="' + escapeHtml(n.id) + '">' +
+        '<p class="notif-meta">' + fmtTime(n.createdAt) + '</p>' +
+        '<p class="notif-text">' + escapeHtml(n.text || '') + '</p></div>';
+    }).join('');
+  }
+  function toggleNotifPanel(){
+    state.notifPanelOpen = !state.notifPanelOpen;
+    $('notifPanel').classList.toggle('open', state.notifPanelOpen);
+  }
+
+  /* ============ ADMIN ============ */
+  function loadAdminRecords(){
+    if (!state.user || state.user.role !== 'admin') { $('adminRecords').innerHTML = '<p class="small-muted">Admin access required.</p>'; return; }
+    var type = $('adminListType').value;
+    state.adminLastList = type;
+    $('adminRecords').innerHTML = '<p class="small-muted">Loading ' + type + '…</p>';
+    apiPost('adminListRecords', {type: type})
+      .then(function(d){
+        var items = (d && d.items) || [];
+        if (!items.length) { $('adminRecords').innerHTML = '<p class="small-muted">No records.</p>'; return; }
+        $('adminRecords').innerHTML = items.map(function(r){
+          var summary = r.title || r.message || r.name || r.email || r.fileName || '(record)';
+          summary = String(summary).slice(0, 220);
+          return '<div class="record-row" data-record-id="' + escapeHtml(r.id||'') + '" data-record-type="' + escapeHtml(type) + '">' +
+            '<div><strong>' + escapeHtml(r.name || r.email || r.title || '') + '</strong> <span class="small-muted">· ' + fmtTime(r.createdAt) + (r.status?' · '+escapeHtml(r.status):'') + '</span></div>' +
+            '<p>' + escapeHtml(summary) + '</p>' +
+            '</div>';
+        }).join('');
+      })
+      .catch(function(e){ $('adminRecords').innerHTML = '<p class="small-muted">Error: ' + escapeHtml(e.message) + '</p>'; });
+  }
+
+  function loadFeatureFlags(){
+    if (!state.user || state.user.role !== 'admin') return;
+    apiGet('getSettings')
+      .then(function(d){
+        var flags = (d && d.flags) || state.flags;
+        state.flags = flags;
+        var keys = ['wishesEnabled','storiesEnabled','photosEnabled','videosEnabled','visitorMediaUploadsEnabled','animatedWishesEnabled','maintenanceMode','testUsersEnabled'];
+        $('featureFlags').innerHTML = keys.map(function(k){
+          var checked = flags[k] ? ' checked' : '';
+          var disabled = (k==='maintenanceMode' && !(state.user && state.user.isOwner)) ? ' disabled' : '';
+          return '<label><input type="checkbox" data-flag="' + k + '"' + checked + disabled + '> ' + k + '</label>';
+        }).join('');
+      })
+      .catch(function(){});
+  }
+
+  function saveFlags(){
+    if (!state.user || state.user.role !== 'admin') return;
+    var updates = {};
+    document.querySelectorAll('#featureFlags input[data-flag]').forEach(function(cb){
+      updates[cb.dataset.flag] = cb.checked;
+    });
+    setBusy($('saveFlagsBtn'), true, 'Saving…');
+    apiPost('adminUpdateSettings', {flags: updates})
+      .then(function(){ setStatus('adminStatus','Settings saved.'); })
+      .catch(function(e){ setStatus('adminStatus', e.message, true); })
+      .then(function(){ setBusy($('saveFlagsBtn'), false); });
+  }
+
+  function loadAdminExtras(){
+    if (!state.user || !state.user.isOwner) return;
+    apiPost('adminListTestPasswords', {})
+      .then(function(d){
+        var items = (d && d.items) || [];
+        if (!items.length) { $('testPasswordsList').innerHTML = '<p class="small-muted">No test passwords yet.</p>'; return; }
+        $('testPasswordsList').innerHTML = items.map(function(t){
+          return '<div class="record-row" style="margin:6px 0"><strong>' + escapeHtml(t.label||'Test user') + '</strong> · ' +
+            '<span class="small-muted">' + escapeHtml(t.password || '(hidden)') + '</span></div>';
+        }).join('');
+      })
+      .catch(function(){});
+  }
+
+  function adminUpload(){
+    if (!state.user || state.user.role !== 'admin') return;
+    var kind = $('adminMediaType').value;
+    var file = $('adminMediaFile').files[0];
+    var title = $('adminMediaTitle').value.trim();
+    var shortMsg = $('adminMediaShort').value.trim();
+    var longMsg = $('adminMediaLong').value.trim();
+    setBusy($('uploadMediaBtn'), true, 'Uploading…');
+    uploadMedia(kind, file, title, shortMsg, longMsg)
+      .then(function(){
+        setStatus('adminStatus','Media uploaded.');
+        $('adminMediaFile').value = '';
+        $('adminMediaTitle').value = '';
+        $('adminMediaShort').value = '';
+        $('adminMediaLong').value = '';
+      })
+      .catch(function(e){ setStatus('adminStatus', e.message, true); })
+      .then(function(){ setBusy($('uploadMediaBtn'), false); });
+  }
+
+  function createTestPassword(){
+    if (!state.user || !state.user.isOwner) return;
+    var label = $('newTestLabel').value.trim();
+    setBusy($('createTestPasswordBtn'), true, 'Generating…');
+    apiPost('adminGenerateTestPassword', {label: label})
+      .then(function(d){
+        setStatus('testPasswordStatus','Generated: ' + (d && d.password ? d.password : ''));
+        loadAdminExtras();
+      })
+      .catch(function(e){ setStatus('testPasswordStatus', e.message, true); })
+      .then(function(){ setBusy($('createTestPasswordBtn'), false); });
+  }
+
+  function saveRole(){
+    if (!state.user || !state.user.isOwner) return;
+    var email = $('roleEmail').value.trim();
+    var role = $('roleValue').value;
+    setBusy($('saveRoleBtn'), true, 'Saving…');
+    apiPost('adminUpdateUserRole', {email: email, role: role})
+      .then(function(){ setStatus('adminStatus','Role updated.'); })
+      .catch(function(e){ setStatus('adminStatus', e.message, true); })
+      .then(function(){ setBusy($('saveRoleBtn'), false); });
+  }
+
+  function exportData(){
+    if (!state.user || state.user.role !== 'admin') return;
+    if (!$('exportConfirm').checked) { setStatus('adminStatus','Please confirm the export.', true); return; }
+    var type = $('exportType').value;
+    setBusy($('exportBtn'), true, 'Exporting…');
+    apiPost('exportData', {type: type})
+      .then(function(d){
+        var blob = new Blob([JSON.stringify(d, null, 2)], {type: 'application/json'});
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url; a.download = type + '-' + Date.now() + '.json';
         document.body.appendChild(a); a.click(); a.remove();
-        setTimeout(function(){ URL.revokeObjectURL(url); }, 500);
-        setStatus('adminStatus','Exported '+d.rows.length+' rows.');
+        setTimeout(function(){ URL.revokeObjectURL(url); }, 2000);
+        setStatus('adminStatus','Export ready.');
       })
-      .catch(function(e){ setStatus('adminStatus',e.message,true); })
-      .finally(function(){ setBusy(btn,false); });
-  });
+      .catch(function(e){ setStatus('adminStatus', e.message, true); })
+      .then(function(){ setBusy($('exportBtn'), false); });
+  }
 
-  /* DIAGNOSTICS */
+  function syncDrive(){
+    if (!state.user || state.user.role !== 'admin') return;
+    setBusy($('syncDriveBtn'), true, 'Syncing…');
+    apiPost('syncDrive', {})
+      .then(function(d){ setStatus('adminStatus','Synced: ' + JSON.stringify(d)); })
+      .catch(function(e){ setStatus('adminStatus', e.message, true); })
+      .then(function(){ setBusy($('syncDriveBtn'), false); });
+  }
+
   function runDiagnostics(){
-    if(!state.user || ['developer','admin'].indexOf(state.user.role)<0) return;
     $('diagnosticsOutput').textContent = 'Running…';
-    apiPost('developerDiagnostics',{})
-      .then(function(d){ $('diagnosticsOutput').textContent = JSON.stringify(d,null,2); })
-      .catch(function(e){ $('diagnosticsOutput').textContent = 'Error: '+e.message; });
+    apiGet('diagnostics')
+      .then(function(d){ $('diagnosticsOutput').textContent = JSON.stringify(d, null, 2); })
+      .catch(function(e){ $('diagnosticsOutput').textContent = 'Error: ' + e.message; });
   }
-  $('runDiagnosticsBtn').addEventListener('click', runDiagnostics);
 
-  /* HEALTH */
-  function checkHealth(){
+  /* ============ DETAIL MODAL ============ */
+  function openDetail(type, id, item){
+    $('detailModal').hidden = false;
+    $('detailTitle').textContent = type + ' detail';
+    var body = $('detailBody');
+    body.innerHTML = '<p class="small-muted">Loading…</p>';
+    if (item) renderDetail(type, id, item);
+    else apiPost('adminGetRecord', {type: type, id: id})
+      .then(function(d){ renderDetail(type, id, d); })
+      .catch(function(e){ body.innerHTML = '<p class="small-muted">Error: ' + escapeHtml(e.message) + '</p>'; });
+  }
+  function renderDetail(type, id, r){
+    var fields = ['name','email','title','message','shortMessage','longMessage','fileName','status','createdAt','uploaderName'];
+    var meta = fields.filter(function(k){ return r[k]; }).map(function(k){
+      return '<div><dt>' + k + '</dt><dd>' + escapeHtml(r[k]) + '</dd></div>';
+    }).join('');
+    var replies = (r.replies || []).map(function(rep){
+      return '<div class="reply-item"><p class="reply-meta">' + fmtTime(rep.createdAt) + '</p><p class="reply-text">' + escapeHtml(rep.message||'') + '</p></div>';
+    }).join('');
+    $('detailBody').innerHTML =
+      '<div class="detail-section"><h3>Record</h3><dl class="detail-meta">' + meta + '</dl>' +
+      (r.message ? '<p class="detail-message">' + escapeHtml(r.message) + '</p>' : '') + '</div>' +
+      '<div class="detail-section"><h3>Replies</h3>' + (replies ? '<div class="reply-list">'+replies+'</div>' : '<p class="small-muted">No replies yet.</p>') +
+      '<div class="reply-form"><textarea id="detailReplyInput" placeholder="Write a reply…"></textarea>' +
+      '<div class="reply-form-actions"><button class="gold-button" id="detailReplyBtn" type="button">Send reply</button>' +
+      '<p class="reply-status" id="detailReplyStatus"></p></div></div></div>';
+    $('detailReplyBtn').addEventListener('click', function(){
+      var msg = $('detailReplyInput').value.trim();
+      if (!msg) return;
+      apiPost('adminReply', {recordType: type, recordId: id, message: msg})
+        .then(function(){ setStatus('detailReplyStatus','Reply sent.'); openDetail(type, id); })
+        .catch(function(e){ setStatus('detailReplyStatus', e.message, true); });
+    });
+  }
+  function closeDetail(){ $('detailModal').hidden = true; }
+
+  /* ============ HEALTH CHECK ============ */
+  function checkBackend(){
     var el = $('backendHealth');
-    apiGet('health')
-      .then(function(d){ el.textContent = 'Backend online · v'+d.version; el.className = 'good'; })
-      .catch(function(e){ el.textContent = 'Backend unreachable: '+e.message; el.className = 'bad'; });
+    apiGet('health').then(function(d){
+      el.textContent = 'Backend online · ' + (d && d.version || 'ok');
+      el.className = 'good';
+    }).catch(function(){
+      el.textContent = 'Backend unreachable';
+      el.className = 'bad';
+    });
   }
 
-  /* BOOT */
-  showView('home');
-  renderAccount();
-  checkHealth();
-  loadHomepageWishStream();
+  /* ============ EVENT WIRING ============ */
+  function wire(){
+    // Nav
+    $('navToggle').addEventListener('click', openDrawer);
+    $('navClose').addEventListener('click', closeDrawer);
+    scrim.addEventListener('click', closeDrawer);
+    document.querySelectorAll('.drawer-links button[data-view]').forEach(function(b){
+      b.addEventListener('click', function(){ showView(b.dataset.view); });
+    });
 
-  apiGet('getPublicConfig')
-    .then(function(d){ state.flags = d.flags; if(state.currentView==='admin') renderFlags(); })
-    .catch(function(){});
+    // Account
+    $('accountChip').addEventListener('click', function(){
+      if (state.user) {
+        // Show simple sign-out confirm
+        if (confirm('Sign out?')) { clearAllSessions(); renderAccount(); refreshNotifications(); showView('home'); }
+      } else {
+        openAuth();
+      }
+    });
 
-  // Restore saved token and verify with backend
-  var savedToken = loadToken();
-  if (savedToken) {
-    state.idToken = savedToken;
-    apiPost('authStatus',{})
-      .then(function(user){
-        state.user = user;
-        renderAccount();
-        refreshNotifications();
-        if (state.currentView === 'mycontent') loadMyContent();
-        if (state.currentView === 'admin' && user.role === 'admin'){ loadAdminList(); renderFlags(); }
-      })
-      .catch(function(){
-        clearToken();
-        state.idToken = '';
-        state.user = null;
-        renderAccount();
-      });
+    // Notifications
+    $('notifBell').addEventListener('click', toggleNotifPanel);
+    $('notifClose').addEventListener('click', toggleNotifPanel);
+
+    // Auth modals
+    $('authClose').addEventListener('click', closeAuth);
+    $('forgotClose').addEventListener('click', closeForgot);
+    $('changePasswordClose').addEventListener('click', closeChangePassword);
+    $('adminPasswordLoginBtn').addEventListener('click', passwordLogin);
+    $('testPasswordLoginBtn').addEventListener('click', testLogin);
+    $('forgotPasswordLink').addEventListener('click', function(e){ e.preventDefault(); openForgot(); });
+    $('forgotSubmitBtn').addEventListener('click', submitForgot);
+    $('changePasswordSubmitBtn').addEventListener('click', submitChangePassword);
+
+    // Wishes
+    $('submitWishBtn').addEventListener('click', submitWish);
+    $('wishMessage').addEventListener('input', function(){
+      $('wishCounter').textContent = this.value.length + ' / 10000';
+    });
+
+    // Wish stream CTA
+    $('wishStreamCta').addEventListener('click', function(){ showView('wishes'); });
+
+    // Photos / Videos
+    $('visitorMediaUploadBtn').addEventListener('click', visitorUpload);
+
+    // Stories
+    $('submitStoryBtn').addEventListener('click', submitStory);
+    $('refreshStoriesBtn').addEventListener('click', refreshMyStories);
+
+    // My content
+    $('myContentLoginBtn').addEventListener('click', openAuth);
+    document.querySelectorAll('.my-tab').forEach(function(b){
+      b.addEventListener('click', function(){ renderMyTab(b.dataset.tab); });
+    });
+    $('myContentList').addEventListener('click', function(e){
+      var btn = e.target.closest('[data-delete]');
+      if (!btn) return;
+      var parts = btn.dataset.delete.split(':');
+      var type = parts[0]; var id = parts[1];
+      if (!confirm('Delete this item?')) return;
+      apiPost('deleteOwnRecord', {type: type, id: id})
+        .then(function(){ loadMyContent(); })
+        .catch(function(err){ alert('Error: ' + err.message); });
+    });
+
+    // Admin
+    $('loadAdminListBtn').addEventListener('click', loadAdminRecords);
+    $('syncDriveBtn').addEventListener('click', syncDrive);
+    $('uploadMediaBtn').addEventListener('click', adminUpload);
+    $('saveFlagsBtn').addEventListener('click', saveFlags);
+    $('createTestPasswordBtn').addEventListener('click', createTestPassword);
+    $('saveRoleBtn').addEventListener('click', saveRole);
+    $('exportBtn').addEventListener('click', exportData);
+    $('runDiagnosticsBtn').addEventListener('click', runDiagnostics);
+    $('secChangePasswordBtn').addEventListener('click', function(){
+      var cur = $('secCurrentPassword').value;
+      var nw = $('secNewPassword').value;
+      if (nw.length < 12) { setStatus('secPasswordStatus','Too short.', true); return; }
+      apiPost('changePassword', {currentPassword: cur, newPassword: nw})
+        .then(function(){ setStatus('secPasswordStatus','Password updated.'); })
+        .catch(function(e){ setStatus('secPasswordStatus', e.message, true); });
+    });
+    $('secChangeQABtn').addEventListener('click', function(){
+      var q = $('secQuestionInput').value.trim();
+      var a = $('secAnswerInput').value.trim();
+      if (!q || !a) { setStatus('secQAStatus','Question and answer required.', true); return; }
+      apiPost('setSecurityQA', {question: q, answer: a})
+        .then(function(){ setStatus('secQAStatus','Security Q&A updated.'); })
+        .catch(function(e){ setStatus('secQAStatus', e.message, true); });
+    });
+    $('adminRecords').addEventListener('click', function(e){
+      var row = e.target.closest('[data-record-id]');
+      if (!row) return;
+      openDetail(row.dataset.recordType, row.dataset.recordId);
+    });
+
+    // Detail
+    $('detailClose').addEventListener('click', closeDetail);
+    $('detailModal').addEventListener('click', function(e){ if (e.target === $('detailModal')) closeDetail(); });
+
+    // Notif item click
+    $('notifList').addEventListener('click', function(e){
+      var item = e.target.closest('[data-notif-id]');
+      if (!item) return;
+      item.classList.remove('unread');
+    });
   }
 
-  // Init Google sign-in
-  var gsiCheckCount = 0;
-  var gsiCheck = setInterval(function(){
-    if(window.google && google.accounts && google.accounts.id){ clearInterval(gsiCheck); if(!googleInitialized) initGoogle(); }
-    if(++gsiCheckCount > 40) clearInterval(gsiCheck);
-  }, 500);
+  /* ============ BOOT ============ */
+  function boot(){
+    wire();
 
+    // Restore sessions
+    var tok = loadToken();
+    var pwd = loadPasswordSession();
+    var test = loadTestSession();
+    if (tok) { state.idToken = tok; }
+    else if (pwd) { state.passwordSession = pwd; }
+    else if (test) { state.testPasswordId = test.id; state.testPassword = test.pwd; }
+
+    if (state.idToken || state.passwordSession || state.testPassword) {
+      apiPost('authStatus', {})
+        .then(function(user){ state.user = user; renderAccount(); refreshNotifications(); })
+        .catch(function(){ clearAllSessions(); renderAccount(); });
+    } else {
+      renderAccount();
+    }
+
+    initGoogle();
+    loadWishStream();
+    checkBackend();
+    setInterval(refreshNotifications, 60000);
+
+    $('again').addEventListener('click', function(){ loadWishStream(); });
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
 })();
 </script>
 
