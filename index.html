@@ -177,10 +177,10 @@ h1.pop { animation: pop .7s cubic-bezier(.3,1.5,.5,1); }
 
 .marquee-track {
   display: flex; width: max-content;
-  animation: scroll-left 70s linear infinite;
+  animation: scroll-left 35s linear infinite;
   will-change: transform;
 }
-.marquee-track.reverse { animation-direction: reverse; animation-duration: 82s; }
+.marquee-track.reverse { animation-direction: reverse; animation-duration: 42s; }
 @keyframes scroll-left {
   from { transform: translateX(0); }
   to { transform: translateX(-50%); }
@@ -526,7 +526,7 @@ h1.pop { animation: pop .7s cubic-bezier(.3,1.5,.5,1); }
 .wish-stream-hint{font-family:var(--hand);font-size:1.6rem;color:var(--gold);margin:0 0 4px}
 .wish-stream-count{font-family:var(--type);font-size:12px;color:var(--gold);opacity:.8;margin:0 0 18px;letter-spacing:.05em}
 .wish-stream{position:relative;overflow:hidden;padding-block:14px;mask-image:linear-gradient(to right,transparent 0,#000 6%,#000 94%,transparent 100%);-webkit-mask-image:linear-gradient(to right,transparent 0,#000 6%,#000 94%,transparent 100%)}
-.wish-stream-track{display:flex;width:max-content;gap:16px;animation:wishScroll 90s linear infinite;will-change:transform}
+.wish-stream-track{display:flex;width:max-content;gap:16px;animation:wishScroll 45s linear infinite;will-change:transform}
 .wish-stream-track.paused{animation-play-state:paused}
 @keyframes wishScroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @media (hover:hover){.wish-stream:hover .wish-stream-track{animation-play-state:paused}}
@@ -581,12 +581,28 @@ h1.pop { animation: pop .7s cubic-bezier(.3,1.5,.5,1); }
 .my-item .my-actions button{background:#fffaf7;border:1px solid #e3cbd0;border-radius:8px;padding:5px 10px;cursor:pointer;font-size:11px;color:#521727}
 .my-item .my-actions button.danger{background:#f7d9de;color:#8a1029;border-color:#f7b7c2}
 .my-empty{color:#8a5a66;font-style:italic;text-align:center;padding:20px;font-size:13px}
+.my-login-prompt{background:#fff5d1;border:1px solid #f2c46d;border-radius:12px;padding:22px;text-align:center;color:#5a1a2a;font:14px var(--type)}
+.my-login-prompt button{margin-top:12px}
 
-/* Maintenance banner */
-.maint-banner{position:fixed;top:0;left:0;right:0;z-index:200;background:#7a0f26;color:#fffaf7;padding:10px 16px;text-align:center;font:13px var(--type);border-bottom:2px solid var(--gold);box-shadow:0 4px 18px #0006}
-.maint-banner[hidden]{display:none}
-.maint-banner button{background:var(--gold);color:#241017;border:0;border-radius:6px;padding:4px 10px;margin-left:10px;cursor:pointer;font:12px var(--type)}
-body.has-maint-banner{padding-top:44px}
+/* Page counters */
+.page-counter{display:inline-block;background:rgba(242,196,109,.14);border:1px solid var(--gold);color:var(--gold);border-radius:999px;padding:6px 16px;font:12px var(--type);margin:0 0 18px;letter-spacing:.05em}
+.page-counter strong{color:#fffaf7;font-weight:700}
+
+/* Notification bell */
+.notif-bell{position:relative;border:1px solid rgba(242,196,109,.75);background:rgba(29,12,16,.88);color:var(--gold);border-radius:999px;min-width:44px;height:44px;padding:0 14px;cursor:pointer;font-size:18px;backdrop-filter:blur(10px)}
+.notif-bell .notif-badge{position:absolute;top:-4px;right:-4px;background:#ff4d6d;color:#fff;border-radius:999px;min-width:20px;height:20px;font:11px var(--type);display:flex;align-items:center;justify-content:center;padding:0 5px;font-weight:700;box-shadow:0 2px 6px rgba(0,0,0,.4)}
+.notif-bell .notif-badge[hidden]{display:none}
+.notif-panel{position:fixed;top:64px;right:12px;z-index:110;background:#fffaf7;color:#241017;border-radius:14px;width:min(380px,calc(100vw - 24px));max-height:min(500px,70vh);overflow-y:auto;box-shadow:0 24px 80px #0008;display:none}
+.notif-panel.open{display:block}
+.notif-panel-head{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:1px solid #e3cbd0;position:sticky;top:0;background:#fffaf7;z-index:2}
+.notif-panel-head h3{margin:0;font:1.2rem var(--marker)}
+.notif-panel-head button{border:0;background:none;font-size:22px;cursor:pointer;color:#521727}
+.notif-list{padding:8px}
+.notif-item{padding:12px 14px;border-radius:10px;background:#f7edf0;margin:6px 0;font:13px var(--type);cursor:pointer;position:relative}
+.notif-item.unread{background:#fff5d1;border-left:3px solid var(--gold)}
+.notif-item .notif-meta{font:10px var(--type);color:#8a5a66;margin:0 0 4px;letter-spacing:.04em}
+.notif-item .notif-text{white-space:pre-wrap;margin:0;color:#241017}
+.notif-empty{padding:24px;text-align:center;color:#8a5a66;font:13px var(--type);font-style:italic}
 
 @media(max-width:600px){.topbar-title{font-size:1rem}.backend-shell{padding-top:0}.view-heading{padding-top:72px}.panel{padding:16px}.admin-toolbar{align-items:stretch}.admin-toolbar>*{width:100%;max-width:none!important}.backend-footer{flex-direction:column}.app-topbar{top:8px;left:8px;right:8px}.detail-head,.detail-body{padding-left:18px;padding-right:18px}}
 @media(prefers-reduced-motion:reduce){.nav-drawer,.app-view{transition:none;animation:none}.wish-stream-track{animation-duration:300s}}
@@ -606,16 +622,13 @@ body.has-maint-banner{padding-top:44px}
 <canvas id="bits" aria-hidden="true"></canvas>
 <div id="floatLayer" aria-hidden="true"></div>
 
-<!-- Maintenance banner (shown to everyone) -->
-<div class="maint-banner" id="maintBanner" hidden>
-  <span>🛠️ Site is in maintenance mode — some features are paused.</span>
-  <button id="maintOwnerOff" type="button" hidden>Turn off now (owner)</button>
-</div>
-
 <!-- APP NAVIGATION + ACCOUNT -->
 <div class="app-topbar" aria-label="Website navigation">
   <button class="nav-toggle" id="navToggle" type="button" aria-label="Open navigation" aria-expanded="false">☰</button>
   <span class="topbar-title">A Birthday Tribute</span>
+  <button class="notif-bell" id="notifBell" type="button" aria-label="Notifications">
+    🔔<span class="notif-badge" id="notifBadge" hidden>0</span>
+  </button>
   <button class="account-chip" id="accountChip" type="button">Sign in</button>
 </div>
 <div class="nav-scrim" id="navScrim" hidden></div>
@@ -635,6 +648,17 @@ body.has-maint-banner{padding-top:44px}
 </aside>
 <div class="auth-modal" id="authModal" hidden role="dialog" aria-modal="true" aria-labelledby="authTitle">
   <div class="auth-card"><button class="modal-x" id="authClose" type="button" aria-label="Close">×</button><p class="eyebrow">YOUR ACCOUNT</p><h2 id="authTitle">Sign in with Google</h2><p>Sign in to submit a birthday wish, upload memories or send a message. Your Google account determines your permissions.</p><div id="googleSignInButton"></div><p class="small-muted" id="authStatusText">Your email and role are verified by the Apps Script backend.</p></div>
+</div>
+
+<!-- Notification panel -->
+<div class="notif-panel" id="notifPanel" role="dialog" aria-label="Notifications">
+  <div class="notif-panel-head">
+    <h3>Notifications</h3>
+    <button id="notifClose" type="button" aria-label="Close">×</button>
+  </div>
+  <div class="notif-list" id="notifList">
+    <div class="notif-empty">No notifications yet.</div>
+  </div>
 </div>
 
 <div class="wrap" id="homeView">
@@ -730,18 +754,21 @@ body.has-maint-banner{padding-top:44px}
 <main class="backend-shell" id="backendViews">
   <section class="app-view" id="view-wishes" hidden>
     <div class="view-heading"><p class="eyebrow">COMMUNITY WALL</p><h2>Birthday Wishes</h2><p>Leave a respectful message for Rana Sir. Verified users may submit up to 10 wishes, with a 60-second gap between submissions.</p></div>
+    <p class="page-counter" id="wishesCounter">Loading…</p>
     <div class="panel wish-compose"><label for="wishMessage">Your message</label><textarea id="wishMessage" maxlength="1000" placeholder="Write your birthday wish here…"></textarea><div class="panel-actions"><span class="small-muted" id="wishCounter">0 / 1000</span><button class="gold-button" id="submitWishBtn" type="button">Submit wish</button></div><p class="inline-status" id="wishStatus" role="status"></p></div>
     <div class="content-grid" id="publicWishes"><p class="small-muted">Loading wishes…</p></div>
   </section>
 
   <section class="app-view" id="view-photos" hidden>
     <div class="view-heading"><p class="eyebrow">MEMORIES</p><h2>Photo Gallery</h2><p>Photos approved for public viewing appear here. Select a photo to open it.</p></div>
+    <p class="page-counter" id="photosCounter">Loading…</p>
     <div class="panel visitor-upload-panel"><h3>Share a photo or video</h3><p class="small-muted">Signed-in visitors can contribute media. Uploads stay pending until approved by the administrator.</p><label for="visitorMediaType">Media type</label><select id="visitorMediaType"><option value="photos">Photo</option><option value="videos">Video</option></select><label for="visitorMediaFile">Choose file (up to 8 MB)</label><input id="visitorMediaFile" type="file" accept="image/jpeg,image/png,image/webp,image/gif,video/mp4,video/webm,video/quicktime" /><label for="visitorMediaTitle">Title</label><input id="visitorMediaTitle" maxlength="180" placeholder="A memory with Rana Sir" /><label for="visitorMediaShort">Short caption</label><input id="visitorMediaShort" maxlength="300" placeholder="A short caption" /><label for="visitorMediaLong">Message (optional)</label><textarea id="visitorMediaLong" maxlength="3000" placeholder="Add a little context…"></textarea><button class="gold-button" id="visitorMediaUploadBtn" type="button">Upload contribution</button><p class="inline-status" id="visitorMediaStatus" role="status"></p></div>
     <div class="content-grid media-grid" id="backendPhotos"><p class="small-muted">Loading photos…</p></div>
   </section>
 
   <section class="app-view" id="view-videos" hidden>
     <div class="view-heading"><p class="eyebrow">MOVING MEMORIES</p><h2>Videos</h2><p>Videos approved for public viewing appear here.</p></div>
+    <p class="page-counter" id="videosCounter">Loading…</p>
     <div class="content-grid media-grid" id="backendVideos"><p class="small-muted">Loading videos…</p></div>
   </section>
 
@@ -760,32 +787,39 @@ body.has-maint-banner{padding-top:44px}
 
   <section class="app-view" id="view-mycontent" hidden>
     <div class="view-heading"><p class="eyebrow">YOUR ACTIVITY</p><h2>My content</h2><p>Everything you've submitted to this site, in one place.</p></div>
-    <div class="my-content-summary" id="mySummary">
-      <div class="my-content-stat"><strong id="statWishes">—</strong><span>Wishes</span></div>
-      <div class="my-content-stat"><strong id="statStories">—</strong><span>Messages</span></div>
-      <div class="my-content-stat"><strong id="statMedia">—</strong><span>Uploads</span></div>
-      <div class="my-content-stat"><strong id="statReplies">—</strong><span>Replies</span></div>
+    <div id="myContentLoginPrompt" class="my-login-prompt" hidden>
+      <p><strong>Please sign in first</strong></p>
+      <p>You need to sign in with Google to see your wishes, messages and uploads.</p>
+      <button class="gold-button" id="myContentLoginBtn" type="button">Sign in with Google</button>
     </div>
-    <div class="panel">
-      <div class="my-tab-row">
-        <button class="my-tab active" data-tab="wishes" type="button">Wishes</button>
-        <button class="my-tab" data-tab="stories" type="button">Messages</button>
-        <button class="my-tab" data-tab="media" type="button">Uploads</button>
+    <div id="myContentMain" hidden>
+      <div class="my-content-summary">
+        <div class="my-content-stat"><strong id="statWishes">—</strong><span>Wishes</span></div>
+        <div class="my-content-stat"><strong id="statStories">—</strong><span>Messages</span></div>
+        <div class="my-content-stat"><strong id="statMedia">—</strong><span>Uploads</span></div>
+        <div class="my-content-stat"><strong id="statReplies">—</strong><span>Replies</span></div>
       </div>
-      <div class="my-list" id="myContentList"><p class="small-muted">Sign in to see your content.</p></div>
+      <div class="panel">
+        <div class="my-tab-row">
+          <button class="my-tab active" data-tab="wishes" type="button">Wishes</button>
+          <button class="my-tab" data-tab="stories" type="button">Messages</button>
+          <button class="my-tab" data-tab="media" type="button">Uploads</button>
+        </div>
+        <div class="my-list" id="myContentList"><p class="small-muted">Loading…</p></div>
+      </div>
     </div>
   </section>
 
   <section class="app-view" id="view-admin" hidden>
     <div class="view-heading"><p class="eyebrow">OWNER / ADMIN ACCESS</p><h2>Admin Dashboard</h2><p>Manage wishes, messages, photos, videos, users, feature flags, activity logs and exports. Click any row to open its full detail view and reply.</p></div>
-    <div class="admin-toolbar"><label for="adminListType">Manage</label><select id="adminListType"><option value="Wishes">Wishes</option><option value="Stories">Messages</option><option value="Photos">Photos</option><option value="Videos">Videos</option><option value="Replies">Replies</option><option value="Users">Users</option><option value="ActivityLog">Activity log</option><option value="Visitors">Visitors</option><option value="Attachments">Attachments</option><option value="Settings">Settings</option></select><button class="gold-button" id="loadAdminListBtn" type="button">Load records</button><button class="subtle-button" id="syncDriveBtn" type="button">Sync Drive</button></div>
+    <div class="admin-toolbar"><label for="adminListType">Manage</label><select id="adminListType"><option value="Wishes">Wishes</option><option value="Stories">Messages</option><option value="Photos">Photos</option><option value="Videos">Videos</option><option value="Replies">Replies</option><option value="Users">Users</option><option value="ActivityLog">Activity log</option><option value="Visitors">Visitors</option><option value="Attachments">Attachments</option><option value="Settings">Settings</option><option value="Notifications">Notifications</option></select><button class="gold-button" id="loadAdminListBtn" type="button">Load records</button><button class="subtle-button" id="syncDriveBtn" type="button">Sync Drive</button></div>
     <p class="inline-status" id="adminStatus" role="status"></p>
     <div class="admin-records" id="adminRecords"><p class="small-muted">Choose a record type and load it. Click any row to see full details and reply.</p></div>
     <div class="admin-subgrid">
       <div class="panel"><h3>Upload public media</h3><p class="small-muted">Admin uploads go live immediately. Visitor uploads stay pending until approved.</p><label for="adminMediaType">Media type</label><select id="adminMediaType"><option value="photos">Photo</option><option value="videos">Video</option></select><input id="adminMediaFile" type="file" accept="image/jpeg,image/png,image/webp,image/gif,video/mp4,video/webm,video/quicktime" /><input id="adminMediaTitle" placeholder="Title" /><input id="adminMediaShort" placeholder="Short caption" maxlength="300" /><textarea id="adminMediaLong" placeholder="Long description" maxlength="3000"></textarea><button class="gold-button" id="uploadMediaBtn" type="button">Upload media</button></div>
       <div class="panel"><h3>Feature controls</h3><p class="small-muted">Changes are saved to the Settings sheet. Only the owner can toggle maintenance mode.</p><div id="featureFlags" class="flag-list">Loading settings…</div><button class="gold-button" id="saveFlagsBtn" type="button">Save feature settings</button></div>
       <div class="panel"><h3>Change user role</h3><p class="small-muted">Only the site owner can change user roles. The user must sign in once before their role can be changed.</p><input id="roleEmail" type="email" placeholder="Google account email" /><select id="roleValue"><option value="student">Student</option><option value="developer">Developer</option><option value="admin">Admin</option></select><button class="gold-button" id="saveRoleBtn" type="button">Update role</button></div>
-      <div class="panel"><h3>Export data</h3><p class="small-muted">Exports require a recent Google sign-in.</p><select id="exportType"><option>Wishes</option><option>Stories</option><option>Photos</option><option>Videos</option><option>Replies</option><option>Users</option><option>Visitors</option><option>ActivityLog</option><option>Attachments</option><option>Settings</option></select><label class="confirm-line"><input id="exportConfirm" type="checkbox" /> I confirm this data export.</label><button class="gold-button" id="exportBtn" type="button">Export JSON</button></div>
+      <div class="panel"><h3>Export data</h3><p class="small-muted">Exports require a recent Google sign-in.</p><select id="exportType"><option>Wishes</option><option>Stories</option><option>Photos</option><option>Videos</option><option>Replies</option><option>Users</option><option>Visitors</option><option>ActivityLog</option><option>Attachments</option><option>Settings</option><option>Notifications</option></select><label class="confirm-line"><input id="exportConfirm" type="checkbox" /> I confirm this data export.</label><button class="gold-button" id="exportBtn" type="button">Export JSON</button></div>
     </div>
   </section>
 
@@ -794,7 +828,7 @@ body.has-maint-banner{padding-top:44px}
     <div class="panel"><div class="panel-title-row"><h3>Backend diagnostics</h3><button class="gold-button" id="runDiagnosticsBtn" type="button">Run diagnostics</button></div><pre class="diagnostic-output" id="diagnosticsOutput">Diagnostics have not been run.</pre></div>
   </section>
 
-  <div class="backend-footer"><span id="backendHealth">Connecting to birthday backend…</span><span>Backend v2.0.0</span></div>
+  <div class="backend-footer"><span id="backendHealth">Connecting to birthday backend…</span><span>Backend v2.1.0</span></div>
 </main>
 
 <div class="lightbox" id="lightbox" hidden aria-hidden="true">
@@ -906,13 +940,23 @@ With Respect & Gratitude.`,
   var IMAGE_EXT = /\.(jpe?g|png|webp|gif|avif|svg)$/i;
   function prettyCaption(filename){ return filename.replace(IMAGE_EXT,'').replace(/[-_]+/g,' ').replace(/\s+/g,' ').trim().replace(/\b\w/g,function(c){return c.toUpperCase();}); }
 
+  function fetchFixedHeroPhoto() {
+    var url = 'https://script.google.com/macros/s/AKfycby0Z1i3RB5bFb6Ch70npQRUHo15vmWV3B0m4zzyWsQpIqQ8kL4D8W_Pz3h9GpXjdUAF/exec?action=getFixedHeroPhoto&v=' + Date.now();
+    return fetch(url, { method: 'GET', cache: 'no-store', redirect: 'follow' })
+      .then(function (res) { if (!res.ok) throw new Error('HTTP ' + res.status); return res.json(); })
+      .then(function (body) {
+        if (!body || body.ok !== true || !body.data || !body.data.url) throw new Error('Invalid hero photo response');
+        return body.data.url;
+      });
+  }
+
   function fetchBackendPhotos() {
     var url = 'https://script.google.com/macros/s/AKfycby0Z1i3RB5bFb6Ch70npQRUHo15vmWV3B0m4zzyWsQpIqQ8kL4D8W_Pz3h9GpXjdUAF/exec?action=listPhotos&v=' + Date.now();
     return fetch(url, { method: 'GET', cache: 'no-store', redirect: 'follow' })
       .then(function (res) { if (!res.ok) throw new Error('HTTP ' + res.status); return res.json(); })
       .then(function (body) {
-        if (!body || body.ok !== true || !Array.isArray(body.data)) throw new Error((body && body.error && body.error.message) || 'Invalid listPhotos response');
-        return body.data.map(function (item) {
+        if (!body || body.ok !== true || !body.data || !Array.isArray(body.data.items)) throw new Error((body && body.error && body.error.message) || 'Invalid listPhotos response');
+        return body.data.items.map(function (item) {
           var filename = item.fileName || item.title || 'A birthday memory';
           return { src: item.url, cap: item.title || prettyCaption(filename), shortMessage: item.shortMessage || '', longMessage: item.longMessage || '', mimeType: item.mimeType || '', id: item.id || '' };
         }).filter(function (photo) { return !!photo.src; });
@@ -1036,17 +1080,27 @@ With Respect & Gratitude.`,
     });
   })();
 
-  fetchBackendPhotos().then(function (photos) {
-    if (!Array.isArray(photos) || photos.length === 0) throw new Error("No photos were loaded.");
-    revealPic.src = photos[0].src;
-    buildMarquee(photos);
-    var sec = document.querySelector('section[aria-label="Photos"]');
-    if (sec) sec.classList.add('is-in');
-  }).catch(function (error) {
-    console.error("[photos] Gallery loading failed:", error);
-    var sec = document.querySelector('section[aria-label="Photos"]');
-    if (sec) sec.classList.add('is-in');
-  });
+  // Load fixed hero photo for the scratch card (NEVER auto-replaced)
+  fetchFixedHeroPhoto()
+    .then(function (url) { revealPic.src = url; })
+    .catch(function (err) {
+      console.error('[hero] Fixed hero failed:', err);
+      revealPic.src = placeholder(initials, 800, 1000);
+    });
+
+  // Load photos for the marquee (separate concern)
+  fetchBackendPhotos()
+    .then(function (photos) {
+      if (!Array.isArray(photos) || photos.length === 0) throw new Error("No photos were loaded.");
+      buildMarquee(photos);
+      var sec = document.querySelector('section[aria-label="Photos"]');
+      if (sec) sec.classList.add('is-in');
+    })
+    .catch(function (error) {
+      console.error("[photos] Gallery loading failed:", error);
+      var sec = document.querySelector('section[aria-label="Photos"]');
+      if (sec) sec.classList.add('is-in');
+    });
 
   var cv = $('bits'), cx = cv.getContext('2d');
   var bits = [], raf = null;
@@ -1077,7 +1131,7 @@ With Respect & Gratitude.`,
     sparkle(x, y, 16); foundCount++;
     if (hintEl) { hintEl.textContent = foundCount === 1 ? 'psst — 1 little note found · keep scratching' : 'psst — ' + foundCount + ' little notes found · keep scratching'; }
   }
-  var PROTECTED_SELECTOR = ['button','a','input','textarea','select','label','audio','video','img','svg','canvas','#foil','#floatLayer','#lightbox','.marquee-item','.note','.letter','.music-box','.cake-section','.skip','.cue','.again','.scratch-msg','.wish-stream-section','.stream-wish','.detail-modal','.maint-banner','h1','h2','p','span','figure'].join(',');
+  var PROTECTED_SELECTOR = ['button','a','input','textarea','select','label','audio','video','img','svg','canvas','#foil','#floatLayer','#lightbox','.marquee-item','.note','.letter','.music-box','.cake-section','.skip','.cue','.again','.scratch-msg','.wish-stream-section','.stream-wish','.detail-modal','.notif-panel','h1','h2','p','span','figure'].join(',');
   function isScratchableTarget(el) { if (!el || el.nodeType !== 1) return false; if (el.closest(PROTECTED_SELECTOR)) return false; return true; }
   var scratchDown = false, scratchLast = null, scratchAccum = 0, scratchType = 'mouse';
   document.addEventListener('pointerdown', function (e) { if (!isScratchableTarget(e.target)) return; scratchDown = true; scratchType = e.pointerType || 'mouse'; scratchLast = { x: e.clientX, y: e.clientY }; scratchAccum = 0; }, true);
@@ -1171,7 +1225,7 @@ With Respect & Gratitude.`,
 })();
 </script>
 
-<!-- ============ BACKEND-POWERED APP (v2.0.0) ============ -->
+<!-- ============ BACKEND-POWERED APP (v2.1.0 Wave 1) ============ -->
 <script>
 (function birthdayBackendApp(){
   'use strict';
@@ -1196,19 +1250,19 @@ With Respect & Gratitude.`,
     myContentLoaded: false,
     myContentData: null,
     myContentTab: 'wishes',
-    detailContext: null
+    notifications: {admin:null, user:null},
+    notifPanelOpen: false
   };
 
   var nav = $('navDrawer'), scrim = $('navScrim');
 
-  /* ============ UTILITIES ============ */
   function escapeHtml(v){ return String(v==null?'':v).replace(/[&<>"']/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
   function setStatus(id,msg,isError){ var el=$(id); if(el){ el.textContent=msg||''; el.style.color=isError?'#b21f3a':''; } }
   function setBusy(btn,busy,label){ if(!btn) return; if(busy){ btn.dataset.orig=btn.textContent; btn.textContent=label||'Working…'; btn.disabled=true; } else{ btn.textContent=btn.dataset.orig||btn.textContent; btn.disabled=false; } }
   function b64(buf){ var bytes=new Uint8Array(buf), s=''; for(var i=0;i<bytes.length;i++) s+=String.fromCharCode(bytes[i]); return btoa(s); }
   function fmtTime(v){ if(!v) return ''; try { var d = new Date(v); if (isNaN(d.getTime())) return String(v); return d.toLocaleString(); } catch(e){ return String(v); } }
 
-  /* ============ TOKEN PERSISTENCE ============ */
+  /* Token persistence */
   function saveToken(token, expSeconds){
     try {
       localStorage.setItem(APP_CONFIG.tokenStorageKey, token);
@@ -1220,11 +1274,7 @@ With Respect & Gratitude.`,
       var tok = localStorage.getItem(APP_CONFIG.tokenStorageKey);
       var exp = parseInt(localStorage.getItem(APP_CONFIG.tokenExpiryKey) || '0', 10);
       if (!tok) return '';
-      // Add 60s safety buffer
-      if (exp && Date.now() > exp - 60000) {
-        clearToken();
-        return '';
-      }
+      if (exp && Date.now() > exp - 60000) { clearToken(); return ''; }
       return tok;
     } catch(e) { return ''; }
   }
@@ -1235,7 +1285,7 @@ With Respect & Gratitude.`,
     } catch(e) {}
   }
 
-  /* ============ API ============ */
+  /* API */
   function apiGet(action){
     return fetch(APP_CONFIG.apiUrl+'?action='+encodeURIComponent(action)+'&t='+Date.now(),{cache:'no-store',redirect:'follow'})
       .then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); })
@@ -1275,7 +1325,7 @@ With Respect & Gratitude.`,
 
   function requireSignIn(){ if(state.user&&state.idToken) return true; openAuth(); return false; }
 
-  /* ============ AUTH ============ */
+  /* AUTH */
   function openAuth(){ $('authModal').hidden=false; initGoogle(); }
   function closeAuth(){ $('authModal').hidden=true; }
 
@@ -1296,7 +1346,6 @@ With Respect & Gratitude.`,
 
   function handleCredential(response){
     try {
-      // Decode JWT payload to get exp (no verification — backend does that)
       var parts = String(response.credential).split('.');
       if (parts.length === 3) {
         var payload = JSON.parse(atob(parts[1].replace(/-/g,'+').replace(/_/g,'/')));
@@ -1309,7 +1358,7 @@ With Respect & Gratitude.`,
         state.user = user;
         renderAccount();
         closeAuth();
-        refreshMaintenanceBanner();
+        refreshNotifications();
         if(state.currentView==='stories') loadMyStories();
         if(state.currentView==='wishes') loadWishes();
         if(state.currentView==='mycontent') loadMyContent();
@@ -1334,33 +1383,73 @@ With Respect & Gratitude.`,
     google.accounts.id.renderButton($('googleSignInButton'),{ theme:'outline', size:'large', shape:'pill', text:'signin_with', width:260 });
   }
 
-  /* ============ MAINTENANCE BANNER ============ */
-  function refreshMaintenanceBanner(){
-    var banner = $('maintBanner');
-    if(!banner) return;
-    if (state.flags.maintenanceMode) {
-      banner.hidden = false;
-      document.body.classList.add('has-maint-banner');
-      var offBtn = $('maintOwnerOff');
-      if (state.user && state.user.isOwner) {
-        offBtn.hidden = false;
-        offBtn.onclick = function(){
-          setBusy(offBtn, true, 'Turning off…');
-          apiPost('setFeatureFlags', {maintenanceMode:false})
-            .then(function(d){ state.flags = d.flags; refreshMaintenanceBanner(); alert('Maintenance mode disabled.'); })
-            .catch(function(e){ alert(e.message); })
-            .finally(function(){ setBusy(offBtn, false); });
-        };
-      } else {
-        offBtn.hidden = true;
-      }
-    } else {
-      banner.hidden = true;
-      document.body.classList.remove('has-maint-banner');
+  /* NOTIFICATIONS */
+  function refreshNotifications(){
+    if(!state.user) {
+      $('notifBadge').hidden = true;
+      return;
     }
+    apiPost('getNotifications',{})
+      .then(function(data){
+        state.notifications = data;
+        var unread = (data.user && data.user.unread) || 0;
+        if (state.user.role === 'admin' && data.admin) unread += data.admin.unread;
+        var badge = $('notifBadge');
+        if (unread > 0) { badge.textContent = String(unread); badge.hidden = false; }
+        else { badge.hidden = true; }
+        renderNotifList();
+      })
+      .catch(function(){});
   }
 
-  /* ============ ROUTER ============ */
+  function renderNotifList(){
+    var list = $('notifList');
+    var items = [];
+    if (state.user && state.user.role === 'admin' && state.notifications.admin) {
+      items = items.concat(state.notifications.admin.list || []);
+    }
+    if (state.notifications.user) {
+      items = items.concat(state.notifications.user.list || []);
+    }
+    items.sort(function(a,b){ return new Date(b.createdAt) - new Date(a.createdAt); });
+    if (!items.length) {
+      list.innerHTML = '<div class="notif-empty">No notifications yet.</div>';
+      return;
+    }
+    list.innerHTML = items.slice(0, 50).map(function(n){
+      return '<div class="notif-item'+(n.read?'':' unread')+'" data-id="'+escapeHtml(n.id)+'">'
+        + '<div class="notif-meta">'+escapeHtml(fmtTime(n.createdAt))+'</div>'
+        + '<p class="notif-text">'+escapeHtml(n.message)+'</p>'
+        + '</div>';
+    }).join('');
+    list.querySelectorAll('.notif-item').forEach(function(el){
+      el.addEventListener('click', function(){
+        var id = el.getAttribute('data-id');
+        apiPost('markNotificationsRead',{ ids: [id] }).then(function(){
+          el.classList.remove('unread');
+          refreshNotifications();
+        }).catch(function(){});
+      });
+    });
+  }
+
+  $('notifBell').addEventListener('click', function(){
+    state.notifPanelOpen = !state.notifPanelOpen;
+    $('notifPanel').classList.toggle('open', state.notifPanelOpen);
+    if (state.notifPanelOpen) refreshNotifications();
+  });
+  $('notifClose').addEventListener('click', function(){
+    state.notifPanelOpen = false;
+    $('notifPanel').classList.remove('open');
+  });
+  document.addEventListener('click', function(e){
+    if (state.notifPanelOpen && !$('notifPanel').contains(e.target) && !$('notifBell').contains(e.target)) {
+      state.notifPanelOpen = false;
+      $('notifPanel').classList.remove('open');
+    }
+  });
+
+  /* ROUTER */
   function showView(name){
     state.currentView = name;
     $('homeView').hidden = name!=='home';
@@ -1372,7 +1461,7 @@ With Respect & Gratitude.`,
     if(name==='photos') loadPhotos();
     if(name==='videos') loadVideos();
     if(name==='stories' && state.user) loadMyStories();
-    if(name==='mycontent' && state.user) loadMyContent();
+    if(name==='mycontent') showMyContent();
     if(name==='admin' && state.user && state.user.role==='admin'){ loadAdminList(); renderFlags(); }
     if(name==='developer' && state.user && (state.user.role==='developer'||state.user.role==='admin')) runDiagnostics();
     window.scrollTo({top:0,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
@@ -1389,6 +1478,7 @@ With Respect & Gratitude.`,
       if(confirm('Sign out of this birthday website?')){
         clearToken();
         state.idToken=''; state.user=null; renderAccount();
+        $('notifBadge').hidden = true;
       }
     } else openAuth();
   });
@@ -1397,12 +1487,11 @@ With Respect & Gratitude.`,
       var v=b.getAttribute('data-view');
       if(v==='admin' && (!state.user || state.user.role!=='admin')){ openAuth(); return; }
       if(v==='developer' && (!state.user || ['developer','admin'].indexOf(state.user.role)<0)){ openAuth(); return; }
-      if(v==='mycontent' && !state.user){ openAuth(); return; }
       showView(v);
     });
   });
 
-  /* ============ HOMEPAGE WISH STREAM ============ */
+  /* HOMEPAGE WISH STREAM */
   function loadHomepageWishStream(force){
     if (state.wishStreamLoaded && !force) return;
     state.wishStreamLoaded = true;
@@ -1433,27 +1522,37 @@ With Respect & Gratitude.`,
   }
   $('wishStreamCta').addEventListener('click', function(){ showView('wishes'); });
 
-  /* ============ WISHES ============ */
+  /* WISHES */
   function loadWishes(){
     $('publicWishes').innerHTML = '<p class="small-muted">Loading wishes…</p>';
     apiGet('listWishes')
-      .then(function(wishes){
+      .then(function(resp){
+        var wishes = resp.wishes || [];
+        var total = resp.total || wishes.length;
         state.wishes = wishes;
+        var counter = $('wishesCounter');
+        if (counter) counter.textContent = '🎂 ' + total + (total === 1 ? ' wish so far' : ' wishes so far');
         if(!wishes.length){ $('publicWishes').innerHTML = '<p class="small-muted">No wishes yet. Be the first!</p>'; return; }
         $('publicWishes').innerHTML = wishes.map(function(w){
-          var replyBtn = (state.user && w.replyCount)
-            ? '<button class="subtle-button" style="font-size:11px;padding:5px 10px;margin-top:8px" data-replies="'+escapeHtml(w.id)+'">See '+w.replyCount+' repl'+(w.replyCount===1?'y':'ies')+'</button>'
+          var isLong = (w.messageLength || String(w.message || '').length) > 220;
+          var displayMsg = isLong ? escapeHtml(String(w.message).slice(0, 220)) + '…' : escapeHtml(w.message);
+          var moreBtn = isLong
+            ? '<button class="subtle-button" style="font-size:11px;padding:5px 10px;margin-top:8px" data-more="'+escapeHtml(w.id)+'">View more</button>'
             : '';
-          return '<div class="wish-card">'
+          return '<div class="wish-card" data-wish-id="'+escapeHtml(w.id)+'">'
             + '<strong>'+escapeHtml(w.name)+'</strong>'
-            + '<p>'+escapeHtml(w.message)+'</p>'
+            + '<p class="wish-display">'+displayMsg+'</p>'
             + '<small>'+escapeHtml(fmtTime(w.createdAt))+'</small>'
-            + replyBtn
+            + moreBtn
             + '</div>';
         }).join('');
-        $('publicWishes').querySelectorAll('button[data-replies]').forEach(function(b){
+        $('publicWishes').querySelectorAll('button[data-more]').forEach(function(b){
           b.addEventListener('click', function(){
-            openUserRepliesPanel('wish', b.getAttribute('data-replies'));
+            var card = b.closest('.wish-card');
+            var w = wishes.find(function(x){ return String(x.id) === b.getAttribute('data-more'); });
+            if(!w || !card) return;
+            card.querySelector('.wish-display').textContent = w.message;
+            b.style.display = 'none';
           });
         });
       })
@@ -1473,12 +1572,13 @@ With Respect & Gratitude.`,
         loadWishes();
         state.wishStreamLoaded = false;
         state.myContentLoaded = false;
+        refreshNotifications();
       })
       .catch(function(e){ setStatus('wishStatus',e.message,true); })
       .finally(function(){ setBusy(btn,false); });
   });
 
-  /* ============ PUBLIC MEDIA ============ */
+  /* PUBLIC MEDIA */
   function renderMediaGrid(target, items, kind){
     if(!items.length){ target.innerHTML = '<p class="small-muted">No '+kind+' yet.</p>'; return; }
     target.innerHTML = items.map(function(m){
@@ -1490,14 +1590,32 @@ With Respect & Gratitude.`,
   }
   function loadPhotos(){
     $('backendPhotos').innerHTML = '<p class="small-muted">Loading photos…</p>';
-    apiGet('listPhotos').then(function(items){ state.photos=items; renderMediaGrid($('backendPhotos'),items,'photos'); }).catch(function(e){ $('backendPhotos').innerHTML='<p class="small-muted">Could not load photos: '+escapeHtml(e.message)+'</p>'; });
+    apiGet('listPhotos')
+      .then(function(resp){
+        var items = resp.items || [];
+        var total = resp.total || items.length;
+        state.photos = items;
+        var counter = $('photosCounter');
+        if (counter) counter.textContent = '📸 ' + total + (total === 1 ? ' photo' : ' photos') + ' shared';
+        renderMediaGrid($('backendPhotos'), items, 'photos');
+      })
+      .catch(function(e){ $('backendPhotos').innerHTML='<p class="small-muted">Could not load photos: '+escapeHtml(e.message)+'</p>'; });
   }
   function loadVideos(){
     $('backendVideos').innerHTML = '<p class="small-muted">Loading videos…</p>';
-    apiGet('listVideos').then(function(items){ state.videos=items; renderMediaGrid($('backendVideos'),items,'videos'); }).catch(function(e){ $('backendVideos').innerHTML='<p class="small-muted">Could not load videos: '+escapeHtml(e.message)+'</p>'; });
+    apiGet('listVideos')
+      .then(function(resp){
+        var items = resp.items || [];
+        var total = resp.total || items.length;
+        state.videos = items;
+        var counter = $('videosCounter');
+        if (counter) counter.textContent = '🎥 ' + total + (total === 1 ? ' video' : ' videos') + ' shared';
+        renderMediaGrid($('backendVideos'), items, 'videos');
+      })
+      .catch(function(e){ $('backendVideos').innerHTML='<p class="small-muted">Could not load videos: '+escapeHtml(e.message)+'</p>'; });
   }
 
-  /* ============ VISITOR MEDIA UPLOAD ============ */
+  /* VISITOR MEDIA UPLOAD */
   $('visitorMediaUploadBtn').addEventListener('click', function(){
     if(!requireSignIn()) return;
     var btn=this;
@@ -1510,7 +1628,7 @@ With Respect & Gratitude.`,
     reader.onload = function(){
       var b64Data = String(reader.result).split(',')[1];
       apiPost('uploadPublicMedia',{ type: type, base64: b64Data, mimeType: file.type, fileName: file.name, title: $('visitorMediaTitle').value.trim() || file.name, shortMessage: $('visitorMediaShort').value.trim(), longMessage: $('visitorMediaLong').value.trim() })
-      .then(function(d){ setStatus('visitorMediaStatus','Uploaded — status: '+d.status+'. An admin will review it.'); $('visitorMediaFile').value=''; $('visitorMediaTitle').value=''; $('visitorMediaShort').value=''; $('visitorMediaLong').value=''; state.myContentLoaded = false; })
+      .then(function(d){ setStatus('visitorMediaStatus','Uploaded — status: '+d.status+'. An admin will review it.'); $('visitorMediaFile').value=''; $('visitorMediaTitle').value=''; $('visitorMediaShort').value=''; $('visitorMediaLong').value=''; state.myContentLoaded = false; refreshNotifications(); })
       .catch(function(e){ setStatus('visitorMediaStatus',e.message,true); })
       .finally(function(){ setBusy(btn,false); });
     };
@@ -1518,7 +1636,7 @@ With Respect & Gratitude.`,
     reader.readAsDataURL(file);
   });
 
-  /* ============ STORIES (plaintext, no passphrase) ============ */
+  /* STORIES */
   $('submitStoryBtn').addEventListener('click', function(){
     if(!requireSignIn()) return;
     var btn=this;
@@ -1553,6 +1671,7 @@ With Respect & Gratitude.`,
         $('storyTitle').value=''; $('storyMessage').value=''; $('storyFiles').value='';
         loadMyStories();
         state.myContentLoaded = false;
+        refreshNotifications();
       })
       .catch(function(e){ setStatus('storyStatus',e.message,true); })
       .finally(function(){ setBusy(btn,false); });
@@ -1589,9 +1708,21 @@ With Respect & Gratitude.`,
   }
   $('refreshStoriesBtn').addEventListener('click', loadMyStories);
 
-  /* ============ MY CONTENT DASHBOARD ============ */
+  /* MY CONTENT */
+  function showMyContent(){
+    if (!state.user) {
+      $('myContentLoginPrompt').hidden = false;
+      $('myContentMain').hidden = true;
+      return;
+    }
+    $('myContentLoginPrompt').hidden = true;
+    $('myContentMain').hidden = false;
+    loadMyContent();
+  }
+  $('myContentLoginBtn').addEventListener('click', openAuth);
+
   function loadMyContent(force){
-    if(!state.user){ $('myContentList').innerHTML = '<p class="small-muted">Sign in to see your content.</p>'; return; }
+    if(!state.user){ return; }
     if (state.myContentLoaded && !force && state.myContentData) {
       renderMyContent();
       return;
@@ -1680,7 +1811,7 @@ With Respect & Gratitude.`,
     });
   });
 
-  /* ============ USER REPLIES PANEL ============ */
+  /* USER REPLIES PANEL */
   function openUserRepliesPanel(targetType, targetId){
     $('detailTitle').textContent = targetType==='wish' ? 'Replies to your wish' : 'Replies to your message';
     var body = $('detailBody');
@@ -1704,7 +1835,7 @@ With Respect & Gratitude.`,
       });
   }
 
-  /* ============ ADMIN ============ */
+  /* ADMIN */
   function renderFlags(){
     var box=$('featureFlags'); if(!box) return;
     var keys=['wishesEnabled','storiesEnabled','photosEnabled','videosEnabled','visitorMediaUploadsEnabled','animatedWishesEnabled','maintenanceMode'];
@@ -1720,6 +1851,7 @@ With Respect & Gratitude.`,
     if(type==='Photos'||type==='Videos') return escapeHtml(r.title||r.fileName||'')+' · status: '+escapeHtml(r.status||'')+' · by '+escapeHtml(r.source||'');
     if(type==='Stories') return escapeHtml(r.title||'(untitled)')+' · '+escapeHtml(r.status||'')+' · '+escapeHtml(fmtTime(r.createdAt));
     if(type==='Replies') return escapeHtml(r.adminName||r.adminEmail||'')+' → '+escapeHtml(r.targetType||'')+' · '+escapeHtml(fmtTime(r.createdAt));
+    if(type==='Notifications') return escapeHtml(r.recipientType||'')+' · '+escapeHtml(r.message||'')+' · '+escapeHtml(fmtTime(r.createdAt));
     return '<pre>'+escapeHtml(JSON.stringify(r,null,2))+'</pre>';
   }
 
@@ -1962,7 +2094,7 @@ With Respect & Gratitude.`,
   $('detailModal').addEventListener('click', function(e){ if(e.target === $('detailModal')){ $('detailModal').hidden = true; } });
   document.addEventListener('keydown', function(e){ if(!$('detailModal').hidden && e.key==='Escape'){ $('detailModal').hidden = true; } });
 
-  /* ============ ADMIN SUB-PANELS ============ */
+  /* ADMIN SUB-PANELS */
   $('syncDriveBtn').addEventListener('click', function(){
     if(!state.user || state.user.role!=='admin') return;
     var btn=this; setBusy(btn,true,'Syncing…'); setStatus('adminStatus','Syncing Drive folders…');
@@ -1995,7 +2127,7 @@ With Respect & Gratitude.`,
     });
     setBusy(btn,true,'Saving…');
     apiPost('setFeatureFlags', payload)
-      .then(function(d){ state.flags = d.flags; renderFlags(); refreshMaintenanceBanner(); setStatus('adminStatus','Feature flags saved.'); })
+      .then(function(d){ state.flags = d.flags; renderFlags(); setStatus('adminStatus','Feature flags saved.'); })
       .catch(function(e){ setStatus('adminStatus',e.message,true); })
       .finally(function(){ setBusy(btn,false); });
   });
@@ -2028,7 +2160,7 @@ With Respect & Gratitude.`,
       .finally(function(){ setBusy(btn,false); });
   });
 
-  /* ============ DIAGNOSTICS ============ */
+  /* DIAGNOSTICS */
   function runDiagnostics(){
     if(!state.user || ['developer','admin'].indexOf(state.user.role)<0) return;
     $('diagnosticsOutput').textContent = 'Running…';
@@ -2038,27 +2170,22 @@ With Respect & Gratitude.`,
   }
   $('runDiagnosticsBtn').addEventListener('click', runDiagnostics);
 
-  /* ============ HEALTH ============ */
+  /* HEALTH */
   function checkHealth(){
     var el = $('backendHealth');
     apiGet('health')
-      .then(function(d){
-        el.textContent = 'Backend online · v'+d.version;
-        el.className = 'good';
-        if (typeof d.maintenance === 'boolean') state.flags.maintenanceMode = d.maintenance;
-        refreshMaintenanceBanner();
-      })
+      .then(function(d){ el.textContent = 'Backend online · v'+d.version; el.className = 'good'; })
       .catch(function(e){ el.textContent = 'Backend unreachable: '+e.message; el.className = 'bad'; });
   }
 
-  /* ============ BOOT ============ */
+  /* BOOT */
   showView('home');
   renderAccount();
   checkHealth();
   loadHomepageWishStream();
 
   apiGet('getPublicConfig')
-    .then(function(d){ state.flags = d.flags; if(state.currentView==='admin') renderFlags(); refreshMaintenanceBanner(); })
+    .then(function(d){ state.flags = d.flags; if(state.currentView==='admin') renderFlags(); })
     .catch(function(){});
 
   // Restore saved token and verify with backend
@@ -2069,8 +2196,7 @@ With Respect & Gratitude.`,
       .then(function(user){
         state.user = user;
         renderAccount();
-        refreshMaintenanceBanner();
-        // Re-render the current view's data now that user is known
+        refreshNotifications();
         if (state.currentView === 'mycontent') loadMyContent();
         if (state.currentView === 'admin' && user.role === 'admin'){ loadAdminList(); renderFlags(); }
       })
@@ -2082,7 +2208,7 @@ With Respect & Gratitude.`,
       });
   }
 
-  // Init Google sign-in once the library loads
+  // Init Google sign-in
   var gsiCheckCount = 0;
   var gsiCheck = setInterval(function(){
     if(window.google && google.accounts && google.accounts.id){ clearInterval(gsiCheck); if(!googleInitialized) initGoogle(); }
